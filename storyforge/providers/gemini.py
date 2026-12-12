@@ -24,7 +24,7 @@ def _part(m: Media) -> dict:
 
 def _for_review(m: Media, edge: int = 1024) -> Media:
     """Reviews do not need 2K pixels: downscale stills (faster, ~4x fewer tokens, same judgement)."""
-    if m.mime.startswith("video/") and len(m.data) > 8_000_000:
+    if m.mime.startswith("video/") and len(m.data) > 1_500_000:
         return _small_video(m)
     if not m.mime.startswith("image/"):
         return m
@@ -85,14 +85,23 @@ class GeminiProvider(Provider):
                                         http_options=types.HttpOptions(api_version="v1beta", timeout=600_000))
         return self._client
 
+    CALL_TIMEOUT = 480  # seconds; the SDK's own timeout does not cover every hang
+
     def _call(self, **kw):
+        import concurrent.futures as cf
+        ex = cf.ThreadPoolExecutor(1)
+        fut = ex.submit(self.client.interactions.create, **kw)
         try:
-            return self.client.interactions.create(**kw)
+            return fut.result(timeout=self.CALL_TIMEOUT)
+        except cf.TimeoutError:
+            raise ProviderError(f"the provider did not answer within {self.CALL_TIMEOUT}s", kind="transient") from None
         except ProviderError:
             raise
         except Exception as e:  # noqa: BLE001
             from ..secrets import redact
             raise ProviderError(redact(str(e), self._key)[:800], kind=classify(e)) from None
+        finally:
+            ex.shutdown(wait=False)
 
     def _usage(self, kind, model, units, extra=None, r=None):
         rid = getattr(r, "id", None) if r is not None else None

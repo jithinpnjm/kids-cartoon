@@ -661,9 +661,12 @@ class ContinuitySupervisor(Agent):
                 "findings (target_id = the shot id, observed with approximate second): a character changing size, "
                 "shape, colours or features during the clip or versus the keyframe/model sheet; framing that "
                 "departs from the keyframe; a missing or extra character; morphing, extra limbs, flicker; wrong or "
-                "missing speech, wrong voice, music in the clip; text on screen; anything unsafe. Severity: critical "
-                "for safety or an unrecognisable character, major for clearly visible drift, minor for small details. "
-                "Only report what you see or hear. Return JSON {findings:[{target_id, severity, category, "
+                "missing speech, wrong voice, music in the clip; text on screen; anything unsafe. Severity, judged as "
+                "a parent watching a preschool cartoon would notice it: critical = unsafe, or a character is "
+                "unrecognisable; major = a character is clearly the wrong size or look, a required character is "
+                "missing, dialogue is cut off / missing / said by the wrong character, or obvious morphing; minor = "
+                "everything else (framing or camera differing from the keyframe, small flicker, small detail "
+                "changes, loose lip-sync). Do not report the same issue twice. Only report what you see or hear. Return JSON {findings:[{target_id, severity, category, "
                 "description, observed, expected, recommended_action}]}.\n" + "\n".join(legend),
                 refs + [ctx.media(ck)], lambda: {"findings": []})
             n_seen += 1
