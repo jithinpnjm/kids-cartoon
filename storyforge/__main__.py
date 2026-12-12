@@ -21,6 +21,25 @@ import logging
 import sys
 
 
+MIN_GENAI = (3, 9)
+
+
+def check_sdk() -> None:
+    """Warn loudly when the server runs on a google-genai older than the tested one (an old SDK once
+    lost a paid clip: Files.download() had no `destination`)."""
+    try:
+        from importlib.metadata import version
+        v = version("google-genai")
+    except Exception:  # noqa: BLE001
+        print("  WARNING: google-genai is not installed in this Python; run StoryForge.command "
+              "(it uses .venv-storyforge)", file=sys.stderr)
+        return
+    nums = tuple(int(x) for x in v.split(".")[:2] if x.isdigit())
+    if nums < MIN_GENAI:
+        print(f"  WARNING: google-genai {v} is older than {'.'.join(map(str, MIN_GENAI))} ({sys.executable}). "
+              "Start the studio with StoryForge.command, which uses .venv-storyforge.", file=sys.stderr)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="storyforge")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -60,6 +79,7 @@ def main(argv=None):
         Worker(s).run_until_idle(timeout=3600)
         out = s.queue.counts()
     elif a.cmd == "up":
+        check_sdk()
         import threading
         import uvicorn
         import webbrowser
@@ -80,6 +100,7 @@ def main(argv=None):
         finally:
             w.stop()
     elif a.cmd == "serve":
+        check_sdk()
         import uvicorn
         from .runtime import create_app
         from .runtime.app import token_for

@@ -13,3 +13,6 @@ __pycache__/
 .pytest_cache/
 web/node_modules/
 web/dist/
+.venv-storyforge/
+.DS_Store
+web/tsconfig.tsbuildinfo

@@ -13,6 +13,7 @@ import hashlib
 import json
 import traceback
 
+from . import keys as K
 from .agents.base import Blocked, Ctx
 from .agents.catalog import AGENTS
 from .budget import BudgetGuard
@@ -77,7 +78,8 @@ class Studio:
                 if not key:
                     raise ProviderError("GEMINI_API_KEY not found in Keychain, environment or .env", kind="auth")
                 from .providers.gemini import GeminiProvider
-                self._providers[name] = GeminiProvider(key, self.models.price)
+                self._providers[name] = GeminiProvider(key, self.models.price,
+                                                       state_dir=self.settings.root / ".storyforge")
             else:
                 raise ProviderError(f"unknown provider {name}", kind="permanent")
         return self._providers[name]
@@ -99,6 +101,68 @@ class Studio:
         if not cands:  # never fall back silently to a different provider (e.g. offline mock output)
             raise ModelError(f"no {self.settings.default_provider} model offers {agent.capability}")
         return cands[0]
+
+    def checker(self, tier: str, like_model: dict | None = None):
+        """(model, provider) for an inline check. Offline (mock) agents are checked by the mock LLM."""
+        if like_model and like_model.get("provider") == "mock":
+            m = self.models.get("mock-llm")
+        else:
+            m = self.models.for_check(tier)
+        return (m, self.provider(m["provider"])) if m else None
+
+    # ---------------------------------------------------------------- step order (UI gating)
+    STEPS = [("brief", "Brief", "creative_director"), ("script", "Script", "story_architect"),
+             ("storyboard", "Storyboard", "storyboard_director"), ("keyframes", "Keyframes", "visual_artist"),
+             ("clips", "Animation", "animation_director"), ("voices", "Voices", "voice_director"),
+             ("timeline", "Edit (timeline)", "executive_editor"), ("final", "Render", "renderer"),
+             ("final_qa", "Final QA", "final_qa")]
+
+    def progress(self, ep: str) -> dict:
+        """Which production steps are done for an episode, and the next one to do."""
+        def done(key):
+            a = self.store.artifact(key)
+            return bool(a and not a["stale"] and self.store.current(key))
+        from .agents.catalog import committed_script
+        s = committed_script(self, ep)
+        shots = [sh for sc in s.get("scenes", []) for sh in sc.get("shots", [])]
+        lines = [K.line(ep, sh["id"], i, d["who"])[0] for sh in shots for i, d in enumerate(sh.get("dialogue", []))
+                 if d.get("who") != "narrator"]
+        state = {
+            "brief": done(K.brief(ep)[0]), "script": done(K.script(ep)[0]), "storyboard": done(K.storyboard(ep)[0]),
+            "keyframes": bool(shots) and all(done(K.keyframe(ep, sh["id"])[0]) for sh in shots),
+            "clips": bool(shots) and all(done(K.clip(ep, sh["id"])[0]) for sh in shots),
+            "voices": all(done(k) for k in lines) if shots else False,
+            "timeline": done(K.timeline(ep)[0]), "final": done(K.final(ep)[0]),
+            "final_qa": done(K.final_qa(ep)[0]),
+        }
+        # an imported episode (episode.yaml written by hand) has a script but no brief: the brief is behind it
+        state["brief"] = state["brief"] or state["script"]
+        steps = [{"id": i, "label": lbl, "agent": a, "done": state[i]} for i, lbl, a in self.STEPS]
+        nxt = next((x for x in steps if not x["done"]), None)
+        return {"episode": ep, "steps": steps, "next": nxt}
+
+    # what each stage button needs approved first (voices, music and checks may run any time after the script)
+    GATES = {"storyboard_director": ["script"], "visual_artist": ["script", "storyboard"],
+             "animation_director": ["script"], "executive_editor": ["script", "keyframes"],
+             "renderer": ["timeline"], "final_qa": ["final"]}
+
+    def preflight(self, agent_id: str, payload: dict) -> str | None:
+        """Why a stage can't run yet, as 'Next step: X'; None when it can."""
+        ep = payload.get("episode")
+        if not ep or agent_id not in self.GATES:
+            return None
+        st = {x["id"]: x for x in self.progress(ep)["steps"]}
+        for step in self.GATES[agent_id]:
+            if not st[step]["done"]:
+                return f"Next step: {st[step]['label']} - approve it before this step"
+        if agent_id == "animation_director" and payload.get("shot") \
+                and not self._done_key(K.keyframe(ep, payload["shot"])[0]):
+            return f"Next step: approve the keyframe for {payload['shot']} (Storyboard page)"
+        return None
+
+    def _done_key(self, key: str) -> bool:
+        a = self.store.artifact(key)
+        return bool(a and not a["stale"] and self.store.current(key))
 
     def set_agent_model(self, agent_id: str, model_id: str | None):
         if agent_id not in self.agents:
@@ -241,6 +305,8 @@ class Studio:
                 self._record_cost(ctx_ref[0], job, failed=True)
             key = self.secrets.get(GEMINI) if model_is_google(self, agent.id) else None
             err = {"kind": e.kind, "message": redact(str(e), key or "")}
+            if e.provider_request_id:  # e.g. the paid video file the retry downloads again
+                err["provider_file"] = e.provider_request_id
             self._exec_error(exec_id, job, agent, started, err)
             self.queue.fail(job["id"], err, e.retryable)
             return {"status": "failed", "error": err}

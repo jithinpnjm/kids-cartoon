@@ -13,7 +13,10 @@ from pydantic import BaseModel
 
 from ..contracts import AgentResult, ArtifactRef, ProposedArtifact
 from ..prompts import Prompt
-from ..providers.base import Media, Provider, Usage
+from ..providers.base import Media, Provider, ProviderError, Usage
+
+CHECK_TIMEOUT = 120      # seconds per validator call; one retry, then "check failed - review manually"
+SERIOUS = ("major", "critical")
 
 if TYPE_CHECKING:  # pragma: no cover
     from ..studio import Studio
@@ -56,6 +59,7 @@ class Ctx:
     outputs: list[Output] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
+    checks: list[dict] = field(default_factory=list)
 
     # ---- inputs
     def content(self, key: str, default=None):
@@ -92,6 +96,53 @@ class Ctx:
     def review(self, prompt: str, media: list[Media], mock) -> dict:
         return self._m(self.provider.review(self.model["model_id"], f"{self.prompt.text}\n\n{prompt}", media, mock=mock))
 
+    # ---- inline validation (tiered: quick checker once per item, strong model only on escalation)
+    def check(self, target: str, prompt: str, media: list[Media], mock=None, *, tier: str = "quick") -> dict:
+        """Validate one freshly generated item. Never raises: a validator that times out twice yields
+        `check_failed` ("review manually") instead of holding the job."""
+        mock = mock or (lambda: {"findings": []})
+        prompt += ("\nIf you cannot judge something with confidence, set \"uncertain\": true in the JSON instead of "
+                   "guessing.")
+        out = self._check_once(tier, prompt, media, mock)
+        serious = any(str(f.get("severity", "")).lower() in SERIOUS for f in out.get("findings", []))
+        if tier == "quick" and not out.get("check_failed") and (serious or out.get("uncertain")):
+            strong = self._check_once("strong", prompt, media, mock)
+            if strong.get("check_failed"):
+                out["escalation_failed"] = strong["check_failed"]
+            else:
+                out = {**strong, "escalated": True}
+        out["target"] = target
+        self.checks.append(out)
+        if out.get("check_failed"):
+            self.warnings.append(f"{target}: {out['check_failed']}")
+        for f in out.get("findings", []):
+            self.warnings.append(f"{target} check ({str(f.get('severity', 'minor')).lower()}): "
+                                 f"{f.get('description') or f.get('observed') or f}")
+        return out
+
+    def _check_once(self, tier: str, prompt: str, media: list[Media], mock) -> dict:
+        found = self.studio.checker(tier, self.model)
+        if not found:
+            return {"findings": [], "check_failed": f"no {tier} checker model available - review manually"}
+        model, provider = found
+        last = "unknown error"
+        for _ in range(2):
+            try:
+                r, u = provider.review(model["model_id"], prompt, media, mock=mock, timeout=CHECK_TIMEOUT)
+                self.usage.append(u)
+                r = r if isinstance(r, dict) else {}
+                r.setdefault("findings", [])
+                r["checked_by"] = model["model_id"]
+                return r
+            except ProviderError as e:
+                if e.usage is not None:
+                    self.usage.append(e.usage)
+                last = str(e)
+                if e.kind in ("auth", "permanent", "budget"):
+                    break
+        return {"findings": [], "check_failed": f"check failed - review manually ({last[:200]})",
+                "checked_by": model["model_id"]}
+
     # ---- outputs
     def propose(self, artifact_type: str, keys: tuple[str, str | None], *, content=None, media: Media | None = None,
                 based_on: list[str] | None = None):
@@ -113,7 +164,7 @@ class Ctx:
                                          file_outputs=[f"<{o.media.mime}>"] if o.media else []))
         return AgentResult(status="PROPOSED", summary=summary, proposed_artifacts=arts,
                            change_summary={"changed_fields": changed or [], "preserved_fields": preserved or []},
-                           assumptions=self.assumptions, warnings=self.warnings,
+                           assumptions=self.assumptions, warnings=self.warnings, checks=self.checks,
                            usage={"calls": len(self.usage), "cost_usd": self.cost,
                                   "by_kind": {u.kind: u.units for u in self.usage}})
 

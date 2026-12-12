@@ -188,6 +188,11 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
     def projects():
         return s.db.all("SELECT id, kind, slug, title, series_id, current_revision, created_at FROM projects ORDER BY kind, slug")
 
+    @api.get("/projects/{slug}/progress", dependencies=A)
+    def project_progress(slug: str):
+        """Production steps done so far and the next one (drives the 'Next step' pointer in the UI)."""
+        return s.progress(slug)
+
     @api.get("/projects/{slug}/artifacts", response_model=list[ArtifactOut], dependencies=A)
     def project_artifacts(slug: str, type: str | None = None):
         p = s.store.project(slug) or err(KeyError(f"no project {slug}"), 404)
@@ -264,6 +269,9 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
     @api.post("/estimate", dependencies=A)
     def estimate(body: EstimateIn):
         a = s.agents.get(body.agent_id) or err(KeyError("unknown agent"), 404)
+        why = s.preflight(a.id, body.payload)
+        if why:  # the UI disables the button and shows this as the pointer to the next step
+            raise HTTPException(409, why)
         try:
             p = a.Input.model_validate(body.payload)
             m = s.agent_model(a.id)

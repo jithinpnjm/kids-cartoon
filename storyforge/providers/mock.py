@@ -98,7 +98,7 @@ class MockProvider(Provider):
         self._enter("music", model)
         return Media(tiny_wav(f"music:{prompt}", 2.0), ".mp3", "audio/mpeg"), Usage("music", 1, 0.0, model)
 
-    def review(self, model, prompt, media, *, mock=None):
+    def review(self, model, prompt, media, *, mock=None, timeout=None):
         self._enter("review", model)
         return (mock() if mock else {}), Usage("qa", 1, 0.0, model)
 

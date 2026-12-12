@@ -1,0 +1,27 @@
+audience_age: 2-6
+characters:
+- bobo
+- max
+- pip
+- mia
+constraints:
+- 'Age-appropriate safety: Ocean water must be calm, shallow, and non-threatening at all times; waves
+  must never present danger or cause distress.'
+- 'No unsafe behaviors to imitate: Safe play near water only, with gentle sand-building activities.'
+- 'Visual style adherence: Cute 2D preschool animation look, flat colors, soft pastel palette, thick clean
+  rounded outlines, big friendly eyes, no text, no letters, no logos, no watermarks.'
+- 'Music and audio: The chant ''Scoop, pat, try again!'' and background music must be 100% original preschool
+  compositions.'
+- 'Pacing and runtime: Target duration of 120 seconds tailored for toddlers and preschoolers (ages 2-6).'
+- 'Asset fidelity: Strictly use committed character designs for Bobo, Max, Pip, and Mia, and committed
+  location design for beach.'
+idea: At the beach, a gentle wave washes away Bobo's freshly built sandcastle, leaving him disheartened.
+  His friends Max, Pip, and Mia quickly rally to help, each contributing digging, fetching shells, and
+  carrying water to rebuild together with a cheerful chant. Their collaborative effort creates a magnificent,
+  resilient sandcastle that easily withstands the next friendly wave.
+lesson: When something goes wrong, we can try again - and friends make it easier
+locations:
+- beach
+target_seconds: 120
+title: The Sandcastle Team
+tone: Warm, encouraging, cheerful, and cooperative

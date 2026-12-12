@@ -19,13 +19,18 @@ models:
     provider: google
     api_version: v1beta
     preview: true
-    preferred_for_agents: [story_qa, continuity_supervisor, executive_editor, final_qa]
+    # Tiered checks: only the script review, the final review and escalations from the quick checker use it.
+    preferred_for_agents: [story_qa, final_qa]
+    check_role: strong
     capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     notes: price unpublished; conservative estimate
     price: {per_mtok_in: 4.0, per_mtok_out: 20.0, estimate_per_call: 0.05}
   gemini-3.5-flash:
+    # Quick checker: validates each keyframe / clip once, right after it is generated.
     provider: google
     api_version: v1beta
+    preferred_for_agents: [continuity_supervisor]
+    check_role: quick
     capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     price: {per_call: 0.005}
   gemini-nano-banana-3:

@@ -1,0 +1,63 @@
+{
+  "decision": "PASS",
+  "findings": [
+    {
+      "blocks_release": false,
+      "category": "audio",
+      "description": "The sound effect describes sand plopping rather than water being poured onto the sandcastle base.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "SFX matching Mia pouring water from her bucket onto sand (e.g., gentle water pouring and soft soaking sound).",
+      "finding_id": "qa_llm_1",
+      "observed": "sfx is \"plop of damp sand\" while action is \"carefully pours a little sea water onto the castle base to make the sand firm.\"",
+      "recommended_action": "edit",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_17"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Castle architecture shifts from plural \"towers\" during building to \"one tall central tower\" in the reveal.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent singular tower description matching shot_21 (\"one tall central tower\") and shot_22 (\"the central tower\").",
+      "finding_id": "qa_llm_2",
+      "observed": "action states \"they build the towers together in harmony\" (plural), while shot_21 and shot_22 depict a single central tower.",
+      "recommended_action": "edit",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_19"
+    },
+    {
+      "blocks_release": false,
+      "category": "visual",
+      "description": "All four characters are listed in the shot and Max delivers native dialogue, but none of the characters are placed or described reacting in the visual action.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Action description explicitly includes the friends watching beside the castle and Max reacting/speaking in frame to align with characters and native dialogue.",
+      "finding_id": "qa_llm_3",
+      "observed": "characters is [\"bobo\", \"max\", \"pip\", \"mia\"] and Max speaks \"It did not wash away!\", but action only describes \"The wave laps gently around the thick sand wall and slides back; the castle stands firm and tall.\"",
+      "recommended_action": "edit",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_25"
+    }
+  ],
+  "scope": "timeline",
+  "scores": {
+    "audio_visual": 9.0,
+    "continuity": 9.0,
+    "pacing_runtime": 10.0,
+    "safety_age_fit": 10.0,
+    "story_clarity": 9.0
+  },
+  "summary": "PASS with 3 minor polish findings and no critical or major issues. The script fully adheres to the committed brief and character bible: total runtime is exactly 120 seconds across 28 well-paced 4-5s shots with music cues aligned to story beats (25s, 54s, 94s, 120s); only the four approved cast members (Bobo, Max, Pip, Mia) and approved beach location appear; water play is calm, shallow, and explicitly modeled safely back from the tide line; the lesson is shown through cooperative action and the original chant \"Scoop, pat, try again!\" rather than lectured; and all dialogue is short and clear for ages 2-6. Assumptions: in shot_20, Bobo and Max's matching dialogue entries are assumed to be performed in unison (\"sing out together\") so they fit comfortably within 4 seconds; downstream production is assumed to enforce the 2D pastel visual style constraint (no text/letters/logos/watermarks) and 100% original music generation. Warnings: if shot_20 is rendered sequentially rather than in unison, two sung chant lines in 4 seconds may feel rushed for preschoolers.",
+  "target_id": "ep02-sandcastle-team"
+}

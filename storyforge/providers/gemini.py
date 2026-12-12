@@ -69,11 +69,27 @@ def classify(e: Exception) -> str:
 class GeminiProvider(Provider):
     name = "google"
 
-    def __init__(self, api_key: str, price, client=None):
-        """price(model_id, kind, units, extra) -> USD."""
+    def __init__(self, api_key: str, price, client=None, state_dir: Path | None = None):
+        """price(model_id, kind, units, extra) -> USD. state_dir keeps the file ids of paid videos whose
+        download failed, so the retry downloads them again for free instead of paying for a new one."""
         self._key = api_key
         self._price = price
         self._client = client
+        self._pending = (Path(state_dir) / "pending_downloads.json") if state_dir else None
+
+    # ---- paid-but-not-downloaded videos (provider files live ~48 h)
+    def _pending_load(self) -> dict:
+        import json
+        try:
+            return json.loads(self._pending.read_text()) if self._pending and self._pending.exists() else {}
+        except Exception:  # noqa: BLE001
+            return {}
+
+    def _pending_save(self, d: dict):
+        import json
+        if self._pending:
+            self._pending.parent.mkdir(parents=True, exist_ok=True)
+            self._pending.write_text(json.dumps(d, indent=1))
 
     @property
     def client(self):
@@ -87,14 +103,15 @@ class GeminiProvider(Provider):
 
     CALL_TIMEOUT = 480  # seconds; the SDK's own timeout does not cover every hang
 
-    def _call(self, **kw):
+    def _call(self, timeout: float | None = None, **kw):
         import concurrent.futures as cf
+        limit = timeout or self.CALL_TIMEOUT
         ex = cf.ThreadPoolExecutor(1)
         fut = ex.submit(self.client.interactions.create, **kw)
         try:
-            return fut.result(timeout=self.CALL_TIMEOUT)
+            return fut.result(timeout=limit)
         except cf.TimeoutError:
-            raise ProviderError(f"the provider did not answer within {self.CALL_TIMEOUT}s", kind="transient") from None
+            raise ProviderError(f"the provider did not answer within {limit:.0f}s", kind="transient") from None
         except ProviderError:
             raise
         except Exception as e:  # noqa: BLE001
@@ -137,7 +154,23 @@ class GeminiProvider(Provider):
             self._usage("image", model, 1, r=r)
 
     def generate_video(self, model, prompt, refs, *, aspect_ratio="16:9", resolution="720p", seconds=5):
+        import hashlib
         secs = int(round(seconds))
+        h = hashlib.sha256(f"{model}|{prompt}|{aspect_ratio}|{resolution}|{secs}".encode())
+        for m in refs:
+            h.update(hashlib.sha256(m.data).digest())
+        req_key = h.hexdigest()
+        pend = self._pending_load()
+        hit = pend.get(req_key)
+        if hit and time.time() - hit["at"] < 46 * 3600:  # already paid for: just fetch the file again
+            try:
+                data = self._download(hit["uri"])
+                pend.pop(req_key, None)
+                self._pending_save(pend)
+                return Media(data, ".mp4", "video/mp4"), Usage("video", secs, 0.0, model, hit["uri"],
+                                                               {"recovered_download": True})
+            except ProviderError:
+                pass  # expired or gone: generate again
         r = self._call(model=model, input=[*map(_part, refs), {"type": "text", "text": prompt}],
                        response_format={"type": "video", "aspect_ratio": aspect_ratio, "resolution": resolution,
                                         "duration": f"{secs}s", "delivery": "uri"})
@@ -155,11 +188,20 @@ class GeminiProvider(Provider):
                     raise ProviderError("video generation failed at the provider", kind="transient",
                                         usage=self._usage("video", model, secs, {"resolution": resolution}, r))
                 time.sleep(5)
+            # remember the paid file before downloading, so a failed download can be retried for free
+            pend[req_key] = {"uri": v.uri, "at": time.time(), "model": model, "seconds": secs}
+            self._pending_save(pend)
             try:
                 data = self._download(v.uri)
-            except ProviderError as e:  # generated (and billed) but lost: report the cost
-                e.usage = self._usage("video", model, secs, {"resolution": resolution}, r)
-                raise
+            except Exception as e:  # noqa: BLE001  generated (and billed) but not downloaded: report the cost
+                err = e if isinstance(e, ProviderError) else ProviderError(
+                    f"video finished but the download failed ({type(e).__name__}: {str(e)[:200]}); "
+                    "the retry fetches the same paid file", kind="transient")
+                err.usage = self._usage("video", model, secs, {"resolution": resolution}, r)
+                err.provider_request_id = v.uri
+                raise err from None
+            pend.pop(req_key, None)
+            self._pending_save(pend)
         return Media(data, ".mp4", "video/mp4"), self._usage("video", model, secs, {"resolution": resolution}, r)
 
     def _download(self, uri: str) -> bytes:
@@ -196,13 +238,14 @@ class GeminiProvider(Provider):
             self._usage("music", model, 1, r=r)
 
     # ---------------------------------------------------------------- review
-    def review(self, model, prompt, media, *, mock=None):
-        return self.generate_json(model, prompt, "", mock=None) if not media else self._review(model, prompt, media)
+    def review(self, model, prompt, media, *, mock=None, timeout=None):
+        return self.generate_json(model, prompt, "", mock=None) if not media else self._review(model, prompt, media, timeout)
 
-    def _review(self, model, prompt, media):
+    def _review(self, model, prompt, media, timeout=None):
         import json
         import re
-        r = self._call(model=model, input=[*(_part(_for_review(m)) for m in media), {"type": "text", "text": prompt}])
+        r = self._call(timeout=timeout, model=model,
+                       input=[*(_part(_for_review(m)) for m in media), {"type": "text", "text": prompt}])
         t = getattr(r, "output_text", None) or ""
         m = re.search(r"\{.*\}", t, re.S)
         if not m:

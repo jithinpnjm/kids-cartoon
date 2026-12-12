@@ -70,6 +70,14 @@ function ProposalCard({ p }: { p: ProposalOut }) {
           {changed.length > 8 && <Badge>+{changed.length - 8} more</Badge>}
         </div>
       )}
+      {(r?.checks ?? []).map((c: any, i: number) => (
+        <div key={i} className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          {c.check_failed ? <Badge tone="amber">check failed — review manually</Badge>
+            : c.findings?.length ? <Badge tone="amber">{c.findings.length} issue(s) found</Badge>
+            : <Badge tone="green" dot>passed the check</Badge>}
+          <span className="text-zinc-500">{c.target} · checked by {c.checked_by ?? "validator"}{c.escalated ? " (escalated to the strong validator)" : ""}</span>
+        </div>
+      ))}
       {(r?.warnings ?? []).map((w: string) => <div key={w} className="mt-2 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-200">{w}</div>)}
       {invalid && <div className="mt-2 rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{JSON.stringify((p.impact as any).invalid)}</div>}
 

@@ -17,10 +17,84 @@ from .. import keys as K
 from ..contracts import (CreativeBrief, EpisodeScript, QAFinding, QAReport, Storyboard, StoryboardShot,
                          Timeline, TimelineClip, ArtifactRef, coerce_finding)
 from ..providers.base import Media
-from .base import Agent, Blocked, Ctx, Need
+from ..providers.base import ProviderError
+from .base import CHECK_TIMEOUT, Agent, Blocked, Ctx, Need
 
 CAMERAS = ["wide", "medium", "close-up", "extreme close-up", "over-the-shoulder", "low angle", "high angle"]
 MOVES = ["static", "slow push-in", "pull back", "pan left", "pan right", "tracking (follow)", "orbit", "tilt up"]
+
+
+# ------------------------------------------------------------------ inline checks (one call per new item)
+KEYFRAME_CHECK = (
+    "Validate this newly generated cartoon keyframe (last attachment) against the model sheets. Shot: {shot} "
+    "Characters that must appear: {names}. Report findings: a character drifting from its model sheet (species, "
+    "colours, markings, outfit, proportions, size relative to others); a required character missing or an extra "
+    "one; the picture contradicting the shot; text, letters or logos; anything unsafe for ages 2-6. Severity: "
+    "critical = unsafe or unrecognisable character, major = clearly wrong look/size or missing character, minor = "
+    "small details. Only report what you can see. Return JSON {{findings:[{{severity, category, description}}], "
+    "uncertain: bool}}.\n")
+CLIP_CHECK = (
+    "Validate this newly generated animated clip (last attachment). Compare it with its starting keyframe and the "
+    "model sheets. Script action: {action}. Dialogue: {dialogue}. Report findings: a character changing size, "
+    "shape, colours or features; a missing or extra character; morphing, extra limbs, flicker; missing, cut-off or "
+    "wrong-speaker speech, music in the clip; text on screen; anything unsafe. Severity as a parent watching a "
+    "preschool cartoon would notice: critical = unsafe or unrecognisable, major = clearly wrong size/look, missing "
+    "character, dialogue cut off/missing/wrong speaker, obvious morphing; minor = everything else. Do not repeat "
+    "an issue. Return JSON {{findings:[{{severity, category, description}}], uncertain: bool}}.\n")
+
+
+FINAL_QA_PROMPT = (
+    "Review the final episode as the release reviewer for ages 2-6. Compare it with the model sheets and the shot "
+    "list. Report findings (target_id = shot id, with approximate timestamp in observed): character identity drift "
+    "or a wrong/missing/extra character; picture contradicting the shot's action; dialogue problems (missing, "
+    "wrong speaker, mismatched with the script); visual glitches (morphing, extra limbs, text/letters/logos); "
+    "pacing problems; anything unsafe or frightening. Severity: critical = safety or unusable shot, major = clearly "
+    "visible to a viewer, minor = small polish. Only report what you actually see. Return JSON "
+    "{scores:{story_fidelity, character_continuity, visual_quality, animation_quality, audio_quality, "
+    "safety: 0-10}, findings:[{target_id, severity, category, description, observed, expected, "
+    "recommended_action}], decision: PASS|CONDITIONAL|REJECT, summary}.\n\n")
+
+
+def _shot_times(shots: list[dict]) -> list[tuple[float, float]]:
+    out, t = [], 0.0
+    for sh in shots:
+        d = float(sh.get("seconds", 5))
+        out.append((t, d))
+        t += d
+    return out
+
+
+def sample_frames(video: Media | None, times: list[float]) -> list[tuple[float, Media]]:
+    """One 480p JPEG per timestamp (FFmpeg). Empty when FFmpeg or the video is unusable (fall back to the video)."""
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    if not video or not shutil.which("ffmpeg"):
+        return []
+    out = []
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "v.mp4"
+        src.write_bytes(video.data)
+        for n, ts in enumerate(times):
+            dst = Path(td) / f"f{n}.jpg"
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(ts), "-i", str(src), "-frames:v", "1",
+                                "-vf", "scale=-2:480", "-q:v", "4", str(dst)], capture_output=True, timeout=60)
+            if r.returncode or not dst.exists() or not dst.stat().st_size:
+                # past the end of a short (mock) video: try its first frame
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-frames:v", "1", "-vf",
+                                "scale=-2:480", str(dst)], capture_output=True, timeout=60)
+            if dst.exists() and dst.stat().st_size:
+                out.append((ts, Media(dst.read_bytes(), ".jpg", "image/jpeg")))
+    return out if len(out) == len(times) else []
+
+
+def check_label(r: dict) -> str:
+    if r.get("check_failed"):
+        return "check failed - review manually"
+    n = len(r.get("findings", []))
+    who = r.get("checked_by", "validator") + (" (escalated)" if r.get("escalated") else "")
+    return f"{who}: {'passed' if not n else f'{n} issue(s)'}"
 
 
 # ------------------------------------------------------------------ helpers
@@ -473,8 +547,14 @@ class VisualArtist(Agent):
                   f"Shot: {x['keyframe_prompt']}\nContinuity: {'; '.join(x['continuity_notes']) or 'none'}"
                   + (f"\nThe previous version was rejected by the reviewer. Fix exactly this: {p.fix_notes}"
                      if p.fix_notes else ""))
-        ctx.propose("keyframe", K.keyframe(p.episode, p.shot), media=ctx.image(prompt, refs))
-        return ctx.result(f"Keyframe for {p.shot}")
+        img = ctx.image(prompt, refs)
+        ctx.propose("keyframe", K.keyframe(p.episode, p.shot), media=img)
+        sheets = [m for m in refs if m is not plate]
+        legend = [f"attachment {i + 1}: {l.split(' is ', 1)[1]}"
+                  for i, l in enumerate(e for e in legend if "model sheet" in e)]
+        r = ctx.check(p.shot, KEYFRAME_CHECK.format(shot=x["keyframe_prompt"], names=names)
+                      + "\n".join(legend + [f"attachment {len(sheets) + 1}: the new keyframe"]), sheets + [img])
+        return ctx.result(f"Keyframe for {p.shot} · {check_label(r)}")
 
 
 # ------------------------------------------------------------------ 8. Animation Director
@@ -534,7 +614,12 @@ class AnimationDirector(Agent):
         clip = ctx.video(prompt, refs, aspect_ratio=s.get("aspect_ratio", "16:9"),
                          resolution=s.get("resolution", "720p"), seconds=float(sh.get("seconds", 5)))
         ctx.propose("clip", K.clip(p.episode, p.shot), media=clip)
-        return ctx.result(f"Clip for {p.shot}")
+        r = ctx.check(p.shot, CLIP_CHECK.format(action=sh.get("action", ""), dialogue=json.dumps(
+            sh.get("dialogue", []), ensure_ascii=False)) + "\n".join(
+            [f"attachment 1: the approved keyframe the clip must start from"]
+            + [f"attachment {i + 2}: {l.split(' is ', 1)[1]}" for i, l in enumerate(legend[1:])]
+            + [f"attachment {len(refs) + 1}: the new animated clip"]), refs + [clip])
+        return ctx.result(f"Clip for {p.shot} · {check_label(r)}")
 
 
 # ------------------------------------------------------------------ 9. Voice Director
@@ -886,7 +971,7 @@ class FinalQA(Agent):
         s = committed_script(studio, p.episode)
         cast = sorted({c for sc in s.get("scenes", []) for sh in sc.get("shots", []) for c in sh.get("characters", [])})
         return ([Need(key=K.final(p.episode)[0]), Need(key=K.script(p.episode)[0]),
-                 Need(key=K.brief(p.episode)[0], required=False)]
+                 Need(key=K.brief(p.episode)[0], required=False), Need(key=K.subtitles(p.episode)[0], required=False)]
                 + [Need(key=K.character_sheet(c)[0], required=False) for c in cast])
 
     def estimate(self, p, studio, model):
@@ -910,19 +995,35 @@ class FinalQA(Agent):
             return {"scores": {"story_fidelity": 8, "character_continuity": 8, "visual_quality": 8,
                                "animation_quality": 8, "audio_quality": 8, "safety": 10},
                     "findings": [], "decision": "PASS", "summary": "Mock review."}
-        r = ctx.review(
-            "Watch the final episode video (last attachment) as the release reviewer for ages 2-6. Compare it with "
-            "the model sheets and the shot list. Report findings (target_id = shot id, with approximate timestamp in "
-            "observed): character identity drift or a wrong/missing/extra character; picture contradicting the "
-            "shot's action; audio problems (missing, cut-off or wrong-voice dialogue, music drowning speech, "
-            "clipping, silence); visual glitches (morphing, extra limbs, flicker, text/letters/logos); pacing "
-            "problems; anything unsafe or frightening. Severity: critical = safety or unusable shot, major = clearly "
-            "visible to a viewer, minor = small polish. Only report what you actually see or hear. Return JSON "
-            "{scores:{story_fidelity, character_continuity, visual_quality, animation_quality, audio_quality, "
-            "safety: 0-10}, findings:[{target_id, severity, category, description, observed, expected, "
-            "recommended_action}], decision: PASS|CONDITIONAL|REJECT, summary}.\n\n"
-            + "\n".join(legend) + f"\nlast attachment: the final video.\nSHOT LIST:\n{json.dumps(shots, ensure_ascii=False)}",
-            refs + [video], mock)
+        frames = sample_frames(video, [round(st + 0.5 * d, 2) for st, d in _shot_times(shots)])
+        subs = ctx.media(K.subtitles(ep)[0])
+        transcript = subs.data.decode("utf-8", "replace")[:6000] if subs else "(no subtitles)"
+        if frames:  # one still per shot + the transcript: far smaller and faster than uploading the whole video
+            media = refs + [f for _, f in frames]
+            what = ("The episode is given as one still per shot, in order (attachments after the model sheets: "
+                    + ", ".join(f"shot {sh['id']} at {ts}s" for (ts, _), sh in zip(frames, shots))
+                    + f"), plus the dialogue transcript (SRT) below. Judge audio only from the transcript and the "
+                    f"shot list.\nTRANSCRIPT:\n{transcript}\n")
+        else:
+            media, what = refs + [video], "last attachment: the final video.\n"
+        r = None
+        for _ in range(2):  # 2-minute limit, one retry, then "review manually" instead of hanging
+            try:
+                r = ctx._m(ctx.provider.review(ctx.model["model_id"], f"{ctx.prompt.text}\n\n" + FINAL_QA_PROMPT
+                                               + "\n".join(legend) + "\n" + what
+                                               + f"SHOT LIST:\n{json.dumps(shots, ensure_ascii=False)}",
+                                               media, mock=mock, timeout=CHECK_TIMEOUT))
+                break
+            except ProviderError as e:
+                if e.usage is not None:
+                    ctx.usage.append(e.usage)
+                if e.kind in ("auth", "permanent", "budget"):
+                    raise
+                err = str(e)
+        if r is None:
+            r = {"findings": [], "decision": "CONDITIONAL",
+                 "summary": f"check failed - review manually ({err[:200]})"}
+            ctx.warnings.append("final check failed twice - watch the video and review it manually")
         findings = []
         for i, f in enumerate(r.get("findings", []), 1):
             try:

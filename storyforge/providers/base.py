@@ -58,7 +58,8 @@ class Provider(ABC):
     def music(self, model: str, prompt: str) -> tuple[Media, Usage]: ...
 
     @abstractmethod
-    def review(self, model: str, prompt: str, media: list[Media], *, mock=None) -> tuple[dict, Usage]: ...
+    def review(self, model: str, prompt: str, media: list[Media], *, mock=None,
+               timeout: float | None = None) -> tuple[dict, Usage]: ...
 
     def list_models(self) -> list[str]:
         return []

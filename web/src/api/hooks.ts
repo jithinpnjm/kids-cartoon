@@ -44,6 +44,10 @@ export const useArtifacts = (slug?: string) =>
     },
   });
 
+export type Progress = { episode: string; steps: { id: string; label: string; agent: string; done: boolean }[]; next: { id: string; label: string; agent: string } | null };
+export const useProgress = (slug?: string) =>
+  useQuery({ queryKey: ["progress", slug], enabled: !!slug, refetchInterval: 4000, queryFn: () => api<Progress>(`/projects/${slug}/progress`) });
+
 export function shotsOf(s?: Script | null): { scene?: Scene; shot: Shot }[] {
   if (!s) return [];
   if (s.scenes?.length) return s.scenes.flatMap((scene) => scene.shots.map((shot) => ({ scene, shot })));
@@ -66,7 +70,7 @@ export function useEstimate(agent_id: string, payload: Record<string, unknown>, 
 export function useInvalidateAll() {
   const qc = useQueryClient();
   return () => {
-    for (const k of ["jobs", "proposals", "artifacts", "status", "budget", "agents", "projects", "models"]) qc.invalidateQueries({ queryKey: [k] });
+    for (const k of ["jobs", "proposals", "artifacts", "status", "budget", "agents", "projects", "models", "progress", "estimate"]) qc.invalidateQueries({ queryKey: [k] });
   };
 }
 
