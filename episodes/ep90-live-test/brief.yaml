@@ -1,0 +1,22 @@
+audience_age: 2-6
+characters:
+- bobo
+- pip
+- max
+constraints:
+- Runtime strictly targeted at 30 seconds for toddler attention span.
+- 'Preschool safety: gentle swinging motions only; no standing on swing, jumping off, or pushing dangerously.'
+- 'Character dynamics: Bobo''s initial lack of sharing must be purely oblivious joy, never intentional
+  exclusion or meanness.'
+- 'Visual style adherence: cute 2D cartoon, flat colors, soft pastel palette, thick rounded outlines,
+  big friendly eyes, no visible text or logos.'
+- 'Assumption: Garden location provides the existing apple tree swing as defined in committed location
+  spec.'
+idea: Pip wants a turn on the apple-tree swing, but Bobo is swinging so happily he does not notice. Max
+  helps them take turns and everyone has more fun.
+lesson: Taking turns makes play more fun
+locations:
+- garden
+target_seconds: 30
+title: The Apple Swing
+tone: Gentle, cheerful, playful, and warm

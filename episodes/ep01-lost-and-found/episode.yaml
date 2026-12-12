@@ -1,0 +1,128 @@
+aspect_ratio: '16:9'
+id: ep01-lost-and-found
+idea: Bobo misplaces his favorite bamboo shoot in the garden and feels sad. His cheerful friend Max notices
+  and steps in to help search, leading to a joyful discovery together.
+lesson: Helping each other
+logline: When Bobo loses his favorite bamboo shoot in the garden, his loyal friend Max happily joins the
+  search to find it together.
+music:
+  cues:
+  - from: 0
+    id: cue_01
+    prompt: Gentle, inquisitive acoustic guitar and soft xylophone melody, sweet preschool tone
+    to: 13
+  - from: 13
+    id: cue_02
+    prompt: Bouncy, playful pizzicato strings and cheerful flute for searching together
+    to: 21
+  - from: 21
+    id: cue_03
+    prompt: Bright, uplifting preschool fanfare with warm marimba and celebratory sweet bells
+    to: 30
+notes: []
+resolution: 720p
+scenes:
+- description: The sunny back garden with green lawn, vibrant flower beds, and an apple tree with a swing.
+  id: scene_01
+  location: garden
+  shots:
+  - action: Bobo stands on the lush green lawn, looking around with a puzzled tilt of his round head.
+    camera: wide
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Oh no. Where is my bamboo shoot?
+      who: bobo
+    id: shot_01
+    move: slow push-in
+    seconds: 4
+    sfx: gentle morning birdsong, light breeze
+    transition: cut
+  - action: Bobo pats his fluffy tummy and looks down at the grass with big, gentle puppy-dog eyes.
+    camera: medium
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: I had it right here earlier!
+      who: bobo
+    id: shot_02
+    move: static
+    seconds: 4
+    sfx: soft rustling grass
+    transition: cut
+  - action: Max happily trots into frame with his tail wagging, coming to a gentle stop beside Bobo.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: Do not worry! I can help you!
+      who: max
+    id: shot_03
+    move: tracking (follow)
+    seconds: 5
+    sfx: playful puppy footsteps, cheery tail swish
+    transition: cut
+  - action: Max gently sniffs along the edge of the colorful flower bed as Bobo peers behind the apple
+      tree trunk.
+    camera: close-up
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: Let us check by the flowers!
+      who: bobo
+    id: shot_04
+    move: pan right
+    seconds: 4
+    sfx: cute sniffing sound, soft leaf rustle
+    transition: cut
+  - action: Max perks his floppy ears and points his nose happily toward the wooden swing under the tree.
+    camera: medium
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: Look! Behind the wooden swing!
+      who: max
+    id: shot_05
+    move: static
+    seconds: 4
+    sfx: cheerful puppy yip, discovery sparkle chime
+    transition: cut
+  - action: Bobo scoops up the bright green bamboo shoot from the soft grass and hugs it happily to his
+      chest.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Yay! Thank you for helping, Max!
+      who: bobo
+    id: shot_06
+    move: pull back
+    seconds: 4
+    sfx: delighted giggle, happy chime
+    transition: cut
+  - action: Bobo and Max share a cheerful high-paw and do a little joyful jump together in the bright
+      sunshine.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: Friends always help each other!
+      who: max
+    id: shot_07
+    move: slow push-in
+    seconds: 5
+    sfx: soft paw tap, playful bouncing boing
+    transition: cut
+target_seconds: 30
+title: Lost and Found

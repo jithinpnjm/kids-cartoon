@@ -1,0 +1,15 @@
+{
+  "decision": "PASS",
+  "findings": [],
+  "scope": "timeline",
+  "scores": {
+    "brief_and_bible_adherence": 10.0,
+    "clarity_and_dialogue": 9.0,
+    "continuity": 9.0,
+    "pacing_and_runtime": 10.0,
+    "safety_and_age_fit": 10.0,
+    "story_and_lesson": 9.0
+  },
+  "summary": "The script (ep90-live-test) meets all Story QA criteria for ages 2-6 and strictly adheres to the committed creative brief and character bible. Runtime totals exactly 30 seconds across 7 well-paced shots (4+4+4+5+4+4+5s) with aligned music cues (0-12s, 12-30s). Safety constraints are honored throughout (gentle swaying, standing safely clear in shot_04, bringing the swing to a gentle halt before stepping off in shot_05, holding both ropes securely in shot_06). Bobo's initial obliviousness is purely joyful, the lesson is visually demonstrated through cooperative play, dialogue is short and toddler-friendly, and all cast, location, and wardrobe/prop details (Bobo's red bandana, Pip's star sunglasses, Max's collar tag) are consistent with the character bible without hallucinations. Assumptions: assumes the committed garden location spec provides the wooden apple-tree swing and that downstream visual production enforces the flat-color pastel 2D style with no visible text or logos. Warnings: ensure visual prompts/keyframes keep Bobo holding the swing ropes safely in shot_01 and shot_03, and maintain consistent cartoon character scaling so Pip can plausibly hold both swing ropes in shot_06.",
+  "target_id": "ep90-live-test"
+}

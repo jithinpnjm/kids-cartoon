@@ -1,0 +1,393 @@
+{
+  "decision": "CONDITIONAL",
+  "findings": [
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Opening framing departs from the approved starting keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Clip starts at 00:00 matching the wide framing of the approved keyframe.",
+      "finding_id": "qa_clip_shot_01_1",
+      "observed": "00:00-00:03: Clip starts zoomed in on Bobo and pulls out to match the keyframe at the end.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_01"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Bobo's facial features and bandana details drift from the model sheet and across the clip.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent model sheet features and bandana placement throughout the shot.",
+      "finding_id": "qa_clip_shot_01_2",
+      "observed": "00:00-00:02: Smaller eye patches without highlights compared to the model sheet, and a bandana knot on the left side disappears by 00:03.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_01"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Clip framing is tighter than the approved keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Wide yard composition matching the approved keyframe.",
+      "finding_id": "qa_clip_shot_02_1",
+      "observed": "0:00-0:04 crops the upper tree, right fence, and wide foreground.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_02"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Pip's starting scale, placement, and facing differ from the keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Pip starts smaller in the lower center as shown in the keyframe.",
+      "finding_id": "qa_clip_shot_02_2",
+      "observed": "At 0:00, Pip is larger and hops left from center-right.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_02"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Sunglasses side arms disappear when pushed up.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent sunglasses structure matching the model sheet.",
+      "finding_id": "qa_clip_shot_02_3",
+      "observed": "At 0:01-0:02, the yellow temples vanish as the glasses rest on Pip's forehead.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_02"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Bobo's eye action and bandana motion depart from the scripted action.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Bobo keeps his eyes happily closed in bliss while a breeze rustles his red bandana.",
+      "finding_id": "qa_clip_shot_03_1",
+      "observed": "At ~00:01-00:02, Bobo opens his eyes wide, and the red bandana shows minimal movement throughout ~00:00-00:03.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_03"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Scripted soft humming is missing and lip-sync is loose during dialogue.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Soft humming per script action alongside clean lip-sync for Bobo's dialogue.",
+      "finding_id": "qa_clip_shot_03_2",
+      "observed": "At ~00:00-00:03, only wind sound and dialogue are heard with no humming; mouth movement loosely matches 'Back and forth!' around ~00:02-00:03.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_03"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Cheek blush appears in the clip and keyframe but not on the model sheet.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Plain white cheeks matching Bobo's model sheet.",
+      "finding_id": "qa_clip_shot_03_3",
+      "observed": "At ~00:00-00:03, Bobo has pink blush on both cheeks.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_03"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Opening pose and framing depart from the approved start keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Clip begins matching the approved keyframe framing and layout.",
+      "finding_id": "qa_clip_shot_04_1",
+      "observed": "00:00–00:01: Frame is slightly zoomed in and Max enters mid-trot rather than starting from the keyframe pose.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_04"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Pip's star glasses lose shape and flicker against the model sheet.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Distinct yellow star-shaped glasses matching Pip's model sheet.",
+      "finding_id": "qa_clip_shot_04_2",
+      "observed": "00:00–00:04: Pip's glasses appear flattened with indistinct star points.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_04"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Bobo's bandana knot is missing compared to the keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Red bandana with knot consistent with the keyframe and model sheet.",
+      "finding_id": "qa_clip_shot_04_3",
+      "observed": "00:00–00:04: The red bandana lacks the side knot seen in the keyframe.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_04"
+    },
+    {
+      "blocks_release": false,
+      "category": "audio",
+      "description": "Clip includes an unscripted vocal sound at the end.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Only Max's scripted dialogue line without extra vocalizations.",
+      "finding_id": "qa_clip_shot_04_4",
+      "observed": "00:04: An unscripted \"hmph\" grunt plays as Bobo frowns.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_04"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Clip starting pose mismatches the approved keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Clip starts from the approved keyframe with Bobo standing on the grass holding the swing rope.",
+      "finding_id": "qa_clip_shot_05_1",
+      "observed": "At 0:00, Bobo starts seated on the swing instead of standing beside it.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_05"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Camera framing departs from the approved keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Framing matches the tighter composition of the approved keyframe.",
+      "finding_id": "qa_clip_shot_05_2",
+      "observed": "From 0:00 to 0:03, the framing is wider and zoomed out compared to the keyframe.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_05"
+    },
+    {
+      "blocks_release": false,
+      "category": "audio",
+      "description": "Bobo's dialogue is cut off before completion.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Complete line: 'Sorry, Pip! Your turn now!'.",
+      "finding_id": "qa_clip_shot_05_3",
+      "observed": "At 0:02–0:03, audio stops at 'Sorry, Pip! Your' and omits 'turn now!'.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_05"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Bobo's exit from the swing and expression deviate from the script.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Bobo gently halts the swing and steps off with a warm smile.",
+      "finding_id": "qa_clip_shot_05_4",
+      "observed": "At 0:00–0:03, Bobo hops off abruptly and holds a worried expression while speaking.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_05"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Clip starts noticeably tighter than the approved keyframe and zooms closer, cropping out the wider yard, flowers, and house edges.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Wide shot matching the approved keyframe composition.",
+      "finding_id": "qa_clip_shot_06_1",
+      "observed": "00:00-00:03: Medium framing zooming into a close-up of Pip on the swing.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_06"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "The scripted climbing action is omitted; Pip is already seated and swinging from the start.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Pip climbs onto the swing seat, holds both ropes, and beams.",
+      "finding_id": "qa_clip_shot_06_2",
+      "observed": "00:00-00:03: Pip starts seated on the swing holding the ropes.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_06"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Pip's tail jumps upward erratically and the swing ropes bend unnaturally around his paws.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Smooth, consistent tail motion and straight, taut swing ropes.",
+      "finding_id": "qa_clip_shot_06_3",
+      "observed": "00:01-00:03: Tail shifts upward above the left paw at 00:01 then drops back; ropes warp near hands.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_06"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Pip's eye rendering inside the star glasses and head proportions drift slightly across the clip.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent proportions and eye details matching the Pip model sheet.",
+      "finding_id": "qa_clip_shot_06_4",
+      "observed": "00:00-00:03: Eyes shift from closed/obscured at 00:00 to open; head appears slightly oversized by 00:03.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_06"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Clip opens zoomed in instead of matching the approved starting keyframe.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Start from the wide framing of the approved keyframe.",
+      "finding_id": "qa_clip_shot_07_1",
+      "observed": "00:00-00:03: Tight framing crops the treetop, foreground flowers, birdhouse, and Max's rear before zooming out by 00:04.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_07"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Dialogue lip-sync does not clearly match Max as the speaker.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Max lip-syncs 'Taking turns is so much fun!' clearly.",
+      "finding_id": "qa_clip_shot_07_2",
+      "observed": "00:01-00:03: During Max's line, Max's mouth closes mid-sentence (~00:02) while Bobo's mouth moves.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_07"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Bobo's tail is missing and his bandana knot flickers.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent tail and bandana knot per model sheet and keyframe.",
+      "finding_id": "qa_clip_shot_07_3",
+      "observed": "00:00-00:04: Bobo lacks a tail; red bandana knot is absent at 00:00 and 00:03-00:04, appearing only at 00:01-00:02.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_07"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Pip's facial features and star glasses blur and morph while swinging.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Clear, consistent features and star glasses per Pip's model sheet.",
+      "finding_id": "qa_clip_shot_07_4",
+      "observed": "00:03-00:04: Pip's star-shaped glasses and face become indistinct and slightly distorted on the backswing.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_07"
+    }
+  ],
+  "scope": "scene",
+  "scores": {},
+  "summary": "7 clip(s) inspected, 24 finding(s)",
+  "target_id": "ep90-live-test"
+}

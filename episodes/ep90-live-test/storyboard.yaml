@@ -1,0 +1,128 @@
+episode_id: ep90-live-test
+shots:
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo wears a bright red bandana neatly tied around his neck.
+  - Wooden plank swing suspended by two tan ropes from a thick apple tree branch.
+  - Red apples visible in the apple tree canopy above.
+  - Sunny daylight with soft shadows on the green grass.
+  framing: wide full shot
+  keyframe_prompt: Wide full shot of Bobo, a small chubby giant panda cub wearing a bright red bandana,
+    sitting on a sturdy wooden swing suspended by thick ropes from a sprawling leafy green apple tree
+    full of red apples. Bobo smiles cheerfully with mouth open mid-swing, swinging gently over lush green
+    grass in a sunny garden under a clear blue sky.
+  location: garden
+  move: pan right
+  scene_id: scene_01
+  shot_id: shot_01
+- animate: true
+  camera: medium
+  characters:
+  - pip
+  continuity_notes:
+  - Pip wears tiny yellow star-shaped sunglasses over his eyes.
+  - Pip's round pink inner ears and slender pink tail are visible.
+  - Grass level is soft and tidy with tiny white daisies scattered.
+  framing: medium full shot
+  keyframe_prompt: Medium full shot of Pip, a tiny grey mouse wearing tiny yellow star-shaped sunglasses,
+    hopping across bright green grass toward screen right. Pip has one small paw gently pushing up his
+    sunglasses and the other paw raised in an eager wave, looking forward with a hopeful open-mouth smile.
+  location: garden
+  move: tracking (follow)
+  scene_id: scene_01
+  shot_id: shot_02
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo's eyes are peacefully closed in bliss.
+  - Red bandana corners angled slightly as if caught by a gentle breeze.
+  - Paws firmly holding the swing ropes on either side.
+  framing: bust close-up
+  keyframe_prompt: Close-up bust shot of Bobo the panda cub holding the swing ropes with his black furry
+    paws, eyes happily closed in contentment with rosy cheeks and a serene smile. His bright red bandana
+    flutters gently in the soft breeze, with blurred green leaves and bright red apples in the sunlit
+    background.
+  location: garden
+  move: slow push-in
+  scene_id: scene_01
+  shot_id: shot_03
+- animate: true
+  camera: medium
+  characters:
+  - max
+  - pip
+  - bobo
+  continuity_notes:
+  - Max wears a bright blue collar with a round gold pendant tag.
+  - Max stands safely away from the swing arc path next to Pip.
+  - Pip wears yellow star-shaped sunglasses looking up toward Max and Bobo.
+  - Bobo remains on the swing under the apple tree in mid-ground right.
+  framing: medium two-shot with background subject
+  keyframe_prompt: Medium shot of Max, a fluffy golden retriever puppy wearing a blue collar with a round
+    gold tag, trotting cheerfully onto the lawn and stopping safely beside Pip the mouse on the left.
+    Max raises one front paw in a friendly waving gesture toward Bobo, who is visible in the background
+    swinging gently on the wooden apple tree swing.
+  location: garden
+  move: pan left
+  scene_id: scene_01
+  shot_id: shot_04
+- animate: true
+  camera: low angle
+  characters:
+  - bobo
+  - pip
+  continuity_notes:
+  - The swing is now completely stationary, hanging straight down.
+  - Bobo is standing on the grass next to the swing seat.
+  - Pip remains wearing his yellow star sunglasses, looking up at Bobo.
+  framing: medium low-angle shot
+  keyframe_prompt: Low-angle medium shot focusing on the wooden swing as Bobo places both black furry
+    feet firmly onto the soft grass to bring the wooden seat to a stop. Bobo stands up beside the stationary
+    swing with an apologetic, warm smile, gesturing with an open paw toward Pip, who stands waiting happily
+    on the grass nearby.
+  location: garden
+  move: static
+  scene_id: scene_01
+  shot_id: shot_05
+- animate: true
+  camera: close-up
+  characters:
+  - pip
+  continuity_notes:
+  - Pip is seated safely on the wooden swing board.
+  - Both of Pip's tiny paws grip the ropes securely.
+  - Star-shaped sunglasses firmly in place on Pip's face.
+  framing: close-up
+  keyframe_prompt: Close-up shot of Pip the tiny grey mouse sitting securely in the center of the broad
+    wooden swing board. Pip grips the thick ropes tightly with both tiny paws, beaming with a huge joyful
+    open-mouth grin, his yellow star-shaped sunglasses resting neatly on his snout as bright sunlight
+    dapples through the leaves above.
+  location: garden
+  move: tilt up
+  scene_id: scene_01
+  shot_id: shot_06
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  - max
+  - pip
+  continuity_notes:
+  - Pip is in gentle motion on the swing under the central apple tree branch.
+  - Bobo in red bandana and Max in blue collar stand well clear of the swing path on screen right.
+  - Max's tail is wagging happily; Bobo's paws are raised in clapping motion.
+  - Full garden view shows lush grass, tree trunk, hanging apples, and sunny blue sky.
+  framing: wide ensemble shot
+  keyframe_prompt: Wide pull-back shot of the sunny garden. Pip gently sways in mid-air on the apple tree
+    swing with ears perked and a huge smile. On the grass to the right, Bobo the panda and Max the golden
+    retriever puppy stand side-by-side, happily clapping their paws and wagging tails in celebration under
+    the lush apple tree dotted with red fruit.
+  location: garden
+  move: pull back
+  scene_id: scene_01
+  shot_id: shot_07

@@ -1,0 +1,131 @@
+aspect_ratio: '16:9'
+id: ep90-live-test
+idea: Pip wants a turn on the apple-tree swing, but Bobo is swinging so happily he does not notice. Max
+  helps them take turns and everyone has more fun.
+lesson: Taking turns makes play more fun
+logline: When Bobo gets caught up in the joy of swinging under the apple tree, Max helps him and Pip learn
+  that taking turns makes playtime twice as fun.
+music:
+  cues:
+  - from: 0
+    id: music_cue_01
+    prompt: Bouncy, playful acoustic guitar and marimba melody with a gentle toddler-friendly tempo
+    to: 12
+  - from: 12
+    id: music_cue_02
+    prompt: Warm, sunny preschool orchestral tune with soft glockenspiel bells and an uplifting, cooperative
+      resolution
+    to: 30
+notes: []
+resolution: 720p
+scenes:
+- description: Bobo swings happily under the garden apple tree, unaware Pip is waiting, until Max reminds
+    them to take turns.
+  id: scene_01
+  location: garden
+  shots:
+  - action: In the sunny garden, Bobo gently sways on the wooden apple tree swing with a wide, cheerful
+      smile.
+    camera: wide
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Up and down, to and fro!
+      who: bobo
+    id: shot_01
+    move: pan right
+    seconds: 4
+    sfx: gentle rope creak, cheerful garden birds
+    transition: cut
+  - action: Pip hops over the lush green grass, pushes up his star sunglasses, and raises a tiny paw toward
+      Bobo.
+    camera: medium
+    characters:
+    - pip
+    dialogue:
+    - mode: native
+      text: Bobo! Can I swing too?
+      who: pip
+    id: shot_02
+    move: tracking (follow)
+    seconds: 4
+    sfx: soft mouse footsteps on grass
+    transition: cut
+  - action: Bobo happily closes his eyes in pure bliss, humming softly as the gentle breeze rustles his
+      red bandana.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Wheee! Back and forth!
+      who: bobo
+    id: shot_03
+    move: slow push-in
+    seconds: 4
+    sfx: gentle breeze rustling apple leaves
+    transition: cut
+  - action: Max trots in with a wagging tail, stops safely beside Pip away from the swing, and waves a
+      paw to get Bobo's attention.
+    camera: medium
+    characters:
+    - max
+    - pip
+    - bobo
+    dialogue:
+    - mode: native
+      text: Let's take turns, Bobo!
+      who: max
+    id: shot_04
+    move: pan left
+    seconds: 5
+    sfx: happy puppy yip, collar tag jingle
+    transition: cut
+  - action: Bobo plants his feet softly on the lawn, brings the swing to a gentle halt, and steps off
+      with a warm smile.
+    camera: low angle
+    characters:
+    - bobo
+    - pip
+    dialogue:
+    - mode: native
+      text: Sorry, Pip! Your turn now!
+      who: bobo
+    id: shot_05
+    move: static
+    seconds: 4
+    sfx: soft grass rustle
+    transition: cut
+  - action: Pip climbs onto the swing seat, holds both ropes securely with his little paws, and beams
+      with excitement.
+    camera: close-up
+    characters:
+    - pip
+    dialogue:
+    - mode: native
+      text: Yay! Thank you, Bobo!
+      who: pip
+    id: shot_06
+    move: tilt up
+    seconds: 4
+    sfx: happy mouse squeak, swing wood creak
+    transition: cut
+  - action: Pip gently sways back and forth beneath the apple tree while Bobo and Max clap and cheer happily
+      together.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    - pip
+    dialogue:
+    - mode: native
+      text: Taking turns is so much fun!
+      who: max
+    id: shot_07
+    move: pull back
+    seconds: 5
+    sfx: rhythmic gentle swing creak, cheerful clapping
+    transition: cut
+target_seconds: 30
+title: The Apple Swing
