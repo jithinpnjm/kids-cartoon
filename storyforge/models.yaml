@@ -5,6 +5,7 @@ models:
   gemini-3.8-flash:
     provider: google
     api_version: v1beta
+    default_for: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     price: {per_call: 0.01}
   gemini-3.5-flash:
@@ -32,6 +33,7 @@ models:
   lyria-3-clip-preview:
     provider: google
     api_version: v1beta
+    default_for: [music.generate]
     preview: true
     capabilities: [music.generate]
     price: {per_call: 0.04}

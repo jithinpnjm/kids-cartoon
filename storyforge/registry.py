@@ -27,7 +27,8 @@ class ModelRegistry:
             for mid, p in data.items():
                 row = self.db.one("SELECT model_id FROM model_profiles WHERE model_id=?", mid)
                 vals = (p["provider"], p.get("api_version", "v1beta"),
-                        dumps({"capabilities": p["capabilities"], "constraints": p.get("constraints", {})}),
+                        dumps({"capabilities": p["capabilities"], "constraints": p.get("constraints", {}),
+                              "default_for": p.get("default_for", [])}),
                         1 if p.get("preview") else 0, dumps(p.get("price", {})))
                 if row:
                     self.db.exec("UPDATE model_profiles SET provider=?, api_version=?, capabilities_json=?, preview=?,"
@@ -41,6 +42,7 @@ class ModelRegistry:
     def _row(self, r: dict) -> dict:
         caps = json.loads(r.pop("capabilities_json"))
         r["capabilities"], r["constraints"] = caps["capabilities"], caps.get("constraints", {})
+        r["default_for"] = caps.get("default_for", [])
         r["price"] = json.loads(r.pop("price_json"))
         r["preview"] = bool(r["preview"])
         return r
@@ -80,7 +82,8 @@ class ModelRegistry:
             if mx and req.constraints.get("max_duration_seconds", 0) > mx:
                 continue
             out.append(m)
-        out.sort(key=lambda m: (m["model_id"] != req.preferred_model, m["provider"] == "mock", m["preview"]))
+        out.sort(key=lambda m: (m["model_id"] != req.preferred_model, m["provider"] == "mock",
+                                req.required_capability not in m["default_for"], m["preview"]))
         return out
 
     def why_not(self, model_id: str, capability: str) -> str | None:

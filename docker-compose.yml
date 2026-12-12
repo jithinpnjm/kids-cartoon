@@ -1,0 +1,17 @@
+# Local stack: API + worker sharing the repo as /data (SQLite in /data/.storyforge).
+# The API key comes from the environment here (no Keychain inside containers):
+#   GEMINI_API_KEY=... docker compose up
+services:
+  api:
+    build: .
+    command: ["python", "-m", "storyforge", "serve"]
+    ports: ["127.0.0.1:8765:8080"]
+    volumes: [".:/data"]
+    environment:
+      - STORYFORGE_API_TOKEN
+  worker:
+    build: .
+    command: ["python", "-m", "storyforge", "worker"]
+    volumes: [".:/data"]
+    environment:
+      - GEMINI_API_KEY
