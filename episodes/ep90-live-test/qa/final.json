@@ -1,0 +1,80 @@
+{
+  "decision": "CONDITIONAL",
+  "findings": [
+    {
+      "blocks_release": false,
+      "category": "audio",
+      "description": "Pip's dialogue is cut off early.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Complete line: 'Bobo! Can I swing too?'",
+      "finding_id": "qa_final_1",
+      "observed": "At 0:06-0:08, Pip's line cuts off after 'Can I swing' at the edit.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_02"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Opening action is skipped and Max disappears.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Bobo slows the swing and steps off onto the grass.",
+      "finding_id": "qa_final_2",
+      "observed": "At 0:16-0:18, Bobo is already standing beside a stopped swing and Max is gone.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_05"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Pip spins awkwardly on the swing instead of climbing on.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Pip climbs onto the seat smoothly at a consistent scale.",
+      "finding_id": "qa_final_3",
+      "observed": "At 0:20-0:22, Pip starts seated backward, turns around with slight morphing, and appears oversized.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_06"
+    },
+    {
+      "blocks_release": false,
+      "category": "audio",
+      "description": "Wrong speaker delivers the final line and end audio clips.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Max says 'Taking turns is so much fun!' with clean audio fade.",
+      "finding_id": "qa_final_4",
+      "observed": "At 0:26-0:30, Bobo speaks and lip-syncs the line meant for Max, and a final chuckle cuts off.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_07"
+    }
+  ],
+  "scope": "final_video",
+  "scores": {
+    "animation_quality": 5.0,
+    "audio_quality": 5.0,
+    "character_continuity": 6.0,
+    "safety": 7.0,
+    "story_fidelity": 5.0,
+    "visual_quality": 6.0
+  },
+  "summary": "Safe and appealing for ages 2-6 with strong model fidelity, but requires fixes for cut-off and misassigned dialogue (shot_02, shot_07) and action/scale continuity issues (shot_05, shot_06).",
+  "target_id": "ep90-live-test"
+}

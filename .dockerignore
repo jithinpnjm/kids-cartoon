@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+.storyforge
+episodes
+characters
+locations
+**/__pycache__
+web/node_modules

@@ -1,0 +1,28 @@
+1
+00:00:00,300 --> 00:00:02,280
+Up and down, to and fro!
+
+2
+00:00:04,300 --> 00:00:06,326
+Bobo! Can I swing too?
+
+3
+00:00:08,300 --> 00:00:09,620
+Wheee! Back and forth!
+
+4
+00:00:12,300 --> 00:00:13,620
+Let's take turns, Bobo!
+
+5
+00:00:17,300 --> 00:00:18,950
+Sorry, Pip! Your turn now!
+
+6
+00:00:21,300 --> 00:00:22,620
+Yay! Thank you, Bobo!
+
+7
+00:00:25,300 --> 00:00:27,280
+Taking turns is so much fun!
+

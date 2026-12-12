@@ -1,0 +1,182 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": [
+    {
+      "shot_id": "shot_01",
+      "start_s": 0.3,
+      "text": "Up and down, to and fro!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "over_clip_speech": true,
+      "ref": {
+        "artifact_id": "art_6e321a0274914a84",
+        "hash": "0d7a8688628430ed20c0a1d6e71825bef312e33c3d1537f701a33ecae7a08b83",
+        "logical_key": "episode.ep90-live-test.audio.shot_02_0_pip.wav",
+        "version": 1
+      },
+      "shot_id": "shot_02",
+      "start_s": 4.3,
+      "text": "Bobo! Can I swing too?",
+      "track": "dialogue",
+      "who": "pip"
+    },
+    {
+      "shot_id": "shot_03",
+      "start_s": 8.3,
+      "text": "Wheee! Back and forth!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_04",
+      "start_s": 12.3,
+      "text": "Let's take turns, Bobo!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_05",
+      "start_s": 17.3,
+      "text": "Sorry, Pip! Your turn now!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_06",
+      "start_s": 21.3,
+      "text": "Yay! Thank you, Bobo!",
+      "track": "caption",
+      "who": "pip"
+    },
+    {
+      "shot_id": "shot_07",
+      "start_s": 25.3,
+      "text": "Taking turns is so much fun!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "cue": "music_cue_01",
+      "duck_under_dialogue": true,
+      "end_s": 12.0,
+      "ref": {
+        "artifact_id": "art_744f048125844c69",
+        "hash": "734e2af1972542e031d2db8193876a70f85176948a629631ec85edee7a7ec376",
+        "logical_key": "episode.ep90-live-test.music.music_cue_01.mp3",
+        "version": 1
+      },
+      "start_s": 0.0,
+      "track": "music"
+    },
+    {
+      "cue": "music_cue_02",
+      "duck_under_dialogue": true,
+      "end_s": 30.0,
+      "ref": {
+        "artifact_id": "art_36bfff4dade64b4b",
+        "hash": "2a9dd5257769772493ea84ad2f63c285254e282bd9e15e87f44275f0170df907",
+        "logical_key": "episode.ep90-live-test.music.music_cue_02.mp3",
+        "version": 1
+      },
+      "start_s": 12.0,
+      "track": "music"
+    }
+  ],
+  "clips": [
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_01",
+      "start_s": 0.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_4460f3647f254e8e",
+        "hash": "276fdf244cbad756adba0a422060ae897a36654cd11fdc4c2d027c1048a36973",
+        "logical_key": "episode.ep90-live-test.clips.shot_01.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_02",
+      "start_s": 4.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_4b9027429ac5441d",
+        "hash": "f36b87f0e4e86b8dec412957cda695a0770868977a668b4617c2b2db3107dfc3",
+        "logical_key": "episode.ep90-live-test.clips.shot_02.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_03",
+      "start_s": 8.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_c9f530e0dacc4d85",
+        "hash": "9ad77420a34b73955bd7b37745de435968392aa71f28c4952f06cc1c2c64b282",
+        "logical_key": "episode.ep90-live-test.clips.shot_03.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_04",
+      "start_s": 12.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_3bd087bb7c304691",
+        "hash": "d801cdd8384c4f374a5be64d975ff573a16bd0204a75dcd312852747f64c2981",
+        "logical_key": "episode.ep90-live-test.clips.shot_04.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_05",
+      "start_s": 17.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_ca999d92397941d4",
+        "hash": "5a9d4daa6f4424d54aa6ddca9652494f7d4b2ad10cbe3b4a9bef99462f1e9beb",
+        "logical_key": "episode.ep90-live-test.clips.shot_05.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_06",
+      "start_s": 21.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_90399563ae724264",
+        "hash": "2e10ca1155c789b48a782536c10ad36054c9c2a424e9df205c34002bb72c83e1",
+        "logical_key": "episode.ep90-live-test.clips.shot_06.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_07",
+      "start_s": 25.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_d94d1fd236e14e7b",
+        "hash": "d1850d9a40d336a3c91fa86231fd0947b53e6a7344807230028c87a554966cea",
+        "logical_key": "episode.ep90-live-test.clips.shot_07.mp4",
+        "version": 2
+      }
+    }
+  ],
+  "episode_id": "ep90-live-test",
+  "resolution": "720p"
+}

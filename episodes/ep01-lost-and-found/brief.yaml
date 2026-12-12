@@ -1,0 +1,18 @@
+audience_age: 2-6
+characters:
+- bobo
+- max
+constraints:
+- 'Preschool safety: strictly positive reinforcement, no unsafe physical actions, no mean or scary elements.'
+- 'Exact runtime target: 30 seconds.'
+- 'Visual style adherence: 2D toddler cartoon, flat colors, soft pastel palette, rounded thick outlines,
+  bright daylight, no text or logos.'
+- Only use committed bible character IDs ('bobo', 'max') and location ID ('garden').
+idea: Bobo misplaces his favorite bamboo shoot in the garden and feels sad. His cheerful friend Max notices
+  and steps in to help search, leading to a joyful discovery together.
+lesson: Helping each other
+locations:
+- garden
+target_seconds: 30
+title: Lost and Found
+tone: Warm, cheerful, gentle, and cooperative
