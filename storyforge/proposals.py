@@ -111,6 +111,8 @@ class Proposals:
                     continue
                 reason = None
                 for inp in self.store.inputs_of(a["current_version_id"]):
+                    if inp["artifact_id"] == aid:  # a revision built from its own previous version
+                        continue
                     pa = self.store.artifact(inp["artifact_id"])
                     if pa["current_version_id"] != inp["id"]:
                         reason = f"{pa['logical_key']} changed (was built from v{inp['version']})"

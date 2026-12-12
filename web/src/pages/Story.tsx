@@ -134,7 +134,14 @@ export default function Story() {
           </Card>
           <Card className="p-5">
             {qa ? <QABlock report={qa} title="Story QA" /> : <div className="flex items-center gap-2 text-sm text-zinc-400"><MessageCircle className="h-4 w-4" />No story review yet.</div>}
-            {!legacy && <CostButton agent="story_qa" variant="soft" payload={{ episode: ep }} label={qa ? "Review again" : "Review the story"} className="mt-4 w-full" />}
+            {!legacy && (qa as any)?.findings?.length > 0 && (
+              <Button variant="brand" className="mt-4 w-full" loading={submit.isPending}
+                onClick={() => submit.mutate({ agent_id: "story_architect", payload: { episode: ep, instruction:
+                  "Fix these reviewer findings, changing only what is needed:\n" + (qa as any).findings.map((f: any) => `- [${f.severity}] ${f.target_id}: ${f.description}`).join("\n") } })}>
+                <PenLine className="h-4 w-4" />Fix {(qa as any).findings.length} finding(s) with Story Architect
+              </Button>
+            )}
+            {!legacy && <CostButton agent="story_qa" variant="soft" payload={{ episode: ep }} label={qa ? "Review again" : "Review the story"} className="mt-2 w-full" />}
           </Card>
         </div>
       </div>

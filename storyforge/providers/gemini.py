@@ -63,7 +63,13 @@ class GeminiProvider(Provider):
 
     def _usage(self, kind, model, units, extra=None, r=None):
         rid = getattr(r, "id", None) if r is not None else None
-        return Usage(kind, units, self._price(model, kind, units, extra or {}), model, rid, extra or {})
+        extra = dict(extra or {})
+        u = getattr(r, "usage", None) if r is not None else None
+        if u is not None:  # token counts let token-priced models be metered exactly
+            extra.setdefault("input_tokens", getattr(u, "total_input_tokens", 0) or 0)
+            extra.setdefault("output_tokens", (getattr(u, "total_output_tokens", 0) or 0)
+                             + (getattr(u, "total_thought_tokens", 0) or 0))
+        return Usage(kind, units, self._price(model, kind, units, extra), model, rid, extra)
 
     # ---------------------------------------------------------------- text
     def generate_json(self, model, system, user, *, mock=None):
@@ -106,11 +112,22 @@ class GeminiProvider(Provider):
                 if st == "FAILED":
                     raise ProviderError("video generation failed at the provider", kind="transient")
                 time.sleep(5)
-            with tempfile.TemporaryDirectory() as td:
-                out = Path(td) / "clip.mp4"
-                self.client.files.download(file=v.uri, destination=str(out))
-                data = out.read_bytes()
+            data = self._download(v.uri)
         return Media(data, ".mp4", "video/mp4"), self._usage("video", model, secs, {"resolution": resolution}, r)
+
+    def _download(self, uri: str) -> bytes:
+        """files.download() writes to `destination` in newer google-genai and returns bytes in older ones."""
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "clip.mp4"
+            try:
+                got = self.client.files.download(file=uri, destination=str(out))
+            except TypeError:
+                got = self.client.files.download(file=uri)
+            if out.exists() and out.stat().st_size:
+                return out.read_bytes()
+            if isinstance(got, (bytes, bytearray)) and got:
+                return bytes(got)
+        raise ProviderError("video finished but its file could not be downloaded", kind="transient")
 
     # ---------------------------------------------------------------- audio
     def speak(self, model, text, voice, style):

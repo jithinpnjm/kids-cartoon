@@ -97,6 +97,12 @@ def test_revision_changes_only_the_requested_shot(imported):
     changed = p["result"]["change_summary"]["changed_fields"]
     assert changed == ["scenes[sc1].shots[sc1_sh2].action"]
     assert "scenes[sc1]" not in p["result"]["change_summary"]["preserved_fields"]
+    # a committed revision is built from its own previous version: that must not make it stale
+    from helpers import approve
+    approve(s, p)
+    assert not s.store.artifact(K.script("ep02")[0])["stale"]
+    j2, _ = run(s, "story_qa", {"episode": "ep02"})
+    assert j2["status"] == "succeeded", j2["error"]
 
 
 def test_locked_character_cannot_change_silently(imported):
@@ -119,3 +125,12 @@ def test_invalid_agent_output_cannot_be_committed(imported):
     assert bad["status"] == "invalid" and bad["impact"]["invalid"][0]["artifact"] == "episode.ep03.brief"
     with pytest.raises(Exception, match="invalid"):
         approve(s, bad)
+
+
+def test_real_provider_never_falls_back_to_mock_models(tmp_path):
+    from storyforge.studio import Studio
+    s = Studio(root=tmp_path, default_provider="google")
+    picked = {a: s.agent_model(a) for a in s.agents}
+    assert all(m["provider"] == "google" for m in picked.values()), picked
+    assert picked["animation_director"]["model_id"] == "gemini-omni-flash-preview"  # preview allowed
+    assert picked["story_qa"]["model_id"] == "gemini-4-neon"  # validator preference

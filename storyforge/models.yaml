@@ -8,6 +8,16 @@ models:
     default_for: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     price: {per_call: 0.01}
+  gemini-4-neon:
+    # Validator: the strongest reasoning model on this key (largest thinking budget in probes, vision OK).
+    # Google has not published a price for it; metered on tokens at a deliberately high Pro-class estimate.
+    provider: google
+    api_version: v1beta
+    preview: true
+    preferred_for_agents: [story_qa, continuity_supervisor, executive_editor]
+    capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
+    notes: price unpublished; conservative estimate
+    price: {per_mtok_in: 4.0, per_mtok_out: 20.0, estimate_per_call: 0.05}
   gemini-3.5-flash:
     provider: google
     api_version: v1beta

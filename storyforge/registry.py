@@ -28,7 +28,9 @@ class ModelRegistry:
                 row = self.db.one("SELECT model_id FROM model_profiles WHERE model_id=?", mid)
                 vals = (p["provider"], p.get("api_version", "v1beta"),
                         dumps({"capabilities": p["capabilities"], "constraints": p.get("constraints", {}),
-                              "default_for": p.get("default_for", [])}),
+                              "default_for": p.get("default_for", []),
+                              "preferred_for_agents": p.get("preferred_for_agents", []),
+                              "notes": p.get("notes", "")}),
                         1 if p.get("preview") else 0, dumps(p.get("price", {})))
                 if row:
                     self.db.exec("UPDATE model_profiles SET provider=?, api_version=?, capabilities_json=?, preview=?,"
@@ -43,6 +45,8 @@ class ModelRegistry:
         caps = json.loads(r.pop("capabilities_json"))
         r["capabilities"], r["constraints"] = caps["capabilities"], caps.get("constraints", {})
         r["default_for"] = caps.get("default_for", [])
+        r["preferred_for_agents"] = caps.get("preferred_for_agents", [])
+        r["profile_notes"] = caps.get("notes", "")
         r["price"] = json.loads(r.pop("price_json"))
         r["preview"] = bool(r["preview"])
         return r
@@ -86,6 +90,12 @@ class ModelRegistry:
                                 req.required_capability not in m["default_for"], m["preview"]))
         return out
 
+    def preferred_for(self, agent_id: str) -> str | None:
+        for m in self.list():
+            if agent_id in m["preferred_for_agents"] and m["status"] != "missing":
+                return m["model_id"]
+        return None
+
     def why_not(self, model_id: str, capability: str) -> str | None:
         m = self.get(model_id)
         if not m:
@@ -102,6 +112,11 @@ class ModelRegistry:
         p = (m or {}).get("price", {})
         if not p:
             return 0.0
+        if "per_mtok_in" in p:  # token-priced; before a call (no token counts) use the per-call estimate
+            x = extra or {}
+            if "input_tokens" not in x:
+                return round(p.get("estimate_per_call", 0.05), 6)
+            return round((x["input_tokens"] * p["per_mtok_in"] + x.get("output_tokens", 0) * p["per_mtok_out"]) / 1e6, 6)
         if "per_call" in p:
             return round(p["per_call"] * max(1, units if kind in ("llm", "qa", "music") else 1), 6)
         if "per_image" in p:

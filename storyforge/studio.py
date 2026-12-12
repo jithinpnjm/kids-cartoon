@@ -88,11 +88,13 @@ class Studio:
             if why:
                 raise ModelError(why)
             return self.models.get(row["model_id"])
+        pref = self.models.preferred_for(agent_id)
         cands = self.models.candidates(ModelSelectionRequest(required_capability=agent.capability,
-                                                             preferred_provider=self.settings.default_provider))
-        cands = [c for c in cands if c["provider"] == self.settings.default_provider] or cands
-        if not cands:
-            raise ModelError(f"no model offers {agent.capability}")
+                                                             preferred_provider=self.settings.default_provider,
+                                                             preferred_model=pref))
+        cands = [c for c in cands if c["provider"] == self.settings.default_provider]
+        if not cands:  # never fall back silently to a different provider (e.g. offline mock output)
+            raise ModelError(f"no {self.settings.default_provider} model offers {agent.capability}")
         return cands[0]
 
     def set_agent_model(self, agent_id: str, model_id: str | None):

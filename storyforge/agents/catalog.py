@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from .. import keys as K
 from ..contracts import (CreativeBrief, EpisodeScript, QAFinding, QAReport, Storyboard, StoryboardShot,
-                         Timeline, TimelineClip, ArtifactRef)
+                         Timeline, TimelineClip, ArtifactRef, coerce_finding)
 from .base import Agent, Blocked, Ctx, Need
 
 CAMERAS = ["wide", "medium", "close-up", "extreme close-up", "over-the-shoulder", "low angle", "high angle"]
@@ -30,6 +31,19 @@ def committed_ids(studio, type_: str) -> list[str]:
 
 def style_text(ctx: Ctx) -> str:
     return ((ctx.content(K.style()[0]) or {}).get("style") or "").strip()
+
+
+_STYLE_DRIFT = re.compile(r"\b(3d|cgi|cg|rendered|render|photo-?real\w*|realistic|pixar|disney|dreamworks|ghibli|anime|"
+                          r"unreal engine|octane|clay(mation)?|stop[- ]motion)\b", re.I)
+
+
+def strip_style(prompt: str) -> tuple[str, list[str]]:
+    """Keyframe prompts describe content only; the style bible is the single source of the look.
+    Drops sentences that name another rendering style or a studio (style drift / copying)."""
+    keep, dropped = [], []
+    for sent in re.split(r"(?<=[.!?])\s+", prompt.strip()):
+        (dropped if _STYLE_DRIFT.search(sent) or re.search(r"\bstyle\b", sent, re.I) else keep).append(sent)
+    return " ".join(keep), dropped
 
 
 def script_of(ctx: Ctx, ep: str) -> dict:
@@ -267,10 +281,23 @@ class StoryQA(Agent):
         def mock():
             return {"scores": {k: 8 for k in ("story_fidelity", "character_continuity", "pacing_edit")},
                     "findings": [], "decision": "PASS", "summary": "Gentle, clear, age-appropriate."}
-        review = ctx.json(f"Script under review:\n{json.dumps(s, ensure_ascii=False)}", mock)
+        brief = ctx.content(K.brief(ep)[0])
+        bible = {k.split(".")[1]: ctx.content(k) for k in ctx.inputs if k.startswith("character.")}
+        review = ctx.json(
+            "Validate this script strictly. Besides the rubric, flag as findings: anything that contradicts the "
+            "brief (idea, lesson, cast, places, length); any character, prop, place or event not established by the "
+            "brief/script (hallucination); any description that contradicts a character's bible (species, colours, "
+            "clothing, voice); props or wardrobe that change between shots without being shown (continuity drift); "
+            "lines a 2-6 year old could not follow. Name the exact shot id for each finding. Do not invent problems: "
+            "if something is fine, say nothing about it. Each finding: {target_id: exact shot id, severity: "
+            "critical|major|minor, category: safety|story|continuity|pacing|audio|visual, description, expected, "
+            "observed, recommended_action: edit}.\n\n"
+            f"BRIEF (committed):\n{json.dumps(brief, ensure_ascii=False) if brief else 'none'}\n\n"
+            f"CHARACTER BIBLE (committed):\n{json.dumps(bible, ensure_ascii=False)}\n\n"
+            f"SCRIPT UNDER REVIEW:\n{json.dumps(s, ensure_ascii=False)}", mock)
         for i, f in enumerate(review.get("findings", []), 1):
             try:
-                findings.append(QAFinding.model_validate({**f, "finding_id": f.get("finding_id") or f"qa_llm_{i}"}))
+                findings.append(coerce_finding(f, f"qa_llm_{i}"))
             except Exception:  # noqa: BLE001
                 ctx.warnings.append(f"dropped malformed finding: {str(f)[:120]}")
         rep = QAReport(scope="timeline", target_id=ep, scores=review.get("scores", {}), findings=findings,
@@ -378,8 +405,15 @@ class StoryboardDirector(Agent):
                                "continuity_notes": [], "animate": bool(sh.get("dialogue") or sh.get("move") != "static")}
                               for sc in s["scenes"] for sh in sc["shots"]]}
         user = (f"Committed script:\n{json.dumps(s, ensure_ascii=False)}\n\nCast:\n"
-                + "\n".join(f"- {c}: {v.get('name')}, {v.get('desc', '').strip()}" for c, v in cast.items()))
+                + "\n".join(f"- {c}: {v.get('name')}, {v.get('desc', '').strip()}" for c, v in cast.items())
+                + f"\n\nSeries art style (added to every image automatically): {style_text(ctx)}\n"
+                "Write each keyframe_prompt about content and composition only (who, where, pose, expression, "
+                "props, camera). Never name a rendering style, medium, studio or other show.")
         out = ctx.json(user, mock)
+        for x in out.get("shots", []):
+            x["keyframe_prompt"], dropped = strip_style(str(x.get("keyframe_prompt", "")))
+            if dropped:
+                ctx.warnings.append(f"{x.get('shot_id')}: removed off-bible style text: {' '.join(dropped)[:160]}")
         board = Storyboard.model_validate({"episode_id": ep, "shots": out.get("shots", [])})
         want = [sh["id"] for sc in s["scenes"] for sh in sc["shots"]]
         got = [x.shot_id for x in board.shots]
@@ -567,9 +601,16 @@ class ContinuitySupervisor(Agent):
         ids = [sh["id"] for sc in s.get("scenes", []) for sh in sc.get("shots", [])]
         return [i for i in ids if not p.shots or i in p.shots]
 
+    def _cast(self, studio, p):
+        s = committed_script(studio, p.episode)
+        ids = set(self._ids(studio, p))
+        return sorted({c for sc in s.get("scenes", []) for sh in sc.get("shots", []) if sh["id"] in ids
+                       for c in sh.get("characters", [])})
+
     def requires(self, p, studio):
         return ([Need(key=K.script(p.episode)[0]), Need(key=K.storyboard(p.episode)[0], required=False)]
-                + [Need(key=K.keyframe(p.episode, i)[0], required=False) for i in self._ids(studio, p)])
+                + [Need(key=K.keyframe(p.episode, i)[0], required=False) for i in self._ids(studio, p)]
+                + [Need(key=K.character_sheet(c)[0], required=False) for c in self._cast(studio, p)])
 
     def estimate(self, p, studio, model):
         return studio.models.price(model["model_id"], "qa", 1)
@@ -592,11 +633,31 @@ class ContinuitySupervisor(Agent):
         def mock():
             return {"findings": []}
         if media:
-            r = ctx.review(f"Check continuity between these consecutive keyframes of shots {ids}: identity, "
-                           "wardrobe/props, positions, lighting. Return JSON {findings:[QAFinding]}.", media, mock)
+            shots = {sh["id"]: sh for sc in script_of(ctx, p.episode).get("scenes", []) for sh in sc["shots"]}
+            refs, legend = [], []
+            for c in self._cast(ctx.studio, p):
+                m = ctx.media(K.character_sheet(c)[0])
+                if m:
+                    refs.append(m)
+                    legend.append(f"image {len(refs)}: model sheet for '{c}' (the approved, authoritative look)")
+            frames = [i for i in ids if K.keyframe(p.episode, i)[0] in ctx.inputs]
+            for n, i in enumerate(frames, len(refs) + 1):
+                sh = shots.get(i, {})
+                legend.append(f"image {n}: keyframe of shot {i}. Script: {sh.get('action') or sh.get('keyframe', '')} "
+                              f"Characters that must appear: {sh.get('characters', [])}")
+            r = ctx.review(
+                "You are validating generated keyframes. Compare each keyframe with the model sheets and the script "
+                "line for its shot. Report as findings (target_id = shot id): identity drift from a model sheet "
+                "(species, colours, markings, clothing, proportions); a required character missing or an extra "
+                "character present; the image contradicting the script action; props/wardrobe changing between "
+                "consecutive shots unless the script says so; any text, letters, logos or watermarks; anything "
+                "frightening or unsafe for ages 2-6. Severity: critical for safety or a wrong/unrecognisable "
+                "character, major for drift or script mismatch, minor for small details. Only report what you can "
+                "actually see; do not guess. Return JSON {findings:[{target_id, severity, category, description, "
+                "observed, expected, recommended_action}]}.\n\n" + "\n".join(legend), refs + media, mock)
             for n, f in enumerate(r.get("findings", []), 1):
                 try:
-                    findings.append(QAFinding.model_validate({**f, "finding_id": f.get("finding_id") or f"qa_cv_{n}"}))
+                    findings.append(coerce_finding(f, f"qa_cv_{n}"))
                 except Exception:  # noqa: BLE001
                     ctx.warnings.append("dropped malformed finding")
         else:

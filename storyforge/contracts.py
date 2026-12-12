@@ -92,6 +92,33 @@ class QAFinding(Strict):
     blocks_release: bool = False
 
 
+_CATS = ("continuity", "visual", "motion", "audio", "safety", "technical", "story", "pacing")
+
+
+def coerce_finding(f: dict, fid: str, scope: str = "shot") -> "QAFinding":
+    """Normalise a model-written finding (loose enums, extra keys, stringly fields) into a QAFinding."""
+    f = dict(f or {})
+    sev = str(f.get("severity", "minor")).lower()
+    sev = {"high": "major", "medium": "major", "low": "minor", "blocker": "critical", "info": "preference"}.get(sev, sev)
+    cat = str(f.get("category", "visual")).lower()
+    alias = {"identity": "continuity", "drift": "continuity", "character": "continuity", "prop": "continuity",
+             "wardrobe": "continuity", "script": "story", "hallucination": "story", "logic": "story",
+             "dialogue": "story", "language": "story", "age": "story", "lesson": "story", "brief": "story",
+             "clarity": "story", "text": "technical", "watermark": "technical", "runtime": "pacing"}
+    cat = next((c for c in _CATS if c in cat), next((v for k, v in alias.items() if k in cat), "story"))
+    act = str(f.get("recommended_action", "regenerate")).lower()
+    act = "edit" if "edit" in act or "rewrite" in act else "accept_with_waiver" if "waive" in act or "accept" in act \
+        else "regenerate"
+    sc = f.get("scope") if f.get("scope") in ("shot", "scene", "audio_clip", "timeline", "final_video") else scope
+    return QAFinding(finding_id=str(f.get("finding_id") or fid), scope=sc, target_id=str(f.get("target_id") or f.get("shot_id") or f.get("shot")
+                                                                       or f.get("target") or f.get("id") or "?"),
+                     severity=sev if sev in ("critical", "major", "minor", "preference") else "minor",
+                     category=cat, description=str(f.get("description") or f.get("issue") or "")[:1000],
+                     expected=str(f.get("expected") or "")[:500], observed=str(f.get("observed") or "")[:500],
+                     recommended_action=act, blocks_release=bool(f.get("blocks_release")) or sev == "critical"
+                     or cat == "safety")
+
+
 RUBRIC = {  # blueprint 10.2; weights are configurable
     "story_fidelity": 0.15, "character_continuity": 0.15, "visual_quality": 0.15, "animation_quality": 0.15,
     "audio_dialogue": 0.15, "scene_continuity": 0.10, "pacing_edit": 0.10, "technical_integrity": 0.05,
