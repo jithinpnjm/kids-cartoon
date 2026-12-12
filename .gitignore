@@ -16,3 +16,5 @@ web/dist/
 .venv-storyforge/
 .DS_Store
 web/tsconfig.tsbuildinfo
+!storyforge/migrations/versions/
+storyforge/migrations/versions/__pycache__/
