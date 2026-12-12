@@ -7,3 +7,9 @@ __pycache__/
 .venv/
 .agents/
 .claude/
+# StoryForge local state (DB, blobs, runtime token) and immutable version history
+.storyforge/
+**/versions/
+.pytest_cache/
+web/node_modules/
+web/dist/

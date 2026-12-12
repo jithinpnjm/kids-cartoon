@@ -1,0 +1,48 @@
+# Capability profiles (blueprint 7). Model IDs, prices and availability change: `python -m storyforge
+# models discover` checks them against client.models.list() and records last_verified_at.
+# Prices: USD list prices, Dec 2026 (same numbers as studio/toonlib.py PRICE).
+models:
+  gemini-3.8-flash:
+    provider: google
+    api_version: v1beta
+    capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
+    price: {per_call: 0.01}
+  gemini-3.5-flash:
+    provider: google
+    api_version: v1beta
+    capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
+    price: {per_call: 0.005}
+  gemini-nano-banana-3:
+    provider: google
+    api_version: v1beta
+    capabilities: [image.generate, image.reference_edit]
+    price: {per_image: 0.0504}
+  gemini-omni-flash-preview:
+    provider: google
+    api_version: v1beta
+    preview: true
+    capabilities: [video.text_to_video, video.image_to_video, video.reference_to_video, video.native_audio]
+    constraints: {max_duration_seconds: 8, resolutions: [360p, 720p, 1080p]}
+    price: {per_second: {360p: 0.023, 720p: 0.07, 1080p: 0.104}}
+  gemini-3.8-flash-tts:
+    provider: google
+    api_version: v1beta
+    capabilities: [speech.tts, speech.multi_speaker]
+    price: {per_second: 0.000225, min_seconds: 3}
+  lyria-3-clip-preview:
+    provider: google
+    api_version: v1beta
+    preview: true
+    capabilities: [music.generate]
+    price: {per_call: 0.04}
+  lyria-3.5:
+    provider: google
+    api_version: v1beta
+    capabilities: [music.generate, music.song]
+    price: {per_call: 0.08}
+  # offline deterministic models (tests, dry runs); always free
+  mock-llm: {provider: mock, api_version: mock, capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]}
+  mock-image: {provider: mock, api_version: mock, capabilities: [image.generate, image.reference_edit]}
+  mock-video: {provider: mock, api_version: mock, capabilities: [video.text_to_video, video.image_to_video, video.reference_to_video, video.native_audio]}
+  mock-tts: {provider: mock, api_version: mock, capabilities: [speech.tts, speech.multi_speaker]}
+  mock-music: {provider: mock, api_version: mock, capabilities: [music.generate]}
