@@ -161,7 +161,11 @@ class Studio:
                                  max_attempts=max_attempts, rerun=rerun)
 
     def confirm(self, job_id: str) -> dict:
-        return self.queue.confirm(job_id, self._budget_gate)
+        """The user accepted the shown estimate: queue the job if the budget caps allow it."""
+        def check(job):
+            b = self.budget.check(job["estimated_cost_usd"], job["payload"].get("episode"), job["project_id"])
+            return b.ok, b.reason
+        return self.queue.confirm(job_id, check)
 
     def _budget_gate(self, job: dict):
         model = self.agent_model(job["agent_id"])

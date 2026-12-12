@@ -61,7 +61,7 @@ class Worker:
         return started
 
     def run_until_idle(self, timeout: float = 60.0) -> None:
-        """Process until nothing is queued or running (tests, CLI `run`)."""
+        """Process until no job is running or can run without a user decision (tests, CLI `run`)."""
         self.s.queue.recover()
         deadline = time.time() + timeout
         with ThreadPoolExecutor(self.concurrency) as pool:
@@ -69,7 +69,7 @@ class Worker:
                 self.tick(pool)
                 with self._lock:
                     busy = bool(self._running)
-                ready = self.s.db.scalar("SELECT COUNT(*) FROM jobs WHERE status IN ('queued','running')")
+                ready = self.s.queue.pending()
                 if not busy and not ready:
                     return
                 time.sleep(0.02 if busy or ready else self.poll)

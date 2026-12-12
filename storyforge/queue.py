@@ -95,6 +95,13 @@ class JobQueue:
             a.append(project_id)
         return [self.get(r["id"]) for r in self.db.all(q + f" ORDER BY created_at DESC LIMIT {int(limit)}", *a)]
 
+    def pending(self) -> int:
+        """Jobs that are running or will become claimable without user action (deps done, maybe backing off)."""
+        return int(self.db.scalar(
+            "SELECT COUNT(*) FROM jobs j WHERE j.status='running' OR (j.status='queued' AND NOT EXISTS ("
+            " SELECT 1 FROM job_deps d JOIN jobs p ON p.id=d.depends_on LEFT JOIN proposals pr ON pr.id=p.proposal_id"
+            " WHERE d.job_id=j.id AND (p.status<>'succeeded' OR (pr.id IS NOT NULL AND pr.status<>'committed'))))"))
+
     def counts(self) -> dict:
         return {r["status"]: r["n"] for r in self.db.all("SELECT status, COUNT(*) AS n FROM jobs GROUP BY status")}
 
