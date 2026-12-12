@@ -46,3 +46,10 @@ time,kind,model,units,usd,asset
 2026-12-12T16:08:55,tts,gemini-3.8-flash-tts,1.7,0.0004,episodes/ep00-flow-test/audio/sc1_sh4_1_bobo.wav
 2026-12-12T16:09:04,music,lyria-3-clip-preview,1,0.0400,episodes/ep00-flow-test/music/m1.mp3
 2026-12-12T16:10:57,llm,gemini-3.8-flash,1,0.0100,script
+2026-12-12T17:15:27,tts,gemini-3.8-flash-tts,2.3,0.0005,.cache/voice_Puck.wav
+2026-12-12T17:15:40,tts,gemini-3.8-flash-tts,2.3,0.0005,.cache/voice_Charon.wav
+2026-12-12T17:15:55,tts,gemini-3.8-flash-tts,2.4,0.0005,.cache/voice_Aoede.wav
+2026-12-12T17:16:03,tts,gemini-3.8-flash-tts,2.8,0.0006,.cache/voice_Laomedeia.wav
+2026-12-12T17:17:16,qa,gemini-3.5-flash,1,0.0050,episodes/ep00-flow-test/clips/sc1_sh1.mp4
+2026-12-12T17:17:44,video,gemini-omni-flash-preview,6,0.4200,episodes/ep00-flow-test/clips/sc1_sh3.mp4
+2026-12-12T17:18:15,video,gemini-omni-flash-preview,5,0.3500,episodes/ep00-flow-test/clips/sc1_sh1.mp4

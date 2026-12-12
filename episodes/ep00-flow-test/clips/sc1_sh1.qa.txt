@@ -1,0 +1,6 @@
+1) Transcript: bobo: "Oh no! Where is my bandana?"
+2) Lines correct?: Yes.
+3) Lip-sync ok?: Yes.
+4) Glitches: None observed.
+
+VERDICT: PASS

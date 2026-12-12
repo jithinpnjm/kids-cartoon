@@ -5,3 +5,5 @@ __pycache__/
 **/takes/
 .cache/
 .venv/
+.agents/
+.claude/
