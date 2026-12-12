@@ -1,0 +1,478 @@
+episode_id: ep02-sandcastle-team
+shots:
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo is seated on the sand facing slightly screen-left toward the water.
+  - Small sandcastle is to Bobo's right, topped with a single twig flag.
+  - Bobo wears a bright red bandana neatly tied around his neck.
+  framing: wide shot
+  keyframe_prompt: Wide view of a sunny sandy beach with calm turquoise ocean in the background. In the
+    foreground, Bobo the panda cub wearing a red bandana sits happily on the golden sand next to a freshly
+    built small sandcastle with a tiny twig flag planted on top.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_01
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo remains in the same seated position beside the sandcastle.
+  - Twig flag remains planted upright on top of the small castle.
+  - Soft dry sand surrounds Bobo's feet and paws.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Bobo the panda cub leaning toward his small sandcastle, gently patting
+    its sand walls with both chubby black paws, smiling broadly with closed-mouth joy, red bandana visible
+    around his neck.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_02
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Eye line directed downward toward the sandcastle off-screen lower right.
+  - Bobo's expression is proud and joyful.
+  - Clean fur with no sand on his face yet.
+  framing: close-up
+  keyframe_prompt: Close-up of Bobo the panda cub's face, showing large sparkling dark eyes, teardrop
+    black eye patches, round black ears perked up, a wide proud grin, and the knot of his bright red bandana.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_03
+- animate: true
+  camera: low angle
+  characters: []
+  continuity_notes:
+  - No characters present in frame.
+  - Waterline moves from background toward foreground.
+  - Sand transitions from glistening wet to dry golden sand.
+  framing: medium wide shot
+  keyframe_prompt: Low angle ground-level shot of smooth wet beach sand as a gentle, foamy turquoise wave
+    rolls softly forward from the ocean toward the shoreline.
+  location: beach
+  move: tracking (follow)
+  scene_id: scene_01_beach
+  shot_id: shot_04
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo's paws are raised in mild surprise.
+  - The small sandcastle collapses into a soft flattened mound.
+  - The twig flag tilts into the melting sand.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Bobo sitting on the sand looking startled with open mouth and raised
+    paws as a thin sheet of gentle seawater laps against the base of his small sandcastle, causing the
+    sand to melt down and the twig flag to lean sideways.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_05
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo's eye line is looking down at the ruined sandcastle mound.
+  - Ears drooped symmetrically.
+  - Red bandana remains tied securely.
+  framing: close-up
+  keyframe_prompt: Close-up of Bobo the panda cub looking down dejectedly with drooping round black ears,
+    a gentle pout, and slightly lowered teardrop eye patches, red bandana rested flat on his chest.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_06
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Bobo sits on screen-left beside the melted sand mound.
+  - Max leads the group entering from screen-right, wearing blue collar with gold tag.
+  - Mia wears yellow sundress with white polka dots and pink sun hat.
+  - Mia carries a yellow bucket in one hand and a bright blue toy shovel in the other.
+  - Pip perches on Mia's hat brim wearing yellow star-shaped sunglasses.
+  framing: wide shot
+  keyframe_prompt: Wide shot across the sunny beach. On the left, Bobo sits looking down at his flattened
+    sandcastle mound. Entering cheerfully from screen-right, Max the golden retriever puppy trots in with
+    wagging tail, followed closely by Mia in her yellow polka dot sundress holding a yellow bucket and
+    a bright blue toy shovel, with Pip the tiny mouse perched atop the brim of Mia's pink sun hat.
+  location: beach
+  move: pan right
+  scene_id: scene_01_beach
+  shot_id: shot_07
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - max
+  continuity_notes:
+  - Max is positioned to Bobo's right, facing Bobo.
+  - Max's blue collar and gold tag clearly visible.
+  - Bobo turns his head slightly toward Max with beginning of relief.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Max the golden retriever puppy standing beside the seated Bobo, smiling
+    warmly with his pink tongue slightly out, gently nudging Bobo's black paw with his golden snout while
+    wagging his fluffy tail.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_08
+- animate: true
+  camera: close-up
+  characters:
+  - mia
+  - pip
+  continuity_notes:
+  - Mia's dark curly hair puffs peek out under the pink sun hat.
+  - Mia holds the bright blue toy shovel in her right hand.
+  - Yellow bucket placed on the sand beside her knee.
+  - Pip rests on the hat brim wearing star-shaped sunglasses.
+  framing: medium close-up
+  keyframe_prompt: Medium close-up of Mia kneeling down onto the sand with a warm, encouraging smile,
+    placing her yellow plastic bucket on the ground. Pip the tiny grey mouse sits comfortably on the front
+    brim of her pink sun hat, paws on his hips.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_09
+- animate: true
+  camera: low angle
+  characters:
+  - mia
+  - pip
+  continuity_notes:
+  - Pip centered on the brim of the pink hat.
+  - Mia's curly hair puffs visible below the hat rim.
+  - Clear blue sky in background.
+  framing: close-up
+  keyframe_prompt: Low angle close-up focusing on Pip the tiny grey mouse standing on Mia's pink sun-hat
+    brim, pushing his yellow star-shaped sunglasses up his pink nose with one paw, grinning eagerly with
+    big round pink ears raised high.
+  location: beach
+  move: tilt up
+  scene_id: scene_01_beach
+  shot_id: shot_10
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - mia
+  continuity_notes:
+  - Bobo's ears are upright and alert again.
+  - Mia is kneeling opposite Bobo on screen-right.
+  - Red bandana visible on Bobo; pink sun hat and yellow sundress on Mia.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Bobo perking up, round black ears popping upright and teardrop eye patches
+    lifting into a bright, hopeful smile as Mia kneels across from him warmly.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_11
+- animate: true
+  camera: over-the-shoulder
+  characters:
+  - bobo
+  - mia
+  continuity_notes:
+  - Mia's shoulder and pink hat edge in screen-foreground right.
+  - Bright blue toy shovel held out handle-first to Bobo.
+  - Bobo in center screen looking directly at the shovel.
+  framing: over-the-shoulder shot
+  keyframe_prompt: Over-the-shoulder shot from behind Mia looking at Bobo. Mia's hand enters the frame
+    holding out the bright blue toy shovel toward Bobo, whose face lights up with cheerful anticipation
+    as he reaches forward with both black paws.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_12
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo holds the bright blue toy shovel across his chest.
+  - Expression is determined, optimistic, and happy.
+  framing: close-up
+  keyframe_prompt: Close-up of Bobo the panda cub holding the bright blue toy shovel firmly in his paws,
+    nodding with determined, joyful eyes and a confident grin, red bandana neat and bright.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_13
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Building site is several paces back from the wet tide mark.
+  - 'Positions: Max screen-left, Bobo center-left, Mia center-right, Pip near Mia''s feet.'
+  - Melted mound from shot 5 is visible in background nearer to the water.
+  framing: wide shot
+  keyframe_prompt: Wide shot showing Bobo, Max, Mia, and Pip gathered together in a circle further up
+    the beach, safe from the water line. Bobo holds the blue shovel, Max stands ready with paws in the
+    sand, Mia holds the yellow bucket, and Pip stands on the sand next to a pile of small seashells.
+  location: beach
+  move: pull back
+  scene_id: scene_01_beach
+  shot_id: shot_14
+- animate: true
+  camera: medium
+  characters:
+  - max
+  continuity_notes:
+  - Max wears his blue collar with gold tag.
+  - Mound of scooped sand accumulating between his front and back paws.
+  - Max is positioned on the left perimeter of the castle foundation.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Max the golden retriever puppy enthusiastically digging golden sand
+    with his front paws, sending gentle puffs of soft sand into a growing mound between his legs, floppy
+    ears bouncing happily and tail wagging high.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_15
+- animate: true
+  camera: close-up
+  characters:
+  - pip
+  continuity_notes:
+  - Pip is on dry golden sand.
+  - Pink spiral seashell is roughly half Pip's height.
+  - Small collection of tiny shells lies in the background.
+  framing: close-up
+  keyframe_prompt: Close-up of Pip the tiny grey mouse standing on the sand, rolling a smooth, pastel
+    pink spiral seashell between his tiny front paws, beaming proudly with his yellow star sunglasses
+    tilted down on his nose.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_16
+- animate: true
+  camera: medium
+  characters:
+  - mia
+  continuity_notes:
+  - Mia carries the yellow plastic bucket with both hands.
+  - Seawater darkens the golden sand into firm damp sand at the castle base.
+  - Sundress and sun hat remain clean and bright.
+  framing: medium shot
+  keyframe_prompt: Medium shot following Mia in her yellow polka dot sundress and pink sun hat as she
+    walks steadily from the shallow tide edge carrying her yellow bucket, then kneels to pour a careful
+    stream of seawater around the sturdy base of the sandcastle mound.
+  location: beach
+  move: tracking (follow)
+  scene_id: scene_01_beach
+  shot_id: shot_17
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo holds the blue shovel with both black paws.
+  - Sandcastle wall is noticeably thicker, firmer, and damp.
+  - Traces of damp sand on Bobo's paws.
+  framing: medium close-up
+  keyframe_prompt: Medium close-up of Bobo using the flat back of the bright blue toy shovel to pat down
+    the thick damp sandy wall of the new castle, tongue slightly peeking out in playful concentration,
+    red bandana draped neatly.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_18
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Sandcastle now features thick outer walls and rising towers.
+  - 'Positions: Max on left, Bobo center-left, Mia center-right, Pip on lower right wall.'
+  - Bucket is yellow, shovel is blue, bandana is red, sun hat is pink.
+  framing: wide shot
+  keyframe_prompt: 'Dynamic wide shot from a sweeping curved angle showing all four friends working together
+    around the growing grand sandcastle: Max piling sand, Bobo smoothing walls with his blue shovel, Mia
+    shaping a turret with her yellow bucket, and Pip placing small shells along the outer wall.'
+  location: beach
+  move: orbit
+  scene_id: scene_01_beach
+  shot_id: shot_19
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - max
+  continuity_notes:
+  - Bobo has blue shovel leaning on sand beside his knee.
+  - Both Bobo and Max have sand dusted on their front paws.
+  - Archway gate is smoothly carved into the front sand wall.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Bobo and Max working side by side in front of the castle wall, carefully
+    carving out a smooth rounded archway gate with their paws, both looking up and singing happily with
+    big cheerful grins.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_20
+- animate: true
+  camera: high angle
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Sandcastle is complete except for the central tower topper.
+  - Pink seashells embedded along the parapet walls.
+  - Yellow bucket sits upright to the right; blue shovel sits to the left.
+  - Max's tail is wagging rapidly in background.
+  framing: wide shot
+  keyframe_prompt: High angle shot looking down at the magnificent newly completed sandcastle featuring
+    thick fortified walls, a carved arched gateway, colorful pink shells decorating the ramparts, and
+    a tall central tower. Bobo, Max, Mia, and Pip stand around it looking up toward the camera with delighted
+    smiles.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_21
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  - pip
+  continuity_notes:
+  - Pip balances on Bobo's left shoulder.
+  - Golden star shell is placed precisely on top of the central cone tower.
+  - Bobo's round ear and red bandana knot visible behind Pip.
+  framing: close-up
+  keyframe_prompt: Close-up of Pip the tiny mouse perched securely on Bobo's fuzzy white shoulder, stretching
+    both tiny paws forward with great care to place a glittering golden star shell onto the very peak
+    of the sandcastle's tall central tower, while Bobo watches with a wide supportive smile.
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_22
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - mia
+  continuity_notes:
+  - Central tower now has the golden star shell firmly in place.
+  - Bobo on left, Mia on right.
+  - Both smiling proudly at the sandcastle in the foreground.
+  framing: medium shot
+  keyframe_prompt: Medium shot of Bobo and Mia stepping back one pace from the grand sandcastle, brushing
+    dry sand off their palms with proud and impressed expressions, admiring their strong creation.
+  location: beach
+  move: pull back
+  scene_id: scene_01_beach
+  shot_id: shot_23
+- animate: true
+  camera: low angle
+  characters:
+  - mia
+  continuity_notes:
+  - Mia points with her right hand toward the incoming wave.
+  - Wave is calm, foaming gently with turquoise water.
+  - Sandcastle wall base visible in the near corner of frame.
+  framing: medium wide shot
+  keyframe_prompt: Low angle shot from the castle's perspective looking toward the ocean. Mia stands pointing
+    happily out toward the water as a bubbly, turquoise wave rolls gently up the smooth beach sand toward
+    the castle.
+  location: beach
+  move: tracking (follow)
+  scene_id: scene_01_beach
+  shot_id: shot_24
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Wave foam swirls harmlessly around the castle base and retreats.
+  - All towers, walls, shells, and archway remain perfectly intact.
+  - Characters stand side by side behind the castle looking amazed and triumphant.
+  framing: medium wide shot
+  keyframe_prompt: Medium wide shot of the grand sandcastle standing rock-solid as the gentle turquoise
+    wave laps softly against its thick damp outer base and recedes without damage. Bobo, Max, Mia, and
+    Pip stand behind the castle watching in joyful awe.
+  location: beach
+  move: slow push-in
+  scene_id: scene_01_beach
+  shot_id: shot_25
+- animate: true
+  camera: close-up
+  characters:
+  - bobo
+  continuity_notes:
+  - Bobo is mid-hop in front of the warm blue sky.
+  - Red bandana corners fluttering upwards.
+  - Ears upright and expression joyful.
+  framing: close-up
+  keyframe_prompt: Close-up of Bobo the panda cub jumping into the air with pure excitement, clapping
+    his black paws together, his bright red bandana fluttering, with wide sparkling eyes and an ecstatic
+    open-mouthed grin.
+  location: beach
+  move: tilt up
+  scene_id: scene_01_beach
+  shot_id: shot_26
+- animate: true
+  camera: medium
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - Mia on left hugging Bobo in center; Max on right leaning in.
+  - Pip on Bobo's right shoulder with sunglasses pushed up.
+  - All characters have joyful, affectionate expressions.
+  framing: medium shot
+  keyframe_prompt: 'Medium shot of the four friends celebrating: Mia gives Bobo a warm, gentle side-hug,
+    Max leans his fluffy head against them with tail wagging vigorously, and Pip sits on Bobo''s shoulder
+    pumping both tiny paws triumphantly into the air.'
+  location: beach
+  move: static
+  scene_id: scene_01_beach
+  shot_id: shot_27
+- animate: true
+  camera: wide
+  characters:
+  - bobo
+  - max
+  - pip
+  - mia
+  continuity_notes:
+  - 'Order from left to right: Max, Bobo, Pip sitting on sand, Mia.'
+  - The sturdy sandcastle stands tall beside them on screen-right.
+  - Yellow bucket and blue shovel rest neatly beside the castle.
+  - Calm waves lap softly in the background distance.
+  framing: wide shot
+  keyframe_prompt: Wide shot pulling back across the warm golden beach as Bobo, Max, Mia, and Pip sit
+    peacefully side by side on the sand next to their magnificent, shell-topped sandcastle, gazing together
+    toward the calm sparkling turquoise sea under a warm sunny sky.
+  location: beach
+  move: pull back
+  scene_id: scene_01_beach
+  shot_id: shot_28

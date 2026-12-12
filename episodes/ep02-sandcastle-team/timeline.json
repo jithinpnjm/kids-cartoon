@@ -1,0 +1,600 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": [
+    {
+      "shot_id": "shot_01",
+      "start_s": 0.3,
+      "text": "Look at my castle!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_02",
+      "start_s": 5.3,
+      "text": "It is all done!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_05",
+      "start_s": 17.3,
+      "text": "Oh no, my castle!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_07",
+      "start_s": 25.3,
+      "text": "Don't worry, Bobo!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_08",
+      "start_s": 30.3,
+      "text": "We can help you!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_09",
+      "start_s": 34.3,
+      "text": "We try again!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_10",
+      "start_s": 38.3,
+      "text": "Together is better!",
+      "track": "caption",
+      "who": "pip"
+    },
+    {
+      "shot_id": "shot_12",
+      "start_s": 46.3,
+      "text": "Here is a shovel!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_13",
+      "start_s": 50.3,
+      "text": "Let us build together!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_15",
+      "start_s": 59.3,
+      "text": "Scoop, scoop, scoop the sand!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_16",
+      "start_s": 63.3,
+      "text": "Shiny shells for the wall!",
+      "track": "caption",
+      "who": "pip"
+    },
+    {
+      "shot_id": "shot_17",
+      "start_s": 67.3,
+      "text": "Water makes it strong!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_18",
+      "start_s": 72.3,
+      "text": "Pat, pat, pat it down!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_19",
+      "start_s": 76.3,
+      "text": "Scoop, pat, try again!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_20",
+      "start_s": 81.3,
+      "text": "Scoop, pat, try again!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_20",
+      "start_s": 82.62,
+      "text": "Scoop, pat, try again!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_21",
+      "start_s": 85.3,
+      "text": "Look at our big tower!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_22",
+      "start_s": 90.3,
+      "text": "One shell on top!",
+      "track": "caption",
+      "who": "pip"
+    },
+    {
+      "shot_id": "shot_23",
+      "start_s": 94.3,
+      "text": "It is so strong now!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "shot_id": "shot_24",
+      "start_s": 98.3,
+      "text": "Here comes the wave!",
+      "track": "caption",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_25",
+      "start_s": 102.3,
+      "text": "It did not wash away!",
+      "track": "caption",
+      "who": "max"
+    },
+    {
+      "shot_id": "shot_26",
+      "start_s": 107.3,
+      "text": "We did it together!",
+      "track": "caption",
+      "who": "bobo"
+    },
+    {
+      "over_clip_speech": true,
+      "ref": {
+        "artifact_id": "art_22436c211b624b50",
+        "hash": "501638edfb4129ec1bbc8126c2acaf66845fee99c2457cfa4b086eb0b05e472e",
+        "logical_key": "episode.ep02-sandcastle-team.audio.shot_27_0_mia.wav",
+        "version": 1
+      },
+      "shot_id": "shot_27",
+      "start_s": 111.3,
+      "text": "Teamwork made our castle strong!",
+      "track": "dialogue",
+      "who": "mia"
+    },
+    {
+      "shot_id": "shot_28",
+      "start_s": 115.3,
+      "text": "Our best sandcastle ever!",
+      "track": "caption",
+      "who": "pip"
+    },
+    {
+      "cue": "cue_01_sunny_start",
+      "duck_under_dialogue": true,
+      "end_s": 25.0,
+      "ref": {
+        "artifact_id": "art_922aeb02e208448a",
+        "hash": "cc75393c5f892e36ae862f027b02de6b67ce2df3e37084a5f053b2b909922442",
+        "logical_key": "episode.ep02-sandcastle-team.music.cue_01_sunny_start.mp3",
+        "version": 1
+      },
+      "start_s": 0.0,
+      "track": "music"
+    },
+    {
+      "cue": "cue_02_friends_rally",
+      "duck_under_dialogue": true,
+      "end_s": 54.0,
+      "ref": {
+        "artifact_id": "art_50876fe8faa34d34",
+        "hash": "49eeed60a8b1d58e2d8ac46cd16b787a788d249dfdbf249dd8db9233206de1b6",
+        "logical_key": "episode.ep02-sandcastle-team.music.cue_02_friends_rally.mp3",
+        "version": 1
+      },
+      "start_s": 25.0,
+      "track": "music"
+    },
+    {
+      "cue": "cue_03_building_chant",
+      "duck_under_dialogue": true,
+      "end_s": 94.0,
+      "ref": {
+        "artifact_id": "art_1167842331104d46",
+        "hash": "bdda615dc979d38b75f3682d72e26e7bba96ca5791b42936e6992a90634aac1a",
+        "logical_key": "episode.ep02-sandcastle-team.music.cue_03_building_chant.mp3",
+        "version": 1
+      },
+      "start_s": 54.0,
+      "track": "music"
+    },
+    {
+      "cue": "cue_04_triumphant_harmony",
+      "duck_under_dialogue": true,
+      "end_s": 120.0,
+      "ref": {
+        "artifact_id": "art_9637408293e94217",
+        "hash": "7469dc3ebb8ee2d17bc16f42fb3635107e018d27ec90fa66af95327e1588c943",
+        "logical_key": "episode.ep02-sandcastle-team.music.cue_04_triumphant_harmony.mp3",
+        "version": 1
+      },
+      "start_s": 94.0,
+      "track": "music"
+    }
+  ],
+  "clips": [
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_01",
+      "start_s": 0.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_5836160a024c4bfb",
+        "hash": "f0373aaef0756a265325c3e72ad59f7d6b1858fc4f2cd7f30171d99232e94937",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_01.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_02",
+      "start_s": 5.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_e884876514f34245",
+        "hash": "02739129566562748f33f018d87c29466ed891dc819b023768a18d46f2c133c8",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_02.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_03",
+      "start_s": 9.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_dcd98f9e6c6c4244",
+        "hash": "51d23ef0f179e490d75f1e501cb0fff6deada063d964b25f980d24a02544848e",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_03.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_04",
+      "start_s": 13.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_b182b118254a4e76",
+        "hash": "92d5a5fd3fd079142f326c394b682de5d7954164c99ef21df34afe6861e540b9",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_04.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_05",
+      "start_s": 17.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_4c1c383ed15e484c",
+        "hash": "a6aa41bc8f3e11662163f6e482b1dc3c20e03420e2eb8714754ff9bf2212ac2a",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_05.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_06",
+      "start_s": 21.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_a72f6d4ef04e498e",
+        "hash": "34412184e821c7e330d3ea208cae8624501499a3b3fa264470f4de00f941fb91",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_06.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_07",
+      "start_s": 25.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_a04056bea4a547e0",
+        "hash": "a006c65393014fd606443b8aed549fa1d25508e560409791b33ae833c41d52ae",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_07.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_08",
+      "start_s": 30.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_4326899314194005",
+        "hash": "cdeb9c45dac410fa8fbceff225ebad1d78d100f54405a05186cde5266b9807e8",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_08.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_09",
+      "start_s": 34.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_aec1d9900aae400e",
+        "hash": "6c7cb126d9ecb87ddc479608334b4c4e4c001a8258e014ff263e160b5a0679b6",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_09.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_10",
+      "start_s": 38.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_8e8c2f21212c467c",
+        "hash": "542109e8b63c12614838b71a8e4df8f89167e4b0731fb4bc1c6bc05808d1b408",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_10.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_11",
+      "start_s": 42.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_5907aab52e06478a",
+        "hash": "b76961eccbf12a0d80477250a5a040491f4fc09e3f29295843e5198f2b26c2ea",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_11.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_12",
+      "start_s": 46.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_10adc7c70a5243d3",
+        "hash": "c631f8abc124f30eacaf8c40c6bf1e5f7c68c19692b2ed87e1478868903131e8",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_12.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_13",
+      "start_s": 50.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_d2365cbab6394b0d",
+        "hash": "43253ef1a1165160e0e9402e3b60ab1b78756e0732262477661d8920b9d67a0c",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_13.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_14",
+      "start_s": 54.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_697dbb120fa44e6f",
+        "hash": "2ee5b17711cde9f61aa6aa67ed2771e1879e459c5cca3e8115d9d81935e39b6a",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_14.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_15",
+      "start_s": 59.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_2acecb84e6fc46c2",
+        "hash": "25c7c8924f7ac477e04fa8545363c2bddb5fc7684a8c83093ae526b48903f76e",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_15.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_16",
+      "start_s": 63.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_a47e3c0ed53e4cdc",
+        "hash": "21307f4b7b205015a4542a7e85180bdb05086911e5656c28e920d49e9b9914b6",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_16.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_17",
+      "start_s": 67.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_58007d268562444f",
+        "hash": "b2833c892864c3aa48fb1c4b0e3affe8c251bd159959c2b47f221ceaf2e7be8a",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_17.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_18",
+      "start_s": 72.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_8b79ca0d4f954304",
+        "hash": "92d69fffc0bc310d0bb283c886bf34ed2128d8311fdcc4d1ce59034c15973541",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_18.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_19",
+      "start_s": 76.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_9ffae2c132ec49a9",
+        "hash": "1541052c6f02513747e5285acf987d2f78b8eda79ba28e4988bf99c77eeffb64",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_19.mp4",
+        "version": 3
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_20",
+      "start_s": 81.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_7175c36bce194579",
+        "hash": "a459f228516b5b88d4d128dd7fe72f2c83698142520fccb29728e8228c6212a1",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_20.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_21",
+      "start_s": 85.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_f7fa97c5300842d3",
+        "hash": "cb6f3e6684ea16356ff23e19daeee43204944286c652e19b41d3f5aad413e7e8",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_21.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_22",
+      "start_s": 90.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_0fd494e90b064726",
+        "hash": "b39ffb8a1f36fd4be102d4c3efdede4f17c34485f0260231cc2563174f6cda7a",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_22.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_23",
+      "start_s": 94.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_ddfa07127fd845b6",
+        "hash": "24d378ad30ec38e3c7e57c811f216d03bb114fa9171562c0c5fe724fa4be8ad9",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_23.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_24",
+      "start_s": 98.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_8c94969600574c99",
+        "hash": "4cf297a1bb7c2abb939d29eec803bcd50257a1ece241b7e1e27b0b162cc4c9b4",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_24.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_25",
+      "start_s": 102.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_353c734444874954",
+        "hash": "94f9f9f7dc989342fd9295633cf77b1e2836000ed008b4a2bbd8c9bb1a1b2d33",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_25.mp4",
+        "version": 2
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_26",
+      "start_s": 107.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_81bb6df43710422b",
+        "hash": "3eaff6c91553daf6f98d9b85783ae26569df4dc42762a6780ed1402ec462eab2",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_26.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 4.0,
+      "shot_id": "shot_27",
+      "start_s": 111.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_43d7e3d3aa534690",
+        "hash": "af1ebbff1f4e457dafe9665f1659e3cb1f6b46213cb7a75b938a8befd9d0e69b",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_27.mp4",
+        "version": 1
+      }
+    },
+    {
+      "duration_s": 5.0,
+      "shot_id": "shot_28",
+      "start_s": 115.0,
+      "still": null,
+      "transition": "cut",
+      "video": {
+        "artifact_id": "art_d6cf7274bcd7447c",
+        "hash": "8ec11a71f98d72d4e471cbe3525a2881bc84e6672c465fbaa722538c6e6fd3cb",
+        "logical_key": "episode.ep02-sandcastle-team.clips.shot_28.mp4",
+        "version": 3
+      }
+    }
+  ],
+  "episode_id": "ep02-sandcastle-team",
+  "resolution": "720p"
+}

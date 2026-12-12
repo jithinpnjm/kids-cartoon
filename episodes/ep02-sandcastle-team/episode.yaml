@@ -1,0 +1,431 @@
+aspect_ratio: '16:9'
+id: ep02-sandcastle-team
+idea: At the beach, a gentle wave washes away Bobo's freshly built sandcastle, leaving him disheartened.
+  His friends Max, Pip, and Mia quickly rally to help, each contributing digging, fetching shells, and
+  carrying water to rebuild together with a cheerful chant. Their collaborative effort creates a magnificent,
+  resilient sandcastle that easily withstands the next friendly wave.
+lesson: When something goes wrong, we can try again - and friends make it easier
+logline: When a gentle wave washes away Bobo's sandcastle, his friends Max, Pip, and Mia team up to rebuild
+  an even stronger castle together.
+music:
+  cues:
+  - from: 0
+    id: cue_01_sunny_start
+    prompt: Bright, gentle acoustic ukulele and soft marimba melody, cheerful and sunny preschool vibe
+    to: 25
+  - from: 25
+    id: cue_02_friends_rally
+    prompt: Warm, reassuring glockenspiel and gentle plucked strings building into an encouraging, bouncy
+      tempo
+    to: 54
+  - from: 54
+    id: cue_03_building_chant
+    prompt: Rhythmic, playful preschool march with handclaps, cheerful xylophone, and bouncy bass supporting
+      the building chant
+    to: 94
+  - from: 94
+    id: cue_04_triumphant_harmony
+    prompt: Joyful orchestral bells, upbeat acoustic guitar, and warm uplifting brass swell leading to
+      a sweet, cozy resolution
+    to: 120
+notes: []
+resolution: 720p
+scenes:
+- description: On a bright, sunny beach with soft pastel sand and calm turquoise water, Bobo builds a
+    sandcastle, loses it to a gentle wave, and rebuilds an even grander one with the loving help of Max,
+    Pip, and Mia.
+  id: scene_01_beach
+  location: beach
+  shots:
+  - action: Bobo sits happily on the warm sand beside a freshly built, small sandcastle topped with a
+      tiny twig flag.
+    camera: wide
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Look at my castle!
+      who: bobo
+    id: shot_01
+    move: slow push-in
+    seconds: 5
+    sfx: gentle ocean breeze, soft wave lapping
+    transition: cut
+  - action: Bobo pats the sandy walls with his chubby paws and gives a happy wiggle.
+    camera: medium
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: It is all done!
+      who: bobo
+    id: shot_02
+    move: static
+    seconds: 4
+    sfx: gentle sand patting thuds
+    transition: cut
+  - action: Bobo's big friendly eyes sparkle with pride as he admires his sandcastle.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue: []
+    id: shot_03
+    move: slow push-in
+    seconds: 4
+    sfx: soft giggle
+    transition: cut
+  - action: A tiny, gentle wave ripples softly up the shore over the smooth wet sand.
+    camera: low angle
+    characters: []
+    dialogue: []
+    id: shot_04
+    move: tracking (follow)
+    seconds: 4
+    sfx: gentle water whoosh
+    transition: cut
+  - action: The gentle water reaches the little castle, softening it into a smooth mound as Bobo gasps
+      softly.
+    camera: medium
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Oh no, my castle!
+      who: bobo
+    id: shot_05
+    move: static
+    seconds: 4
+    sfx: gentle splash, soft crumble
+    transition: cut
+  - action: Bobo's round ears droop slightly and he looks down at the flat sand with a gentle sigh.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue: []
+    id: shot_06
+    move: slow push-in
+    seconds: 4
+    sfx: soft panda sigh
+    transition: cut
+  - action: Max trotting over happily, followed by Mia holding a yellow bucket and a bright blue toy shovel,
+      with Pip riding gently on Mia's sun hat.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: Don't worry, Bobo!
+      who: mia
+    id: shot_07
+    move: pan right
+    seconds: 5
+    sfx: soft footsteps on sand, cheerful puppy pant
+    transition: cut
+  - action: Max wags his golden tail, nudging Bobo's paw gently to cheer him up.
+    camera: medium
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: We can help you!
+      who: max
+    id: shot_08
+    move: static
+    seconds: 4
+    sfx: friendly tail wag whoosh
+    transition: cut
+  - action: Mia kneels down with a wide, warm smile and sets down her little yellow bucket, with tiny
+      Pip still sitting on her sun-hat brim.
+    camera: close-up
+    characters:
+    - mia
+    - pip
+    dialogue:
+    - mode: native
+      text: We try again!
+      who: mia
+    id: shot_09
+    move: slow push-in
+    seconds: 4
+    sfx: plastic bucket set down on sand
+    transition: cut
+  - action: Pip pushes up his star-shaped sunglasses and does a cheerful little bounce on Mia's brim.
+    camera: low angle
+    characters:
+    - mia
+    - pip
+    dialogue:
+    - mode: native
+      text: Together is better!
+      who: pip
+    id: shot_10
+    move: tilt up
+    seconds: 4
+    sfx: tiny cheerful squeak
+    transition: cut
+  - action: Bobo perks up, his black teardrop eye patches brightening into a hopeful smile.
+    camera: medium
+    characters:
+    - bobo
+    - mia
+    dialogue: []
+    id: shot_11
+    move: static
+    seconds: 4
+    sfx: cheerful chime
+    transition: cut
+  - action: Over Mia's shoulder, Mia hands Bobo a bright blue toy shovel.
+    camera: over-the-shoulder
+    characters:
+    - bobo
+    - mia
+    dialogue:
+    - mode: native
+      text: Here is a shovel!
+      who: mia
+    id: shot_12
+    move: static
+    seconds: 4
+    sfx: plastic rattle click
+    transition: cut
+  - action: Bobo grips the shovel firmly and nods enthusiastically.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Let us build together!
+      who: bobo
+    id: shot_13
+    move: slow push-in
+    seconds: 4
+    sfx: warm panda chuckle
+    transition: cut
+  - action: The four friends gather safely a few steps back from the gentle tide line, getting ready to
+      dig.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue: []
+    id: shot_14
+    move: pull back
+    seconds: 5
+    sfx: cheerful rustling sand
+    transition: cut
+  - action: Max digs enthusiastically with his front paws, piling up mounds of soft golden sand.
+    camera: medium
+    characters:
+    - max
+    dialogue:
+    - mode: native
+      text: Scoop, scoop, scoop the sand!
+      who: max
+    id: shot_15
+    move: static
+    seconds: 4
+    sfx: soft rhythmic sand digging
+    transition: cut
+  - action: Pip rolls a smooth, pink spiral seashell between his tiny paws with pride.
+    camera: close-up
+    characters:
+    - pip
+    dialogue:
+    - mode: native
+      text: Shiny shells for the wall!
+      who: pip
+    id: shot_16
+    move: slow push-in
+    seconds: 4
+    sfx: light clinking of shells
+    transition: cut
+  - action: Mia, who has just filled her yellow bucket at the shallow edge of the calm water, carefully
+      pours a little sea water onto the castle base to make the sand firm.
+    camera: medium
+    characters:
+    - mia
+    dialogue:
+    - mode: native
+      text: Water makes it strong!
+      who: mia
+    id: shot_17
+    move: tracking (follow)
+    seconds: 5
+    sfx: plop of damp sand
+    transition: cut
+  - action: Bobo pats the wall smooth with the back of his blue toy shovel, smiling widely.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: Pat, pat, pat it down!
+      who: bobo
+    id: shot_18
+    move: static
+    seconds: 4
+    sfx: firm rhythmic sand patting
+    transition: cut
+  - action: The camera circles smoothly around the friends as they build the towers together in harmony.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: Scoop, pat, try again!
+      who: mia
+    id: shot_19
+    move: orbit
+    seconds: 5
+    sfx: playful rhythm clapping
+    transition: cut
+  - action: Bobo and Max sing out together while shaping a round archway.
+    camera: medium
+    characters:
+    - bobo
+    - max
+    dialogue:
+    - mode: native
+      text: Scoop, pat, try again!
+      who: bobo
+    - mode: native
+      text: Scoop, pat, try again!
+      who: max
+    id: shot_20
+    move: slow push-in
+    seconds: 4
+    sfx: joyful laughter
+    transition: cut
+  - action: Looking down at the big sandcastle with thick walls, one tall central tower and shell decorations,
+      the friends smiling around it.
+    camera: high angle
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: Look at our big tower!
+      who: max
+    id: shot_21
+    move: slow push-in
+    seconds: 5
+    sfx: shimmering xylophone chime
+    transition: cut
+  - action: Pip reaches carefully from Bobo's shoulder to place a golden star shell atop the central tower.
+    camera: close-up
+    characters:
+    - bobo
+    - pip
+    dialogue:
+    - mode: native
+      text: One shell on top!
+      who: pip
+    id: shot_22
+    move: static
+    seconds: 4
+    sfx: gentle click of shell
+    transition: cut
+  - action: Bobo and Mia take a step back, wiping sand from their hands, looking impressed.
+    camera: medium
+    characters:
+    - bobo
+    - mia
+    dialogue:
+    - mode: native
+      text: It is so strong now!
+      who: bobo
+    id: shot_23
+    move: pull back
+    seconds: 4
+    sfx: sand brushing off hands
+    transition: cut
+  - action: Mia points happily at another gentle, foamy turquoise wave rolling peacefully across the sand
+      toward the castle.
+    camera: low angle
+    characters:
+    - mia
+    dialogue:
+    - mode: native
+      text: Here comes the wave!
+      who: mia
+    id: shot_24
+    move: tracking (follow)
+    seconds: 4
+    sfx: gentle bubbling wave wash
+    transition: cut
+  - action: The wave laps gently around the thick sand wall and slides back; the castle stands firm and
+      tall.
+    camera: medium
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: It did not wash away!
+      who: max
+    id: shot_25
+    move: slow push-in
+    seconds: 5
+    sfx: water slosh, triumph chime
+    transition: cut
+  - action: Bobo hops up in excitement, his bright red bandana fluttering as he claps his paws.
+    camera: close-up
+    characters:
+    - bobo
+    dialogue:
+    - mode: native
+      text: We did it together!
+      who: bobo
+    id: shot_26
+    move: tilt up
+    seconds: 4
+    sfx: happy hop bounce, panda cheer
+    transition: cut
+  - action: Mia hugs Bobo gently while Max gives a happy tail wag and Pip raises his tiny paws in triumph.
+    camera: medium
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: Teamwork made our castle strong!
+      who: mia
+    id: shot_27
+    move: static
+    seconds: 4
+    sfx: group giggle, happy puppy bark
+    transition: cut
+  - action: The four friends sit side by side on the sunny beach next to their sturdy sandcastle as the
+      warm daylight glows.
+    camera: wide
+    characters:
+    - bobo
+    - max
+    - pip
+    - mia
+    dialogue:
+    - mode: native
+      text: Our best sandcastle ever!
+      who: pip
+    id: shot_28
+    move: pull back
+    seconds: 5
+    sfx: gentle ocean waves fading softly
+    transition: cut
+target_seconds: 120
+title: The Sandcastle Team

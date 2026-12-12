@@ -1,0 +1,160 @@
+{
+  "decision": "CONDITIONAL",
+  "findings": [
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Sandcastle design contradicts surrounding shots by changing from a small twig-topped castle into a multi-towered castle with a red flag.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "The same small sandcastle topped with a tiny twig flag established in shot_01 and shot_02 and washed away in shot_05.",
+      "finding_id": "qa_final_1",
+      "observed": "At ~11.0s, the sandcastle beside Bobo has square crenellated towers and a red triangular flag on a pole, whereas shots shot_01, shot_02, and shot_05 show a small rounded sandcastle topped with a brown twig.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_03"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Pip's star-shaped sunglasses are mispositioned below his eyes, causing character model drift in a close-up.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Per Pip's model sheet, his eyes should sit centered behind the lenses of his yellow star-shaped sunglasses.",
+      "finding_id": "qa_final_2",
+      "observed": "At ~65.0s, Pip's yellow star-shaped sunglasses sit low across his cheeks and muzzle while his uncovered eyes are drawn above the top rim of the frames.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_16"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Sandcastle construction continuity regresses backward from a nearly finished multi-tower fortress to a tiny plain archway.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Bobo and Max shaping a round archway that is visibly part of the larger multi-tower castle being built in shot_19 and shot_21 (or reorder shot_20 before shot_19 if story pacing permits).",
+      "finding_id": "qa_final_3",
+      "observed": "At ~83.0s, Bobo and Max are shaping a small, standalone plain sand block with one archway and no outer walls, towers, or shells—directly after shot_19 (~78.5s) already showed the large multi-towered, shell-decorated sandcastle and before shot_21 (~87.5s) shows the giant completed fortress again.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "major",
+      "target_id": "shot_20"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Background sun intermittently gains and loses a smiling cartoon face across shots.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent background sun design across all shots in the episode.",
+      "finding_id": "qa_final_4",
+      "observed": "At ~15.0s (and recurring in shot_12 at ~48.0s, shot_16 at ~65.0s, shot_19 at ~78.5s, shot_20 at ~83.0s, and shot_24 at ~100.0s), the sun has a smiling face, while in all other shots (e.g., shot_01–shot_03, shot_05–shot_11, shot_13–shot_15, shot_17–shot_18, shot_22–shot_23, shot_25–shot_28) the sun is blank.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_04"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Blue toy shovel scales up noticeably in size compared to adjacent shots.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Consistent small toy shovel proportions matching shot_12 and shot_14.",
+      "finding_id": "qa_final_5",
+      "observed": "At ~52.0s, the blue shovel Bobo grips with both paws is drawn at the scale of a large long-handled spade, whereas in shot_12 (~48.0s) and shot_14 (~56.5s) it is a small handheld toy beach shovel.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_13"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Bucket handle color changes and no pouring water stream is visible at the midpoint frame.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Yellow bucket with matching yellow handle actively pouring a gentle stream of water onto the sandcastle base.",
+      "finding_id": "qa_final_6",
+      "observed": "At ~69.5s, Mia's yellow bucket has a blue handle (instead of the yellow handle shown in shots shot_07, shot_09, shot_14, shot_19, shot_21, and shot_28), and water is pooled around the sand mound without an active pouring stream from the bucket.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_17"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Shell decorations disappear from the sandcastle walls.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "The sandcastle walls should retain their decorative shells consistently once placed.",
+      "finding_id": "qa_final_7",
+      "observed": "At ~96.0s, the sandcastle has the golden star on top but none of the wall shells visible in shot_21 (~87.5s), shot_22 (~92.0s), shot_25 (~104.5s), and shot_28 (~117.5s).",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_23"
+    },
+    {
+      "blocks_release": false,
+      "category": "story",
+      "description": "Mia displays an awkward closed-eye, blank expression while the other characters celebrate.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Mia looking happy and relieved alongside her friends as the castle stands firm.",
+      "finding_id": "qa_final_8",
+      "observed": "At ~104.5s, Mia's eyes are closed downward with a small round mouth that looks sleepy or startled rather than joyful, contrasting with Bobo, Max, and Pip celebrating the castle surviving the wave.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_25"
+    },
+    {
+      "blocks_release": false,
+      "category": "continuity",
+      "description": "Pip's star-shaped sunglasses sit on his forehead above his closed eyes rather than over his eyes.",
+      "evidence": {
+        "frame_ref": null,
+        "timestamp_ms": null
+      },
+      "expected": "Per Pip's model sheet (happy expression), Pip's closed smiling eyes should remain behind the yellow star-shaped lenses.",
+      "finding_id": "qa_final_9",
+      "observed": "At ~113.0s, perched on Bobo's head, Pip's yellow star sunglasses rest above his closed happy eyes.",
+      "recommended_action": "regenerate",
+      "scope": "shot",
+      "severity": "minor",
+      "target_id": "shot_27"
+    }
+  ],
+  "scope": "final_video",
+  "scores": {
+    "animation_quality": 7.0,
+    "audio_quality": 8.0,
+    "character_continuity": 8.0,
+    "safety": 10.0,
+    "story_fidelity": 8.0,
+    "visual_quality": 8.0
+  },
+  "summary": "The episode is warm, original, and completely safe and age-appropriate for ages 2-6 (safety 10/10), with strong overall character likenesses and 100% verbatim alignment between the 24 transcript lines and the shot list timing. Release is CONDITIONAL on fixing three clearly visible major continuity/character issues: the mismatched red-flag sandcastle in shot_03, Pip's mispositioned star sunglasses in shot_16, and the sandcastle construction regression in shot_20 (plus optional minor polish on sun-face consistency, shovel scale in shot_13, missing castle shells in shot_23, Mia's expression in shot_25, and Pip's glasses placement in shot_27). Assumptions & warnings: this review inspected one still frame per shot and an SRT text transcript rather than the rendered video and audio waveform, so motion smoothness, lip-sync, voice timbre/speaker matching, music balance, and sound mix could not be directly verified and remain unverified dependencies prior to final release.",
+  "target_id": "ep02-sandcastle-team"
+}
