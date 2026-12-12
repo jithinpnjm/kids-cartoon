@@ -30,6 +30,7 @@ class ModelRegistry:
                         dumps({"capabilities": p["capabilities"], "constraints": p.get("constraints", {}),
                               "default_for": p.get("default_for", []),
                               "preferred_for_agents": p.get("preferred_for_agents", []),
+                              "check_role": p.get("check_role"),
                               "notes": p.get("notes", "")}),
                         1 if p.get("preview") else 0, dumps(p.get("price", {})))
                 if row:
@@ -47,6 +48,7 @@ class ModelRegistry:
         r["default_for"] = caps.get("default_for", [])
         r["preferred_for_agents"] = caps.get("preferred_for_agents", [])
         r["profile_notes"] = caps.get("notes", "")
+        r["check_role"] = caps.get("check_role")
         r["price"] = json.loads(r.pop("price_json"))
         r["preview"] = bool(r["preview"])
         return r
@@ -94,6 +96,13 @@ class ModelRegistry:
         for m in self.list():
             if agent_id in m["preferred_for_agents"] and m["status"] != "missing":
                 return m["model_id"]
+        return None
+
+    def for_check(self, role: str) -> dict | None:
+        """The validator for a tier: 'quick' (routine per-item checks) or 'strong' (escalations, final QA)."""
+        for m in self.list():
+            if m.get("check_role") == role and m["status"] != "missing":
+                return m
         return None
 
     def why_not(self, model_id: str, capability: str) -> str | None:

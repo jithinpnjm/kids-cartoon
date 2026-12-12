@@ -19,7 +19,9 @@ export function CostButton({ agent, payload, label, icon, variant = "brand", siz
   const active = useMemo(() => (jobs.data ?? []).find((j) => j.agent_id === agent && ["queued", "running"].includes(j.status) && same(payload, j.payload)), [jobs.data, agent, payload]);
   const err = est.error as Error | null;
   const cost = est.data?.estimated_cost_usd;
+  const gated = !!err && /^Next step:/.test(err.message);
   return (
+    <span className="inline-flex flex-col items-end gap-1">
     <Tip label={err ? `Can't run yet: ${err.message}` : est.data ? `${est.data.model_id} · ${cost ? `about ${money(cost)}` : "no cost"} · click to queue` : "estimating…"}>
       <span className="inline-flex">
         <Button variant={variant} size={size} className={className} disabled={disabled || !!err} loading={submit.isPending || !!active}
@@ -34,5 +36,7 @@ export function CostButton({ agent, payload, label, icon, variant = "brand", siz
         </Button>
       </span>
     </Tip>
+    {gated && <span className="max-w-64 text-right text-[11px] font-semibold text-amber-200/90">{err!.message.replace(/ - approve it before this step$/, " first")}</span>}
+    </span>
   );
 }

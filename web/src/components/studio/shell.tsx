@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AudioLines, Bot, Brush, CheckCircle2, ChevronDown, Clapperboard, Film, Inbox, LayoutGrid, ListChecks, Loader2, PenLine,
+  ArrowRight, AudioLines, Bot, Brush, CheckCircle2, ChevronDown, Clapperboard, Film, Inbox, LayoutGrid, ListChecks, Loader2, PenLine,
   Settings2, Sparkles, Users, Wand2,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { SERIES, useArtifacts, useBudget, useJobs, useProjects, useProposals } from "@/api/hooks";
+import { SERIES, useArtifacts, useBudget, useJobs, useProgress, useProjects, useProposals } from "@/api/hooks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tip } from "@/components/ui/tooltip";
@@ -162,6 +162,46 @@ function JobPill() {
   );
 }
 
+/** Where the step lives in the UI for each production step id. */
+const STEP_PAGE: Record<string, string> = {
+  brief: "brief", script: "story", storyboard: "storyboard", keyframes: "storyboard", clips: "animation",
+  voices: "audio", timeline: "compose", final: "qa", final_qa: "qa",
+};
+
+function NextStep({ ep }: { ep: string }) {
+  const pr = useProgress(ep);
+  const loc = useLocation();
+  const nav = useNavigate();
+  const steps = pr.data?.steps ?? [];
+  if (!steps.length) return null;
+  const next = pr.data?.next;
+  const page = next ? STEP_PAGE[next.id] : "qa";
+  const here = loc.pathname.endsWith(`/${page}`);
+  return (
+    <div className="mb-5 flex flex-wrap items-center gap-3 rounded-3xl bg-gradient-to-r from-violet-500/12 via-fuchsia-500/8 to-transparent px-4 py-3 ring-1 ring-violet-400/20">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {steps.map((s, i) => (
+          <span key={s.id} className="flex items-center gap-1.5">
+            <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold",
+              s.done ? "bg-emerald-400/15 text-emerald-200" : next?.id === s.id ? "bg-violet-500/80 text-white shadow-lg shadow-violet-500/30" : "bg-white/5 text-zinc-500")}>
+              {s.done && <CheckCircle2 className="mr-1 inline h-3 w-3" />}{s.label}
+            </span>
+            {i < steps.length - 1 && <span className="h-px w-2 bg-white/10" />}
+          </span>
+        ))}
+      </div>
+      <div className="ml-auto flex items-center gap-2 text-sm">
+        {next ? (
+          <>
+            <span className="text-zinc-300">Next step: <b className="text-white">{next.label}</b></span>
+            {!here && <Button size="sm" variant="brand" onClick={() => nav(`/ep/${ep}/${page}`)}>Go<ArrowRight className="h-3.5 w-3.5" /></Button>}
+          </>
+        ) : <span className="font-bold text-emerald-200">All steps approved — ready to publish</span>}
+      </div>
+    </div>
+  );
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const ep = useEpisode();
   const projects = useProjects();
@@ -190,6 +230,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Button>
         </header>
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-6 pb-16 pt-2">
+          {ep && <NextStep ep={ep} />}
           <AnimatePresence mode="wait">
             <motion.div key={loc.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22 }}>
               {children}

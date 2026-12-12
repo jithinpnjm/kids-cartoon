@@ -112,3 +112,4 @@ time,kind,model,units,usd,asset
 2026-12-12T19:53:22,video,gemini-omni-flash-preview,4,0.2800,episodes/ep90-live-test/clips/shot_06.mp4
 2026-12-12T20:04:19,qa,gemini-4-neon,1,0.1120,episodes/ep90-live-test/qa/final.json
 2026-12-12T20:06:26,video,gemini-omni-flash-preview,5,0.3500,episodes/ep90-live-test/clips/shot_07.mp4
+2026-12-12T18:51:42,video,gemini-omni-flash-preview,5,0.3500,episodes/ep90-live-test/clips/shot_04.mp4 (FAILED - paid, no output; added later from the job log)

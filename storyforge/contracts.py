@@ -65,6 +65,7 @@ class AgentResult(Strict):
     impact_estimate: ImpactEstimate = Field(default_factory=ImpactEstimate)
     assumptions: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    checks: list[dict] = Field(default_factory=list)   # inline validator results (one per generated item)
     usage: dict = Field(default_factory=dict)
     # BLOCKED / FAILED details (blueprint appendix A failure policy)
     reason: str | None = None

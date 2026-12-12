@@ -75,3 +75,11 @@ def test_openapi_is_typed(client):
     spec = c.get("/openapi.json").json()
     assert {"/api/jobs", "/api/proposals/{pid}/approve", "/api/agents/{agent_id}/model"} <= set(spec["paths"])
     assert "JobOut" in spec["components"]["schemas"]
+
+
+def test_estimate_points_to_next_step(client):
+    c, _ = client
+    r = c.post("/api/estimate", headers=H, json={"agent_id": "renderer", "payload": {"episode": "ep00"}})
+    assert r.status_code == 409 and r.json()["detail"].startswith("Next step: Edit")
+    pr = c.get("/api/projects/ep00/progress", headers=H).json()
+    assert pr["next"] and {x["id"] for x in pr["steps"]} >= {"script", "keyframes", "timeline", "final"}

@@ -20,7 +20,6 @@ export default function FinalQA() {
   return (
     <div className="space-y-6">
       <SectionTitle eyebrow="Step 8 · Executive Editor / QA" title="Final QA & Export">
-        {s?.scenes?.length ? <CostButton agent="continuity_supervisor" variant="glass" payload={{ episode: ep }} label="Continuity check" icon={<ShieldCheck className="h-4 w-4" />} /> : null}
         {hasTimeline && <CostButton agent="renderer" variant="glass" payload={{ episode: ep, preview: true }} label="Quick preview (360p)" icon={<Eye className="h-4 w-4" />} />}
         {hasTimeline && <CostButton agent="renderer" payload={{ episode: ep }} label="Render final" icon={<Clapperboard className="h-4 w-4" />} />}
         {final?.current && <CostButton agent="final_qa" variant="soft" payload={{ episode: ep }} label="Validator: watch it" icon={<ShieldCheck className="h-4 w-4" />} />}
@@ -46,7 +45,7 @@ export default function FinalQA() {
         <div className="space-y-5">
           <Card className="p-5">{fqa ? <QABlock report={fqa} title="Validator · final video" /> : <Placeholder label="The validator hasn't watched a render yet" />}</Card>
           <Card className="p-5">{story ? <QABlock report={story} title="Story review" /> : <Placeholder label="Story review not run yet" />}</Card>
-          <Card className="p-5">{cont ? <QABlock report={cont} title="Continuity" /> : <Placeholder label="Continuity check not run yet" />}</Card>
+          <Card className="p-5">{cont ? <QABlock report={cont} title="Continuity" /> : <Placeholder label="Each keyframe and clip is checked once, right after it is made — see the result on its card in the Review inbox." />}</Card>
           <Card className="p-5">
             <div className="mb-2 flex items-center gap-2 font-bold text-white"><ListChecks className="h-4 w-4 text-violet-300" />Release checklist</div>
             <ul className="space-y-2 text-sm text-zinc-300">
