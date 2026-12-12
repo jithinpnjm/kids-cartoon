@@ -6,10 +6,10 @@
     "version": "0.1.0"
   },
   "paths": {
-    "/health": {
+    "/api/health": {
       "get": {
         "summary": "Health",
-        "operationId": "health_health_get",
+        "operationId": "health_api_health_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -24,10 +24,10 @@
         }
       }
     },
-    "/status": {
+    "/api/status": {
       "get": {
         "summary": "Status",
-        "operationId": "status_status_get",
+        "operationId": "status_api_status_get",
         "parameters": [
           {
             "name": "authorization",
@@ -84,10 +84,10 @@
         }
       }
     },
-    "/budget": {
+    "/api/budget": {
       "get": {
         "summary": "Budget",
-        "operationId": "budget_budget_get",
+        "operationId": "budget_api_budget_get",
         "parameters": [
           {
             "name": "authorization",
@@ -144,10 +144,10 @@
         }
       }
     },
-    "/events": {
+    "/api/events": {
       "get": {
         "summary": "Events",
-        "operationId": "events_events_get",
+        "operationId": "events_api_events_get",
         "parameters": [
           {
             "name": "after",
@@ -225,10 +225,10 @@
         }
       }
     },
-    "/projects": {
+    "/api/projects": {
       "get": {
         "summary": "Projects",
-        "operationId": "projects_projects_get",
+        "operationId": "projects_api_projects_get",
         "parameters": [
           {
             "name": "authorization",
@@ -285,10 +285,10 @@
         }
       }
     },
-    "/projects/{slug}/artifacts": {
+    "/api/projects/{slug}/artifacts": {
       "get": {
         "summary": "Project Artifacts",
-        "operationId": "project_artifacts_projects__slug__artifacts_get",
+        "operationId": "project_artifacts_api_projects__slug__artifacts_get",
         "parameters": [
           {
             "name": "slug",
@@ -358,7 +358,7 @@
                   "items": {
                     "$ref": "#/components/schemas/ArtifactOut"
                   },
-                  "title": "Response Project Artifacts Projects  Slug  Artifacts Get"
+                  "title": "Response Project Artifacts Api Projects  Slug  Artifacts Get"
                 }
               }
             }
@@ -376,10 +376,10 @@
         }
       }
     },
-    "/artifacts/{key}": {
+    "/api/artifacts/{key}": {
       "get": {
         "summary": "Artifact",
-        "operationId": "artifact_artifacts__key__get",
+        "operationId": "artifact_api_artifacts__key__get",
         "parameters": [
           {
             "name": "key",
@@ -447,10 +447,10 @@
         }
       }
     },
-    "/versions/{version_id}": {
+    "/api/versions/{version_id}": {
       "get": {
         "summary": "Version",
-        "operationId": "version_versions__version_id__get",
+        "operationId": "version_api_versions__version_id__get",
         "parameters": [
           {
             "name": "version_id",
@@ -518,10 +518,10 @@
         }
       }
     },
-    "/proposals": {
+    "/api/proposals": {
       "get": {
         "summary": "Proposals",
-        "operationId": "proposals_proposals_get",
+        "operationId": "proposals_api_proposals_get",
         "parameters": [
           {
             "name": "status",
@@ -599,7 +599,7 @@
                   "items": {
                     "$ref": "#/components/schemas/ProposalOut"
                   },
-                  "title": "Response Proposals Proposals Get"
+                  "title": "Response Proposals Api Proposals Get"
                 }
               }
             }
@@ -617,10 +617,10 @@
         }
       }
     },
-    "/proposals/{pid}": {
+    "/api/proposals/{pid}": {
       "get": {
         "summary": "Proposal",
-        "operationId": "proposal_proposals__pid__get",
+        "operationId": "proposal_api_proposals__pid__get",
         "parameters": [
           {
             "name": "pid",
@@ -688,10 +688,10 @@
         }
       }
     },
-    "/proposals/{pid}/approve": {
+    "/api/proposals/{pid}/approve": {
       "post": {
         "summary": "Approve",
-        "operationId": "approve_proposals__pid__approve_post",
+        "operationId": "approve_api_proposals__pid__approve_post",
         "parameters": [
           {
             "name": "pid",
@@ -769,10 +769,10 @@
         }
       }
     },
-    "/proposals/{pid}/reject": {
+    "/api/proposals/{pid}/reject": {
       "post": {
         "summary": "Reject",
-        "operationId": "reject_proposals__pid__reject_post",
+        "operationId": "reject_api_proposals__pid__reject_post",
         "parameters": [
           {
             "name": "pid",
@@ -850,10 +850,10 @@
         }
       }
     },
-    "/agents": {
+    "/api/agents": {
       "get": {
         "summary": "Agents",
-        "operationId": "agents_agents_get",
+        "operationId": "agents_api_agents_get",
         "parameters": [
           {
             "name": "authorization",
@@ -910,10 +910,10 @@
         }
       }
     },
-    "/agents/{agent_id}/model": {
+    "/api/agents/{agent_id}/model": {
       "put": {
         "summary": "Set Model",
-        "operationId": "set_model_agents__agent_id__model_put",
+        "operationId": "set_model_api_agents__agent_id__model_put",
         "parameters": [
           {
             "name": "agent_id",
@@ -989,10 +989,10 @@
         }
       }
     },
-    "/models": {
+    "/api/models": {
       "get": {
         "summary": "Models",
-        "operationId": "models_models_get",
+        "operationId": "models_api_models_get",
         "parameters": [
           {
             "name": "authorization",
@@ -1049,10 +1049,10 @@
         }
       }
     },
-    "/models/discover": {
+    "/api/models/discover": {
       "post": {
         "summary": "Discover",
-        "operationId": "discover_models_discover_post",
+        "operationId": "discover_api_models_discover_post",
         "parameters": [
           {
             "name": "authorization",
@@ -1109,10 +1109,10 @@
         }
       }
     },
-    "/estimate": {
+    "/api/estimate": {
       "post": {
         "summary": "Estimate",
-        "operationId": "estimate_estimate_post",
+        "operationId": "estimate_api_estimate_post",
         "parameters": [
           {
             "name": "authorization",
@@ -1179,10 +1179,10 @@
         }
       }
     },
-    "/jobs": {
+    "/api/jobs": {
       "post": {
         "summary": "Submit",
-        "operationId": "submit_jobs_post",
+        "operationId": "submit_api_jobs_post",
         "parameters": [
           {
             "name": "authorization",
@@ -1252,7 +1252,7 @@
       },
       "get": {
         "summary": "Jobs",
-        "operationId": "jobs_jobs_get",
+        "operationId": "jobs_api_jobs_get",
         "parameters": [
           {
             "name": "status",
@@ -1340,7 +1340,7 @@
                   "items": {
                     "$ref": "#/components/schemas/JobOut"
                   },
-                  "title": "Response Jobs Jobs Get"
+                  "title": "Response Jobs Api Jobs Get"
                 }
               }
             }
@@ -1358,10 +1358,10 @@
         }
       }
     },
-    "/jobs/{job_id}": {
+    "/api/jobs/{job_id}": {
       "get": {
         "summary": "Job",
-        "operationId": "job_jobs__job_id__get",
+        "operationId": "job_api_jobs__job_id__get",
         "parameters": [
           {
             "name": "job_id",
@@ -1429,10 +1429,10 @@
         }
       }
     },
-    "/jobs/{job_id}/confirm": {
+    "/api/jobs/{job_id}/confirm": {
       "post": {
         "summary": "Confirm",
-        "operationId": "confirm_jobs__job_id__confirm_post",
+        "operationId": "confirm_api_jobs__job_id__confirm_post",
         "parameters": [
           {
             "name": "job_id",
@@ -1500,10 +1500,10 @@
         }
       }
     },
-    "/jobs/{job_id}/cancel": {
+    "/api/jobs/{job_id}/cancel": {
       "post": {
         "summary": "Cancel",
-        "operationId": "cancel_jobs__job_id__cancel_post",
+        "operationId": "cancel_api_jobs__job_id__cancel_post",
         "parameters": [
           {
             "name": "job_id",
@@ -1571,10 +1571,10 @@
         }
       }
     },
-    "/import": {
+    "/api/import": {
       "post": {
         "summary": "Do Import",
-        "operationId": "do_import_import_post",
+        "operationId": "do_import_api_import_post",
         "parameters": [
           {
             "name": "authorization",
@@ -1631,10 +1631,10 @@
         }
       }
     },
-    "/sync": {
+    "/api/sync": {
       "post": {
         "summary": "Do Sync",
-        "operationId": "do_sync_sync_post",
+        "operationId": "do_sync_api_sync_post",
         "parameters": [
           {
             "name": "authorization",

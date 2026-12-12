@@ -60,9 +60,8 @@ def main(argv=None):
         from .runtime import create_app
         from .runtime.app import token_for
         host, port = a.host or s.settings.api_host, a.port or s.settings.api_port
-        print(f"StoryForge API on http://{host}:{port}  (token: {s.settings.state_dir / 'runtime.token'})",
-              file=sys.stderr)
-        token_for(s)
+        tok = token_for(s)
+        print(f"\n  StoryForge studio: http://{host}:{port}/#token={tok}\n", file=sys.stderr)
         uvicorn.run(create_app(s), host=host, port=port, log_level="info")
     elif a.cmd == "key":
         from .secrets import GEMINI

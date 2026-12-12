@@ -258,19 +258,26 @@ class DB:
                 self._local.conn = None
 
     def exec(self, sql: str, *args):
+        """Run a statement for its side effects; returns rowcount. Rows are fetched inside the
+        transaction by one()/all()/scalar() (a result must never outlive its connection)."""
         q, p = _named(sql, args)
         with self.tx() as c:
-            return c.execute(text(q), p)
+            return c.execute(text(q), p).rowcount
+
+    def _fetch(self, sql: str, args, how):
+        q, p = _named(sql, args)
+        with self.tx() as c:
+            return how(c.execute(text(q), p))
 
     def one(self, sql: str, *args) -> dict | None:
-        r = self.exec(sql, *args).mappings().first()
+        r = self._fetch(sql, args, lambda res: res.mappings().first())
         return dict(r) if r else None
 
     def all(self, sql: str, *args) -> list[dict]:
-        return [dict(r) for r in self.exec(sql, *args).mappings().all()]
+        return self._fetch(sql, args, lambda res: [dict(r) for r in res.mappings().all()])
 
     def scalar(self, sql: str, *args):
-        return self.exec(sql, *args).scalar()
+        return self._fetch(sql, args, lambda res: res.scalar())
 
     def event(self, type_: str, project_id=None, entity_id=None, **data):
         self.exec("INSERT INTO events(type, project_id, entity_id, data_json, created_at) VALUES (?,?,?,?,?)",

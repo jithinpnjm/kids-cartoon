@@ -13,7 +13,7 @@ import secrets as pysecrets
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -126,6 +126,7 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
     origins = os.environ.get("STORYFORGE_CORS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
     app.state.studio = s
+    api = APIRouter(prefix="/api")
 
     def auth(authorization: str | None = Header(default=None), x_storyforge_token: str | None = Header(default=None)):
         given = x_storyforge_token or (authorization or "").removeprefix("Bearer ").strip()
@@ -138,7 +139,7 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         if not key:
             return None
         exp, sig = sign(media_secret, key, ttl=3600)
-        return f"/media/{key}?exp={exp}&sig={sig}"
+        return f"/api/media/{key}?exp={exp}&sig={sig}"
 
     def vout(v: dict | None, with_content=True) -> dict | None:
         if not v:
@@ -166,28 +167,28 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         raise HTTPException(code, str(e))
 
     # ---- health / status
-    @app.get("/health", response_model=Health)
+    @api.get("/health", response_model=Health)
     def health():
         return {"ok": True, "version": __version__}
 
-    @app.get("/status", dependencies=A)
+    @api.get("/status", dependencies=A)
     def status():
         return s.status()
 
-    @app.get("/budget", dependencies=A)
+    @api.get("/budget", dependencies=A)
     def budget():
         return s.budget.summary()
 
-    @app.get("/events", dependencies=A)
+    @api.get("/events", dependencies=A)
     def events(after: int = 0, limit: int = Query(200, le=1000)):
         return s.events(after, limit)
 
     # ---- projects / artifacts
-    @app.get("/projects", dependencies=A)
+    @api.get("/projects", dependencies=A)
     def projects():
         return s.db.all("SELECT id, kind, slug, title, series_id, current_revision, created_at FROM projects ORDER BY kind, slug")
 
-    @app.get("/projects/{slug}/artifacts", response_model=list[ArtifactOut], dependencies=A)
+    @api.get("/projects/{slug}/artifacts", response_model=list[ArtifactOut], dependencies=A)
     def project_artifacts(slug: str, type: str | None = None):
         p = s.store.project(slug) or err(KeyError(f"no project {slug}"), 404)
         q, args = "SELECT * FROM artifacts WHERE project_id=?", [p["id"]]
@@ -196,14 +197,14 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
             args.append(type)
         return [aout(a) for a in s.db.all(q + " ORDER BY logical_key", *args)]
 
-    @app.get("/artifacts/{key}", response_model=ArtifactOut, dependencies=A)
+    @api.get("/artifacts/{key}", response_model=ArtifactOut, dependencies=A)
     def artifact(key: str):
         a = s.store.artifact(key) or err(KeyError(f"no artifact {key}"), 404)
         out = aout(a)
         out["versions"] = [{**v, "url": url(v.pop("blob_key"))} for v in s.store.versions(a["id"])]
         return out
 
-    @app.get("/versions/{version_id}", response_model=VersionOut, dependencies=A)
+    @api.get("/versions/{version_id}", response_model=VersionOut, dependencies=A)
     def version(version_id: str):
         v = s.store.version(version_id) or err(KeyError("no version"), 404)
         out = vout(v)
@@ -212,23 +213,23 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         return out
 
     # ---- proposals
-    @app.get("/proposals", response_model=list[ProposalOut], dependencies=A)
+    @api.get("/proposals", response_model=list[ProposalOut], dependencies=A)
     def proposals(status: str | None = "open", project: str | None = None):
         pid = (s.store.project(project) or {}).get("id") if project else None
         return [pout(p) for p in s.proposals.list(status, pid)]
 
-    @app.get("/proposals/{pid}", response_model=ProposalOut, dependencies=A)
+    @api.get("/proposals/{pid}", response_model=ProposalOut, dependencies=A)
     def proposal(pid: str):
         return pout(s.proposals.get(pid) or err(KeyError("no proposal"), 404))
 
-    @app.post("/proposals/{pid}/approve", response_model=ProposalOut, dependencies=A)
+    @api.post("/proposals/{pid}/approve", response_model=ProposalOut, dependencies=A)
     def approve(pid: str, body: ApproveIn):
         try:
             return pout(s.approve(pid, body.hashes, body.reviewer, body.comment))
         except CommitError as e:
             err(e)
 
-    @app.post("/proposals/{pid}/reject", response_model=ProposalOut, dependencies=A)
+    @api.post("/proposals/{pid}/reject", response_model=ProposalOut, dependencies=A)
     def reject(pid: str, body: RejectIn):
         try:
             return pout(s.reject(pid, body.reviewer, body.comment))
@@ -236,11 +237,11 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
             err(e)
 
     # ---- agents / models
-    @app.get("/agents", dependencies=A)
+    @api.get("/agents", dependencies=A)
     def agents():
         return [s.agent_info(a) for a in s.agents]
 
-    @app.put("/agents/{agent_id}/model", dependencies=A)
+    @api.put("/agents/{agent_id}/model", dependencies=A)
     def set_model(agent_id: str, body: ModelChoiceIn):
         try:
             s.set_agent_model(agent_id, body.model_id)
@@ -248,11 +249,11 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
             err(e, 422)
         return s.agent_info(agent_id)
 
-    @app.get("/models", dependencies=A)
+    @api.get("/models", dependencies=A)
     def models():
         return s.models.list()
 
-    @app.post("/models/discover", dependencies=A)
+    @api.post("/models/discover", dependencies=A)
     def discover():
         try:
             return s.discover_models()
@@ -260,7 +261,7 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
             err(e, 502)
 
     # ---- jobs
-    @app.post("/estimate", dependencies=A)
+    @api.post("/estimate", dependencies=A)
     def estimate(body: EstimateIn):
         a = s.agents.get(body.agent_id) or err(KeyError("unknown agent"), 404)
         try:
@@ -271,7 +272,7 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         except Exception as e:  # noqa: BLE001
             err(e, 422)
 
-    @app.post("/jobs", response_model=JobOut, dependencies=A)
+    @api.post("/jobs", response_model=JobOut, dependencies=A)
     def submit(body: SubmitIn):
         try:
             return s.submit(body.agent_id, body.payload, depends_on=body.depends_on, confirm_cost=body.confirm_cost,
@@ -279,23 +280,23 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         except (QueueError, ModelError, ValueError) as e:
             err(e, 422)
 
-    @app.get("/jobs", response_model=list[JobOut], dependencies=A)
+    @api.get("/jobs", response_model=list[JobOut], dependencies=A)
     def jobs(status: str | None = None, project: str | None = None, limit: int = Query(200, le=1000)):
         pid = (s.store.project(project) or {}).get("id") if project else None
         return s.queue.list(status, pid, limit)
 
-    @app.get("/jobs/{job_id}", response_model=JobOut, dependencies=A)
+    @api.get("/jobs/{job_id}", response_model=JobOut, dependencies=A)
     def job(job_id: str):
         return s.queue.get(job_id) or err(KeyError("no job"), 404)
 
-    @app.post("/jobs/{job_id}/confirm", response_model=JobOut, dependencies=A)
+    @api.post("/jobs/{job_id}/confirm", response_model=JobOut, dependencies=A)
     def confirm(job_id: str):
         try:
             return s.confirm(job_id)
         except QueueError as e:
             err(e)
 
-    @app.post("/jobs/{job_id}/cancel", response_model=JobOut, dependencies=A)
+    @api.post("/jobs/{job_id}/cancel", response_model=JobOut, dependencies=A)
     def cancel(job_id: str):
         try:
             return s.queue.cancel(job_id)
@@ -303,16 +304,16 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
             err(e)
 
     # ---- maintenance
-    @app.post("/import", dependencies=A)
+    @api.post("/import", dependencies=A)
     def do_import():
         return s.import_repo()
 
-    @app.post("/sync", dependencies=A)
+    @api.post("/sync", dependencies=A)
     def do_sync():
         return [pout(p) for p in s.sync()]
 
     # ---- media (signed, no session token: <img>/<video> tags cannot send headers)
-    @app.get("/media/{key:path}", include_in_schema=False)
+    @api.get("/media/{key:path}", include_in_schema=False)
     def media(key: str, exp: int, sig: str, request: Request):
         if not verify_signature(media_secret, key, exp, sig):
             raise HTTPException(403, "invalid or expired media signature")
@@ -323,4 +324,18 @@ def create_app(studio: Studio | None = None, token: str | None = None) -> FastAP
         return FileResponse(p, media_type=known["mime"] or "application/octet-stream",
                             headers={"Cache-Control": "private, max-age=3600"})
 
+    app.include_router(api)
+
+    # ---- the built web UI (web/dist) is served from the same origin, so media URLs and the API just work
+    dist = Path(os.environ.get("STORYFORGE_WEB_DIST", s.settings.root / "web" / "dist"))
+    if (dist / "index.html").exists():
+        from fastapi.staticfiles import StaticFiles
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+
+        @app.get("/{path:path}", include_in_schema=False)
+        def spa(path: str):
+            f = (dist / path).resolve()
+            if path and dist.resolve() in f.parents and f.is_file():
+                return FileResponse(f)
+            return FileResponse(dist / "index.html")
     return app

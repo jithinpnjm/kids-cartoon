@@ -157,7 +157,7 @@ class JobQueue:
                 res = self.db.exec("UPDATE jobs SET status='running', lease_owner=?, lease_expires_at=?, attempt=attempt+1,"
                                    " started_at=? WHERE id=? AND status='queued'", worker_id, _at(self.lease_seconds),
                                    now(), r["id"])
-                if res.rowcount == 1:
+                if res == 1:
                     j = self.get(r["id"])
                     self.db.event("JOB_STARTED", j["project_id"], j["id"], worker=worker_id, attempt=j["attempt"])
                     return j
@@ -166,7 +166,7 @@ class JobQueue:
     def heartbeat(self, job_id: str, worker_id: str) -> bool:
         res = self.db.exec("UPDATE jobs SET lease_expires_at=? WHERE id=? AND lease_owner=? AND status='running'",
                            _at(self.lease_seconds), job_id, worker_id)
-        return res.rowcount == 1
+        return res == 1
 
     def still_mine(self, job_id: str, worker_id: str) -> bool:
         return bool(self.db.one("SELECT 1 AS x FROM jobs WHERE id=? AND lease_owner=? AND status='running'",
