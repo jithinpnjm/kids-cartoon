@@ -60,7 +60,7 @@ def test_steps_run_in_order(imported):
     assert s.preflight("visual_artist", {"episode": EP, "shot": "sc1_sh1"}) is None
     s.set_provider("mock", MockProvider())
     run(s, "character_designer", {"character": "bobo"})  # unapproved: nothing changes
-    assert s.progress(EP)["next"]["id"] in ("brief", "clips")
+    assert s.progress(EP)["next"]["id"] == "clips"  # imported: script without a brief still counts the brief done
 
 
 def test_editor_blocked_without_keyframes(studio):

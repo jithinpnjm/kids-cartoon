@@ -135,6 +135,8 @@ class Studio:
             "timeline": done(K.timeline(ep)[0]), "final": done(K.final(ep)[0]),
             "final_qa": done(K.final_qa(ep)[0]),
         }
+        # an imported episode (episode.yaml written by hand) has a script but no brief: the brief is behind it
+        state["brief"] = state["brief"] or state["script"]
         steps = [{"id": i, "label": lbl, "agent": a, "done": state[i]} for i, lbl, a in self.STEPS]
         nxt = next((x for x in steps if not x["done"]), None)
         return {"episode": ep, "steps": steps, "next": nxt}
