@@ -1,0 +1,8 @@
+id: bruno
+name: Bruno
+desc: a big gentle brown bear, warm caramel-brown fur, lighter tan muzzle and belly, small round ears,
+  kind sleepy eyes, wears a green bucket hat
+voice:
+  tts: Algenib
+  style: deep, warm, slow, kind big-brother voice
+locked: true

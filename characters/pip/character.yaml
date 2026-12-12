@@ -1,0 +1,8 @@
+id: pip
+name: Pip
+desc: a tiny grey mouse with big round pink ears, long thin tail, pink nose, wears tiny yellow star-shaped
+  sunglasses
+voice:
+  tts: Leda
+  style: tiny, squeaky, giggly, very fast
+locked: true

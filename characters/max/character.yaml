@@ -1,0 +1,8 @@
+id: max
+name: Max
+desc: a medium-sized golden retriever puppy, fluffy golden-yellow fur, floppy ears, wagging tail, pink
+  tongue, wears a blue collar with a round gold tag
+voice:
+  tts: Fenrir
+  style: excited, bouncy, energetic
+locked: true

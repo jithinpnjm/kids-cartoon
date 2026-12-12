@@ -1,0 +1,99 @@
+id: ep00-flow-test
+title: Where is my bandana?
+logline: ''
+idea: Test of lively talking shots and continuous flow. In the garden Bobo notices his red bandana is
+  gone. Max sniffs and runs off following the scent, the camera follows him to the apple tree, where Pip
+  is wearing the bandana as a cape. Everyone laughs.
+lesson: Ask before borrowing
+target_seconds: 22
+aspect_ratio: '16:9'
+resolution: 720p
+notes: []
+scenes:
+- id: sc1
+  location: garden
+  description: Afternoon in the garden.
+  shots:
+  - id: sc1_sh1
+    camera: medium
+    move: slow push-in
+    seconds: 5
+    transition: cut
+    characters:
+    - bobo
+    - max
+    action: Bobo pats his bare neck, looks down in surprise, then turns to Max with big worried eyes.
+    dialogue:
+    - who: bobo
+      text: Oh no! Where is my bandana?
+      mode: native
+    sfx: birds chirping
+    approved:
+      keyframe: true
+      clip: false
+  - id: sc1_sh2
+    camera: close-up
+    move: static
+    seconds: 4
+    transition: cut
+    characters:
+    - max
+    action: Close-up of Max with his nose down to the grass, sniffing, ears perking up.
+    dialogue:
+    - who: max
+      text: Sniff sniff! I smell it!
+      mode: native
+    sfx: sniffing
+    approved:
+      keyframe: true
+      clip: false
+  - id: sc1_sh3
+    camera: wide
+    move: tracking (follow)
+    seconds: 6
+    transition: cut
+    characters:
+    - max
+    - bobo
+    action: Max runs across the lawn toward the apple tree with Bobo waddling after him; the camera tracks
+      sideways with them past the flower beds. Bobo is NOT wearing his bandana (bare neck).
+    dialogue:
+    - who: narrator
+      text: Max follows his nose!
+      mode: dub
+      at: 1.0
+    sfx: running paws
+    approved:
+      keyframe: true
+      clip: false
+  - id: sc1_sh4
+    camera: medium
+    move: pull back
+    seconds: 6
+    transition: cut
+    characters:
+    - pip
+    - bobo
+    - max
+    action: Under the apple tree Pip stands proudly wearing the red bandana as a cape, striking a superhero
+      pose; Bobo and Max arrive and laugh.
+    dialogue:
+    - who: pip
+      text: Look! I am Super Pip!
+      mode: native
+    - who: bobo
+      text: Ha ha! You can borrow it!
+      mode: native
+    sfx: giggles
+    approved:
+      keyframe: true
+      clip: false
+music:
+  cues:
+  - id: m1
+    prompt: Instrumental only, no vocals. Playful curious pizzicato strings and xylophone for toddlers,
+      light and bouncy, 105 bpm.
+    from: sc1_sh1
+    to: sc1_sh4
+    volume: 0.25
+    model: lyria-3-clip-preview

@@ -1,0 +1,8 @@
+id: mia
+name: Mia
+desc: a cheerful 4-year-old girl cartoon character, round face, rosy cheeks, dark brown curly hair in
+  two puffs, warm brown skin, wears a yellow sundress with white polka dots and a pink sun hat
+voice:
+  tts: Laomedeia
+  style: sweet, excited little girl
+locked: true

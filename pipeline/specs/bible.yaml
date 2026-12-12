@@ -1,0 +1,40 @@
+# Series bible: the single source of truth for every prompt.
+style: >-
+  Cute 2D cartoon for toddlers, flat colors, soft pastel palette, thick clean rounded
+  outlines, simple shapes, big friendly eyes, gentle soft shading, bright cheerful
+  daylight, preschool TV animation look. No text, no letters, no logos, no watermark.
+characters:
+  bobo:
+    name: Bobo
+    desc: >-
+      a small chubby giant panda cub, round head, black eye patches shaped like
+      teardrops, black round ears, white fluffy body, black arms and legs,
+      wears a little bright red bandana around the neck
+    voice: {tts: Puck, style: "cheerful, playful, a little silly"}
+  bruno:
+    name: Bruno
+    desc: >-
+      a big gentle brown bear, warm caramel-brown fur, lighter tan muzzle and
+      belly, small round ears, kind sleepy eyes, wears a green bucket hat
+    voice: {tts: Algenib, style: "deep, warm, slow, kind big-brother voice"}
+  max:
+    name: Max
+    desc: >-
+      a medium-sized golden retriever puppy, fluffy golden-yellow fur, floppy
+      ears, wagging tail, pink tongue, wears a blue collar with a round gold tag
+    voice: {tts: Fenrir, style: "excited, bouncy, energetic"}
+  pip:
+    name: Pip
+    desc: >-
+      a tiny grey mouse with big round pink ears, long thin tail, pink nose,
+      wears tiny yellow star-shaped sunglasses
+    voice: {tts: Leda, style: "tiny, squeaky, giggly, very fast"}
+  mia:
+    name: Mia
+    desc: >-
+      a cheerful 4-year-old girl cartoon character, round face, rosy cheeks,
+      dark brown curly hair in two puffs, warm brown skin, wears a yellow sundress
+      with white polka dots and a pink sun hat
+    voice: {tts: Laomedeia, style: "sweet, excited little girl"}
+narrator:
+  voice: {tts: Sulafat, style: "warm, gentle, smiling storyteller for small children, slow and clear"}

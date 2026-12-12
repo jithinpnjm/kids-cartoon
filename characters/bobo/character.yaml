@@ -1,0 +1,8 @@
+id: bobo
+name: Bobo
+desc: a small chubby giant panda cub, round head, black eye patches shaped like teardrops, black round
+  ears, white fluffy body, black arms and legs, wears a little bright red bandana around the neck
+voice:
+  tts: Puck
+  style: cheerful, playful, a little silly
+locked: true

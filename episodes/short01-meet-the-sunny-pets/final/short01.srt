@@ -1,0 +1,28 @@
+1
+00:00:00,400 --> 00:00:05,142
+Hello, friends! It's a sunny day at the beach!
+
+2
+00:00:05,599 --> 00:00:07,776
+Ta-da! My castle!
+
+3
+00:00:11,599 --> 00:00:13,495
+Shade for everyone!
+
+4
+00:00:16,000 --> 00:00:17,662
+Wheee! Faster, Max!
+
+5
+00:00:19,199 --> 00:00:20,981
+Woof! Splashy splash!
+
+6
+00:00:22,600 --> 00:00:23,943
+Come play with us!
+
+7
+00:00:24,600 --> 00:00:29,458
+Meet Mia and the Sunny Pets! See you soon!
+

@@ -1,0 +1,62 @@
+# 30-second intro short: "Meet the Sunny Pets" (beach). 16:9, 720p.
+id: short01
+title: Meet the Sunny Pets
+aspect_ratio: "16:9"
+resolution: "720p"
+location: >-
+  a sunny sandy beach with gentle turquoise waves, soft white clouds, a few
+  palm trees, seashells on the sand
+music:
+  prompt: >-
+    Instrumental only, no vocals. Happy gentle ukulele and xylophone tune for
+    toddlers, light hand claps, sunny beach mood, 100 bpm, soft and simple.
+  seconds: 30
+shots:
+  - id: s1
+    seconds: 8
+    characters: [bobo]
+    keyframe: >-
+      Wide shot. Bobo kneels on the sand patting the top of a small sandcastle
+      with his paws, waves in the background.
+    action: >-
+      Bobo pats the sandcastle, then sticks a little seashell on top and claps
+      happily. Waves roll gently. Camera slowly pushes in.
+    lines:
+      - {who: narrator, at: 0.4, text: "Hello, friends! It's a sunny day at the beach!"}
+      - {who: bobo, at: 5.6, text: "Ta-da! My castle!"}
+  - id: s2
+    seconds: 7
+    characters: [bruno]
+    keyframe: >-
+      Medium shot. Bruno walks across the sand carrying a big striped red and
+      white beach umbrella over his shoulder.
+    action: >-
+      Bruno plants the umbrella into the sand and opens it with a soft pop,
+      making a cool shady spot. He smiles and sits down in the shade.
+    lines:
+      - {who: bruno, at: 3.6, text: "Shade for everyone!"}
+  - id: s3
+    seconds: 7
+    characters: [max, pip]
+    keyframe: >-
+      Medium wide shot at the edge of the water. Max runs happily along the
+      wet sand with Pip riding on top of Max's head holding onto his ears.
+    action: >-
+      Max bounces along the shallow foam at the water's edge, small splashes,
+      Pip holds on and raises one tiny arm happily. Gentle and safe, ankle-deep foam only.
+    lines:
+      - {who: pip, at: 1.0, text: "Wheee! Faster, Max!"}
+      - {who: max, at: 4.2, text: "Woof! Splashy splash!"}
+  - id: s4
+    seconds: 8
+    characters: [mia, bobo, bruno, max, pip]
+    keyframe: >-
+      Wide group shot in front of the sandcastle under the red and white
+      umbrella. Mia stands in the middle with Bobo, Bruno, Max and Pip around her,
+      all facing the camera and smiling.
+    action: >-
+      Everyone waves at the camera together, Max wags his tail, Pip jumps up and
+      down on Bruno's hat, Mia giggles. Camera holds steady, then slowly pulls back.
+    lines:
+      - {who: mia, at: 0.6, text: "Come play with us!"}
+      - {who: narrator, at: 2.6, text: "Meet Mia and the Sunny Pets! See you soon!"}
