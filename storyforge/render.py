@@ -27,6 +27,7 @@ class Segment:
     duration: float
     transition: str = "cut"
     native_audio: bool = True  # clip audio carries the dialogue -> keep at full level
+    clip_volume: float | None = None  # override (e.g. 0.1 under a dubbed line that replaces clip speech)
 
 
 @dataclass
@@ -86,7 +87,7 @@ def render(plan: Plan, out: Path, work: Path, *, preview: bool = False) -> float
             cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a"]
             af = "anull"
         else:
-            af = "volume=1.0" if s.native_audio else "volume=0.35"
+            af = f"volume={s.clip_volume if s.clip_volume is not None else (1.0 if s.native_audio else 0.35)}"
         cmd += ["-t", f"{s.duration}", "-vf", vf, "-af", f"{af},aresample=48000,apad", "-c:v", "libx264",
                 "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", str(seg)]
         _run(cmd)

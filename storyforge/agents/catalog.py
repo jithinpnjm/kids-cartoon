@@ -746,6 +746,8 @@ class ExecutiveEditor(Agent):
 
     class Input(EpisodeIn):
         mode: Literal["timeline"] = "timeline"
+        dub_shots: list[str] = Field(default_factory=list, description="use the recorded voice line instead of "
+                                     "the clip's own speech (cut-off or wrong-speaker native dialogue)")
 
     def requires(self, p, studio):
         s = committed_script(studio, p.episode)
@@ -782,10 +784,12 @@ class ExecutiveEditor(Agent):
                 at = t + 0.3
                 for i, d in enumerate(sh.get("dialogue", [])):
                     lk = K.line(p.episode, sh["id"], i, d["who"])[0]
-                    dub = d.get("mode", "native") == "dub" or not has_clip  # stills have no native voice
+                    # stills have no native voice; the editor may also dub over a clip's own speech
+                    dub = d.get("mode", "native") == "dub" or not has_clip or sh["id"] in p.dub_shots
                     item = {"shot_id": sh["id"], "who": d["who"], "text": d["text"], "start_s": round(at, 3)}
                     if dub and lk in ctx.inputs:
-                        audio.append({"track": "dialogue", "ref": ref(lk).model_dump(), **item})
+                        audio.append({"track": "dialogue", "ref": ref(lk).model_dump(), **item,
+                                      "over_clip_speech": has_clip and sh["id"] in p.dub_shots})
                     else:
                         audio.append({"track": "caption", **item})
                     at += max(1.2, 0.33 * len(d["text"].split()))
@@ -847,8 +851,10 @@ class Renderer(Agent):
                 f.write_bytes(m.data)
                 return f
             native = {a["shot_id"] for a in tl["audio"] if a.get("track") == "caption"}
+            redub = {a["shot_id"] for a in tl["audio"] if a.get("over_clip_speech")}
             segs = [R.Segment(file((c.get("video") or c.get("still"))["logical_key"]), c["duration_s"],
-                              c.get("transition", "cut"), native_audio=c["shot_id"] in native or not c.get("video"))
+                              c.get("transition", "cut"), native_audio=c["shot_id"] in native or not c.get("video"),
+                              clip_volume=0.1 if c["shot_id"] in redub else None)
                     for c in tl["clips"]]
             dlg = [R.Placed(file(a["ref"]["logical_key"]), a["start_s"]) for a in tl["audio"] if a["track"] == "dialogue"]
             mus = [R.Placed(file(a["ref"]["logical_key"]), a.get("start_s", 0), a.get("end_s")) for a in tl["audio"]
