@@ -2,6 +2,11 @@
 # models discover` checks them against client.models.list() and records last_verified_at.
 # Prices: USD list prices, Dec 2026 (same numbers as studio/toonlib.py PRICE).
 models:
+  local-ffmpeg:
+    provider: local
+    capabilities: [render.ffmpeg]
+    default_for: [render.ffmpeg]
+    price: {}
   gemini-3.8-flash:
     provider: google
     api_version: v1beta
@@ -14,7 +19,7 @@ models:
     provider: google
     api_version: v1beta
     preview: true
-    preferred_for_agents: [story_qa, continuity_supervisor, executive_editor]
+    preferred_for_agents: [story_qa, continuity_supervisor, executive_editor, final_qa]
     capabilities: [text.generate, text.json, vision.understand, video.understand, qa.multimodal]
     notes: price unpublished; conservative estimate
     price: {per_mtok_in: 4.0, per_mtok_out: 20.0, estimate_per_call: 0.05}

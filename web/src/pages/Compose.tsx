@@ -76,7 +76,7 @@ export default function Compose() {
           </div>
         </div>
       </Card>
-      <p className="text-sm text-zinc-500">The Executive Editor builds the edit list from approved, up-to-date clips (or keyframes as stills). Rendering the final MP4 with FFmpeg is the next milestone.</p>
+      <p className="text-sm text-zinc-500">The Executive Editor builds the edit list from approved, up-to-date clips (or keyframes as stills). Approve it, then render the final MP4 on the Final QA page (FFmpeg, free, on your Mac).</p>
     </div>
   );
 }

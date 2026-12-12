@@ -80,7 +80,7 @@ class ModelRegistry:
                 continue
             if m["status"] == "missing" or (m["preview"] and not req.allow_preview):
                 continue
-            if req.preferred_provider and m["provider"] not in (req.preferred_provider, "mock"):
+            if req.preferred_provider and m["provider"] not in (req.preferred_provider, "mock", "local"):
                 continue
             mx = m["constraints"].get("max_duration_seconds")
             if mx and req.constraints.get("max_duration_seconds", 0) > mx:

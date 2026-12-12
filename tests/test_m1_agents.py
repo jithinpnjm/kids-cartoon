@@ -13,7 +13,7 @@ from helpers import approve, run, run_ok
 
 EXPECTED = {"creative_director", "story_architect", "story_qa", "character_designer", "environment_designer",
             "storyboard_director", "visual_artist", "animation_director", "voice_director", "sound_designer",
-            "continuity_supervisor", "executive_editor"}
+            "continuity_supervisor", "executive_editor", "renderer", "final_qa"}
 
 
 def test_twelve_agents_with_versioned_prompts(studio):
@@ -25,7 +25,7 @@ def test_twelve_agents_with_versioned_prompts(studio):
                         "FAILURE POLICY"):
             assert section in p.text, (aid, section)
         info = studio.agent_info(aid)
-        assert info["model_id"].startswith("mock-") and info["input_schema"]["type"] == "object"
+        assert info["model_id"].startswith(("mock-", "local-")) and info["input_schema"]["type"] == "object"
 
 
 def test_model_registry_selection_and_validation(studio):
@@ -86,6 +86,16 @@ def test_full_mock_pipeline_brief_to_timeline(imported):
     assert kf["agent_id"] == "visual_artist" and kf["model_id"] == "mock-image" and len(kf["prompt_hash"]) == 64
     assert {i["logical_key"] for i in s.store.inputs_of(kf["id"])} >= {K.storyboard(ep)[0], K.style()[0]}
     assert (s.settings.root / f"episodes/{ep}/keyframes/{shots[0]}.png").read_bytes()[:4] == b"\x89PNG"
+    # local FFmpeg render of the approved timeline, then the validator watches it
+    import shutil
+    if shutil.which("ffmpeg"):
+        from storyforge.render import probe
+        run_ok(s, "renderer", {"episode": ep, "preview": True})
+        final = s.settings.root / f"episodes/{ep}/final/{ep}.mp4"
+        assert final.exists() and probe(final) > 0.5
+        assert (s.settings.root / f"episodes/{ep}/final/{ep}.srt").read_text().startswith("1\n")
+        run_ok(s, "final_qa", {"episode": ep})
+        assert s.store.current(K.final_qa(ep)[0])["content"]["decision"] == "PASS"
 
 
 def test_revision_changes_only_the_requested_shot(imported):
@@ -131,6 +141,7 @@ def test_real_provider_never_falls_back_to_mock_models(tmp_path):
     from storyforge.studio import Studio
     s = Studio(root=tmp_path, default_provider="google")
     picked = {a: s.agent_model(a) for a in s.agents}
-    assert all(m["provider"] == "google" for m in picked.values()), picked
+    assert all(m["provider"] in ("google", "local") for m in picked.values()), picked
+    assert picked["renderer"]["provider"] == "local" and picked["final_qa"]["model_id"] == "gemini-4-neon"
     assert picked["animation_director"]["model_id"] == "gemini-omni-flash-preview"  # preview allowed
     assert picked["story_qa"]["model_id"] == "gemini-4-neon"  # validator preference

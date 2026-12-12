@@ -1,4 +1,4 @@
-import { AudioLines, Brush, Clapperboard, Film, Globe2, LayoutGrid, Music2, PenLine, ScanEye, Search, Sparkles, UserRound, type LucideIcon } from "lucide-react";
+import { AudioLines, BadgeCheck, Brush, Clapperboard as Reel, Clapperboard, Film, Globe2, LayoutGrid, Music2, PenLine, ScanEye, Search, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const AGENT_LOOK: Record<string, { icon: LucideIcon; from: string; to: string; short: string }> = {
@@ -14,6 +14,8 @@ export const AGENT_LOOK: Record<string, { icon: LucideIcon; from: string; to: st
   sound_designer: { icon: Music2, from: "#facc15", to: "#34d399", short: "Music" },
   continuity_supervisor: { icon: ScanEye, from: "#94a3b8", to: "#818cf8", short: "Continuity" },
   executive_editor: { icon: Clapperboard, from: "#f59e0b", to: "#ef4444", short: "Editor" },
+  renderer: { icon: Reel, from: "#64748b", to: "#0ea5e9", short: "Renderer" },
+  final_qa: { icon: BadgeCheck, from: "#10b981", to: "#6366f1", short: "Final QA" },
 };
 
 export function AgentAvatar({ id, size = 36, className }: { id: string; size?: number; className?: string }) {

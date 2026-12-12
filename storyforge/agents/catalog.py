@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from .. import keys as K
 from ..contracts import (CreativeBrief, EpisodeScript, QAFinding, QAReport, Storyboard, StoryboardShot,
                          Timeline, TimelineClip, ArtifactRef, coerce_finding)
+from ..providers.base import Media
 from .base import Agent, Blocked, Ctx, Need
 
 CAMERAS = ["wide", "medium", "close-up", "extreme close-up", "over-the-shoulder", "low angle", "high angle"]
@@ -427,7 +428,9 @@ class StoryboardDirector(Agent):
 class VisualArtist(Agent):
     id, name, capability = "visual_artist", "Visual Artist", "image.reference_edit"
     owns, must_not = "Keyframes / production images", "Alter story beats or locked identity"
-    Input = ShotIn
+    class Input(ShotIn):
+        fix_notes: str | None = Field(default=None, max_length=2000,
+                                      description="reviewer findings to correct in this regeneration")
 
     def _shot(self, studio, p):
         v = studio.store.current(K.storyboard(p.episode)[0])
@@ -464,8 +467,12 @@ class VisualArtist(Agent):
         names = ", ".join(ctx.content(K.character_spec(c)[0])["name"] for c in x["characters"]) or "no characters"
         prompt = (f"{'; '.join(legend)}.\nOne frame from the episode. {style_text(ctx)}\n"
                   f"Camera: {x['camera']} shot. Characters in frame: {names}; each must match their model sheet exactly "
-                  "(species, colors, proportions, outfit). No extra characters, no text.\n"
-                  f"Shot: {x['keyframe_prompt']}\nContinuity: {'; '.join(x['continuity_notes']) or 'none'}")
+                  "(species, colors, proportions, outfit, no added features). Keep relative sizes true to each "
+                  "character's description and the same in every shot (a tiny mouse stays tiny next to a panda cub); "
+                  "keep the garden layout the same as the location background. No extra characters, no text.\n"
+                  f"Shot: {x['keyframe_prompt']}\nContinuity: {'; '.join(x['continuity_notes']) or 'none'}"
+                  + (f"\nThe previous version was rejected by the reviewer. Fix exactly this: {p.fix_notes}"
+                     if p.fix_notes else ""))
         ctx.propose("keyframe", K.keyframe(p.episode, p.shot), media=ctx.image(prompt, refs))
         return ctx.result(f"Keyframe for {p.shot}")
 
@@ -474,7 +481,9 @@ class VisualArtist(Agent):
 class AnimationDirector(Agent):
     id, name, capability = "animation_director", "Animation Director", "video.image_to_video"
     owns, must_not = "Video clips", "Change approved composition without proposal"
-    Input = ShotIn
+    class Input(ShotIn):
+        fix_notes: str | None = Field(default=None, max_length=2000,
+                                      description="reviewer findings to correct in this regeneration")
 
     def requires(self, p, studio):
         s = committed_script(studio, p.episode)
@@ -515,9 +524,13 @@ class AnimationDirector(Agent):
         audio = (" ".join(speech) + ". Besides that, only soft ambient sound and small foley. No music."
                  if speech else "Audio: soft ambient sound and small foley only. No speech, no music.")
         prompt = (f"{'; '.join(legend)}.\nAnimate this shot starting exactly from <IMAGE_REF_0>. {style_text(ctx)}\n"
-                  f"Camera: {sh.get('camera')} shot, camera move: {sh.get('move', 'static')}.\nAction: {sh['action']}\n{audio}\n"
-                  "Lively, expressive cartoon acting: body motion, gestures, facial expressions, characters move "
-                  "through the space. Keep every character exactly on model. No text on screen.")
+                  f"Framing: keep the framing of <IMAGE_REF_0> (it already is the {sh.get('camera')} shot); camera move: "
+                  f"{sh.get('move', 'static')}, slow and small. Keep every character's size and position as in "
+                  f"<IMAGE_REF_0> unless the action moves them.\nAction: {sh['action']}\n{audio}\n"
+                  "Lively, expressive cartoon acting: body motion, gestures, facial expressions. Keep every character "
+                  "exactly on model (no added features, no growing or shrinking). No text on screen."
+                  + (f"\nThe previous version was rejected by the reviewer. Fix exactly this: {p.fix_notes}"
+                     if p.fix_notes else ""))
         clip = ctx.video(prompt, refs, aspect_ratio=s.get("aspect_ratio", "16:9"),
                          resolution=s.get("resolution", "720p"), seconds=float(sh.get("seconds", 5)))
         ctx.propose("clip", K.clip(p.episode, p.shot), media=clip)
@@ -595,6 +608,7 @@ class ContinuitySupervisor(Agent):
 
     class Input(EpisodeIn):
         shots: list[str] | None = None
+        media: Literal["keyframes", "clips"] = "keyframes"
 
     def _ids(self, studio, p):
         s = committed_script(studio, p.episode)
@@ -608,15 +622,67 @@ class ContinuitySupervisor(Agent):
                        for c in sh.get("characters", [])})
 
     def requires(self, p, studio):
+        clips = [Need(key=K.clip(p.episode, i)[0], required=False) for i in self._ids(studio, p)] \
+            if p.media == "clips" else []
         return ([Need(key=K.script(p.episode)[0]), Need(key=K.storyboard(p.episode)[0], required=False)]
-                + [Need(key=K.keyframe(p.episode, i)[0], required=False) for i in self._ids(studio, p)]
+                + [Need(key=K.keyframe(p.episode, i)[0], required=False) for i in self._ids(studio, p)] + clips
                 + [Need(key=K.character_sheet(c)[0], required=False) for c in self._cast(studio, p)])
 
     def estimate(self, p, studio, model):
-        return studio.models.price(model["model_id"], "qa", 1)
+        n = len(self._ids(studio, p)) if p.media == "clips" else 1
+        return studio.models.price(model["model_id"], "qa", 1) * n
+
+    def _clips(self, ctx):
+        """One validator call per clip: the clip, its starting keyframe and the model sheets."""
+        p = ctx.payload
+        shots = {sh["id"]: sh for sc in script_of(ctx, p.episode).get("scenes", []) for sh in sc["shots"]}
+        findings, n_seen = [], 0
+        for i in self._ids(ctx.studio, p):
+            ck, kk = K.clip(p.episode, i)[0], K.keyframe(p.episode, i)[0]
+            if ck not in ctx.inputs:
+                findings.append(QAFinding(finding_id=f"qa_clip_{i}", scope="shot", target_id=i, severity="major",
+                                          category="technical", description="clip is missing or stale",
+                                          recommended_action="regenerate"))
+                continue
+            sh = shots.get(i, {})
+            refs, legend = [], []
+            for c in sh.get("characters", []):
+                m = ctx.media(K.character_sheet(c)[0])
+                if m:
+                    refs.append(m)
+                    legend.append(f"attachment {len(refs)}: model sheet for '{c}'")
+            if kk in ctx.inputs:
+                refs.append(ctx.media(kk))
+                legend.append(f"attachment {len(refs)}: the approved keyframe the clip must start from")
+            legend.append(f"attachment {len(refs) + 1}: the animated clip of shot {i}")
+            r = ctx.review(
+                "Validate this animated clip. Compare it with the approved keyframe and the model sheets and the "
+                f"shot's script. Script action: {sh.get('action', '')}. Dialogue: {sh.get('dialogue', [])}. Report "
+                "findings (target_id = the shot id, observed with approximate second): a character changing size, "
+                "shape, colours or features during the clip or versus the keyframe/model sheet; framing that "
+                "departs from the keyframe; a missing or extra character; morphing, extra limbs, flicker; wrong or "
+                "missing speech, wrong voice, music in the clip; text on screen; anything unsafe. Severity: critical "
+                "for safety or an unrecognisable character, major for clearly visible drift, minor for small details. "
+                "Only report what you see or hear. Return JSON {findings:[{target_id, severity, category, "
+                "description, observed, expected, recommended_action}]}.\n" + "\n".join(legend),
+                refs + [ctx.media(ck)], lambda: {"findings": []})
+            n_seen += 1
+            for n, f in enumerate(r.get("findings", []), 1):
+                try:
+                    findings.append(coerce_finding({**f, "target_id": f.get("target_id") or i}, f"qa_clip_{i}_{n}"))
+                except Exception:  # noqa: BLE001
+                    ctx.warnings.append("dropped malformed finding")
+        rep = QAReport(scope="scene", target_id=p.episode, findings=findings,
+                       decision="PASS" if not findings else "CONDITIONAL",
+                       summary=f"{n_seen} clip(s) inspected, {len(findings)} finding(s)")
+        rep.decision = rep.enforced_decision()
+        ctx.propose("qa_report", K.continuity_qa(p.episode), content=rep.model_dump())
+        return ctx.result(f"Clip continuity: {rep.decision}")
 
     def run(self, ctx):
         p = ctx.payload
+        if p.media == "clips":
+            return self._clips(ctx)
         ids = self._ids(ctx.studio, p)
         findings, media = [], []
         for i in ids:
@@ -697,7 +763,7 @@ class ExecutiveEditor(Agent):
         def ref(key):
             v = ctx.inputs[key]
             return ArtifactRef(artifact_id=v["artifact_id"], logical_key=key, version=v["version"], hash=v["content_hash"])
-        clips, audio, t, missing = [], [], 0.0, []
+        clips, audio, t, missing, starts = [], [], 0.0, [], {}
         for sc in s["scenes"]:
             for sh in sc["shots"]:
                 ck, kk = K.clip(p.episode, sh["id"])[0], K.keyframe(p.episode, sh["id"])[0]
@@ -705,20 +771,37 @@ class ExecutiveEditor(Agent):
                     missing.append(kk)
                     continue
                 dur = float(sh.get("seconds", 5))
-                clips.append(TimelineClip(shot_id=sh["id"], video=ref(ck) if ck in ctx.inputs else None,
-                                          still=None if ck in ctx.inputs else ref(kk), start_s=round(t, 3),
+                starts[sh["id"]] = (t, t + dur)
+                has_clip = ck in ctx.inputs
+                clips.append(TimelineClip(shot_id=sh["id"], video=ref(ck) if has_clip else None,
+                                          still=None if has_clip else ref(kk), start_s=round(t, 3),
                                           duration_s=dur, transition=sh.get("transition", "cut")))
+                at = t + 0.3
                 for i, d in enumerate(sh.get("dialogue", [])):
                     lk = K.line(p.episode, sh["id"], i, d["who"])[0]
-                    if lk in ctx.inputs and d.get("mode", "native") == "dub":
-                        audio.append({"track": "dialogue", "ref": ref(lk).model_dump(), "start_s": round(t + 0.3, 3)})
+                    dub = d.get("mode", "native") == "dub" or not has_clip  # stills have no native voice
+                    item = {"shot_id": sh["id"], "who": d["who"], "text": d["text"], "start_s": round(at, 3)}
+                    if dub and lk in ctx.inputs:
+                        audio.append({"track": "dialogue", "ref": ref(lk).model_dump(), **item})
+                    else:
+                        audio.append({"track": "caption", **item})
+                    at += max(1.2, 0.33 * len(d["text"].split()))
                 t += dur
         if missing:
             raise Blocked("shots without a committed, fresh clip or keyframe", missing)
+
+        def at_time(x, end=False):
+            if isinstance(x, (int, float)):
+                return float(x)
+            if isinstance(x, str) and x in starts:
+                return starts[x][1 if end else 0]
+            return None
         for c in s.get("music", {}).get("cues", []):
             mk = K.music(p.episode, c["id"])[0]
             if mk in ctx.inputs:
-                audio.append({"track": "music", "ref": ref(mk).model_dump(), "start_s": 0.0, "duck_under_dialogue": True})
+                audio.append({"track": "music", "ref": ref(mk).model_dump(), "cue": c["id"],
+                              "start_s": at_time(c.get("from")) or 0.0, "end_s": at_time(c.get("to"), True) or t,
+                              "duck_under_dialogue": True})
         tl = Timeline(episode_id=p.episode, clips=clips, audio=audio, resolution=s.get("resolution", "720p"),
                       aspect_ratio=s.get("aspect_ratio", "16:9"))
         stills = sum(1 for c in clips if c.still)
@@ -728,7 +811,124 @@ class ExecutiveEditor(Agent):
         return ctx.result(f"Timeline: {len(clips)} clips, {t:.1f}s, {len(audio)} audio item(s)")
 
 
+# ------------------------------------------------------------------ 13. Renderer (local FFmpeg, no model cost)
+class Renderer(Agent):
+    id, name, capability = "renderer", "Renderer", "render.ffmpeg"
+    owns, must_not = "Final MP4 + subtitles", "Change any creative asset"
+    priority = "stage"
+
+    class Input(EpisodeIn):
+        preview: bool = False
+
+    def _timeline(self, studio, ep):
+        v = studio.store.current(K.timeline(ep)[0])
+        return (v or {}).get("content") or {}
+
+    def requires(self, p, studio):
+        tl = self._timeline(studio, p.episode)
+        keys = [c[k]["logical_key"] for c in tl.get("clips", []) for k in ("video", "still") if c.get(k)]
+        keys += [a["ref"]["logical_key"] for a in tl.get("audio", []) if a.get("ref")]
+        return [Need(key=K.timeline(p.episode)[0])] + [Need(key=k) for k in keys]
+
+    def run(self, ctx):
+        import tempfile
+        from pathlib import Path
+        from .. import render as R
+        ep, tl = ctx.payload.episode, ctx.content(K.timeline(ctx.payload.episode)[0])
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+
+            def file(key):
+                m = ctx.media(key)
+                f = work / (key.replace("/", "_") + m.suffix)
+                f.write_bytes(m.data)
+                return f
+            native = {a["shot_id"] for a in tl["audio"] if a.get("track") == "caption"}
+            segs = [R.Segment(file((c.get("video") or c.get("still"))["logical_key"]), c["duration_s"],
+                              c.get("transition", "cut"), native_audio=c["shot_id"] in native or not c.get("video"))
+                    for c in tl["clips"]]
+            dlg = [R.Placed(file(a["ref"]["logical_key"]), a["start_s"]) for a in tl["audio"] if a["track"] == "dialogue"]
+            mus = [R.Placed(file(a["ref"]["logical_key"]), a.get("start_s", 0), a.get("end_s")) for a in tl["audio"]
+                   if a["track"] == "music"]
+            out = work / "final.mp4"
+            dur = R.render(R.Plan(segs, dlg, mus, tl.get("resolution", "720p")), out, work / "tmp",
+                           preview=ctx.payload.preview)
+            cues = []
+            for a in sorted((a for a in tl["audio"] if a.get("text")), key=lambda a: a["start_s"]):
+                ln = R.probe(work / (a["ref"]["logical_key"].replace("/", "_") + ".wav")) if a.get("ref") else 0
+                cues.append((a["start_s"], a["start_s"] + (ln or max(1.2, 0.33 * len(a["text"].split()))), a["text"]))
+            ctx.propose("final_video", K.final(ep), media=Media(out.read_bytes(), ".mp4", "video/mp4"))
+            ctx.propose("subtitles", K.subtitles(ep), media=Media(R.srt(cues).encode(), ".srt", "application/x-subrip"))
+        stills = sum(1 for c in tl["clips"] if not c.get("video"))
+        if stills:
+            ctx.warnings.append(f"{stills} shot(s) are still keyframes")
+        return ctx.result(f"Rendered {dur:.1f}s at {'360p preview' if ctx.payload.preview else tl.get('resolution')}"
+                          f" with {len(dlg)} dubbed line(s) and {len(mus)} music cue(s)")
+
+
+# ------------------------------------------------------------------ 14. Final QA (validator watches the render)
+class FinalQA(Agent):
+    id, name, capability = "final_qa", "Final QA Reviewer", "video.understand"
+    owns, must_not = "Final QA report", "Edit or approve the episode"
+    priority = "qa"
+    Input = EpisodeIn
+
+    def requires(self, p, studio):
+        s = committed_script(studio, p.episode)
+        cast = sorted({c for sc in s.get("scenes", []) for sh in sc.get("shots", []) for c in sh.get("characters", [])})
+        return ([Need(key=K.final(p.episode)[0]), Need(key=K.script(p.episode)[0]),
+                 Need(key=K.brief(p.episode)[0], required=False)]
+                + [Need(key=K.character_sheet(c)[0], required=False) for c in cast])
+
+    def estimate(self, p, studio, model):
+        return studio.models.price(model["model_id"], "qa", 1)
+
+    def run(self, ctx):
+        ep = ctx.payload.episode
+        s = script_of(ctx, ep)
+        refs, legend = [], []
+        for k in sorted(x for x in ctx.inputs if x.startswith("character.")):
+            m = ctx.media(k)
+            if m:
+                refs.append(m)
+                legend.append(f"image {len(refs)}: model sheet for '{k.split('.')[1]}'")
+        video = ctx.media(K.final(ep)[0])
+        shots = [{"id": sh["id"], "seconds": sh.get("seconds", 5), "action": sh.get("action"),
+                  "characters": sh.get("characters", []), "dialogue": sh.get("dialogue", [])}
+                 for sc in s["scenes"] for sh in sc["shots"]]
+
+        def mock():
+            return {"scores": {"story_fidelity": 8, "character_continuity": 8, "visual_quality": 8,
+                               "animation_quality": 8, "audio_quality": 8, "safety": 10},
+                    "findings": [], "decision": "PASS", "summary": "Mock review."}
+        r = ctx.review(
+            "Watch the final episode video (last attachment) as the release reviewer for ages 2-6. Compare it with "
+            "the model sheets and the shot list. Report findings (target_id = shot id, with approximate timestamp in "
+            "observed): character identity drift or a wrong/missing/extra character; picture contradicting the "
+            "shot's action; audio problems (missing, cut-off or wrong-voice dialogue, music drowning speech, "
+            "clipping, silence); visual glitches (morphing, extra limbs, flicker, text/letters/logos); pacing "
+            "problems; anything unsafe or frightening. Severity: critical = safety or unusable shot, major = clearly "
+            "visible to a viewer, minor = small polish. Only report what you actually see or hear. Return JSON "
+            "{scores:{story_fidelity, character_continuity, visual_quality, animation_quality, audio_quality, "
+            "safety: 0-10}, findings:[{target_id, severity, category, description, observed, expected, "
+            "recommended_action}], decision: PASS|CONDITIONAL|REJECT, summary}.\n\n"
+            + "\n".join(legend) + f"\nlast attachment: the final video.\nSHOT LIST:\n{json.dumps(shots, ensure_ascii=False)}",
+            refs + [video], mock)
+        findings = []
+        for i, f in enumerate(r.get("findings", []), 1):
+            try:
+                findings.append(coerce_finding(f, f"qa_final_{i}"))
+            except Exception:  # noqa: BLE001
+                ctx.warnings.append("dropped malformed finding")
+        rep = QAReport(scope="final_video", target_id=ep, scores=r.get("scores", {}), findings=findings,
+                       decision=r.get("decision", "CONDITIONAL") if r.get("decision") in ("PASS", "CONDITIONAL", "REJECT")
+                       else "CONDITIONAL", summary=str(r.get("summary", "")))
+        rep.decision = rep.enforced_decision()
+        ctx.propose("qa_report", K.final_qa(ep), content=rep.model_dump())
+        return ctx.result(f"Final QA: {rep.decision} ({len(findings)} finding(s))")
+
+
 AGENTS: dict[str, Agent] = {a.id: a for a in (
     CreativeDirector(), StoryArchitect(), StoryQA(), CharacterDesigner(), EnvironmentDesigner(),
     StoryboardDirector(), VisualArtist(), AnimationDirector(), VoiceDirector(), SoundDesigner(),
-    ContinuitySupervisor(), ExecutiveEditor())}
+    ContinuitySupervisor(), ExecutiveEditor(), Renderer(), FinalQA())}

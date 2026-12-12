@@ -1,4 +1,4 @@
-import { Download, Film, ListChecks, ShieldCheck } from "lucide-react";
+import { Clapperboard, Download, Eye, Film, ListChecks, ShieldCheck } from "lucide-react";
 import { useArtifacts, type Script } from "@/api/hooks";
 import { CostButton } from "@/components/studio/cost-button";
 import { useEpisode } from "@/components/studio/shell";
@@ -14,10 +14,16 @@ export default function FinalQA() {
   const final = Object.entries(a.data ?? {}).find(([k]) => k.startsWith(`episode.${ep}.final.`) && k.endsWith(".mp4"))?.[1];
   const story = a.data?.[`episode.${ep}.qa.story`]?.current?.content;
   const cont = a.data?.[`episode.${ep}.qa.continuity`]?.current?.content;
+  const fqa = a.data?.[`episode.${ep}.qa.final`]?.current?.content;
+  const srt = a.data?.[`episode.${ep}.final.${ep}.srt`]?.current?.url;
+  const hasTimeline = !!a.data?.[`episode.${ep}.timeline`]?.current;
   return (
     <div className="space-y-6">
       <SectionTitle eyebrow="Step 8 · Executive Editor / QA" title="Final QA & Export">
-        {s?.scenes?.length ? <CostButton agent="continuity_supervisor" variant="glass" payload={{ episode: ep }} label="Run continuity check" icon={<ShieldCheck className="h-4 w-4" />} /> : null}
+        {s?.scenes?.length ? <CostButton agent="continuity_supervisor" variant="glass" payload={{ episode: ep }} label="Continuity check" icon={<ShieldCheck className="h-4 w-4" />} /> : null}
+        {hasTimeline && <CostButton agent="renderer" variant="glass" payload={{ episode: ep, preview: true }} label="Quick preview (360p)" icon={<Eye className="h-4 w-4" />} />}
+        {hasTimeline && <CostButton agent="renderer" payload={{ episode: ep }} label="Render final" icon={<Clapperboard className="h-4 w-4" />} />}
+        {final?.current && <CostButton agent="final_qa" variant="soft" payload={{ episode: ep }} label="Validator: watch it" icon={<ShieldCheck className="h-4 w-4" />} />}
       </SectionTitle>
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Card className="overflow-hidden p-0">
@@ -29,12 +35,16 @@ export default function FinalQA() {
           <div className="flex items-center justify-between gap-3 p-5">
             <div>
               <div className="font-display text-lg font-black text-white">{s?.title ?? ep}</div>
-              <div className="text-xs text-zinc-500">{final?.current ? `render v${final.current.version} · ${Math.round(Number(final.current.size_bytes ?? 0) / 1e6)} MB` : "FFmpeg render arrives in the next milestone"}</div>
+              <div className="text-xs text-zinc-500">{final?.current ? `render v${final.current.version} · ${Math.round(Number(final.current.size_bytes ?? 0) / 1e6)} MB` : hasTimeline ? "Render the approved timeline with FFmpeg (free, runs on your Mac)" : "Build and approve the timeline in Compose first"}</div>
             </div>
-            {final?.current?.url && <a href={final.current.url} download><Button variant="brand"><Download className="h-4 w-4" />Download</Button></a>}
+            <div className="flex gap-2">
+              {srt && <a href={srt} download={`${ep}.srt`}><Button variant="glass">Subtitles</Button></a>}
+              {final?.current?.url && <a href={final.current.url} download={`${ep}.mp4`}><Button variant="brand"><Download className="h-4 w-4" />Download MP4</Button></a>}
+            </div>
           </div>
         </Card>
         <div className="space-y-5">
+          <Card className="p-5">{fqa ? <QABlock report={fqa} title="Validator · final video" /> : <Placeholder label="The validator hasn't watched a render yet" />}</Card>
           <Card className="p-5">{story ? <QABlock report={story} title="Story review" /> : <Placeholder label="Story review not run yet" />}</Card>
           <Card className="p-5">{cont ? <QABlock report={cont} title="Continuity" /> : <Placeholder label="Continuity check not run yet" />}</Card>
           <Card className="p-5">

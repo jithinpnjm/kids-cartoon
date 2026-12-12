@@ -59,3 +59,15 @@ def line(ep, shot, i, who):
 
 def music(ep, cue):
     return f"episode.{ep}.music.{cue}.mp3", f"episodes/{ep}/music/{cue}.mp3"
+
+
+def final(ep):
+    return f"episode.{ep}.final.{ep}.mp4", f"episodes/{ep}/final/{ep}.mp4"
+
+
+def subtitles(ep):
+    return f"episode.{ep}.final.{ep}.srt", f"episodes/{ep}/final/{ep}.srt"
+
+
+def final_qa(ep):
+    return f"episode.{ep}.qa.final", f"episodes/{ep}/qa/final.json"

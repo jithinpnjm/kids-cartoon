@@ -8,10 +8,12 @@ from dataclasses import dataclass, field
 class ProviderError(RuntimeError):
     """kind: transient | quota | permanent | safety | schema | auth."""
 
-    def __init__(self, message: str, kind: str = "transient", provider_request_id: str | None = None):
+    def __init__(self, message: str, kind: str = "transient", provider_request_id: str | None = None,
+                 usage: "Usage | None" = None):
         super().__init__(message)
         self.kind = kind
         self.provider_request_id = provider_request_id
+        self.usage = usage  # set when the provider already charged for work that was then lost
 
     @property
     def retryable(self) -> bool:
@@ -60,3 +62,12 @@ class Provider(ABC):
 
     def list_models(self) -> list[str]:
         return []
+
+
+class LocalProvider(Provider):
+    """Tools that run on this machine (FFmpeg): no model calls, no cost."""
+    name = "local"
+
+    def _no(self, *a, **k):
+        raise ProviderError("the local provider has no generative models", kind="permanent")
+    generate_json = generate_image = generate_video = speak = music = review = _no

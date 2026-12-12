@@ -19,7 +19,7 @@ def test_migrations_are_idempotent(studio, root):
             "job_deps", "events", "cost_ledger", "model_profiles", "agent_settings", "alembic_version"} <= tables
     assert studio.db.scalar("SELECT version_num FROM alembic_version") == "0001"
     again = Studio(Settings(root=root, default_provider="mock"))  # second start: no-op upgrade
-    assert again.db.scalar("SELECT COUNT(*) FROM agent_settings") == 12
+    assert again.db.scalar("SELECT COUNT(*) FROM agent_settings") == 14
 
 
 def test_import_builds_committed_v1_with_lineage(imported):

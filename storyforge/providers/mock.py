@@ -27,6 +27,24 @@ def tiny_png(seed: str, w: int = 16, h: int = 9) -> bytes:
             + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
+def tiny_mp4(seed: str, seconds: float = 1.0) -> bytes:
+    """A real (tiny) H.264 clip when ffmpeg is installed, so the render path can be tested offline."""
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    if not shutil.which("ffmpeg"):
+        return b"MOCKMP4:" + hashlib.sha256(seed.encode()).hexdigest().encode()
+    c = hashlib.sha256(seed.encode()).hexdigest()[:6]
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "m.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                        f"color=c=0x{c}:s=64x36:d={max(0.5, min(float(seconds), 2.0))}:r=10", "-f", "lavfi", "-i",
+                        "sine=frequency=440:sample_rate=16000", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", str(out)], check=True)
+        return out.read_bytes()
+
+
 def tiny_wav(seed: str, seconds: float = 0.5, rate: int = 8000) -> bytes:
     n = int(seconds * rate)
     v = hashlib.sha256(seed.encode()).digest()[0]
@@ -70,8 +88,7 @@ class MockProvider(Provider):
 
     def generate_video(self, model, prompt, refs, *, aspect_ratio="16:9", resolution="720p", seconds=5):
         self._enter("generate_video", model)
-        data = b"MOCKMP4:" + hashlib.sha256(prompt.encode()).hexdigest().encode()
-        return Media(data, ".mp4", "video/mp4"), Usage("video", seconds, 0.0, model)
+        return Media(tiny_mp4(prompt, seconds), ".mp4", "video/mp4"), Usage("video", seconds, 0.0, model)
 
     def speak(self, model, text, voice, style):
         self._enter("speak", model)
@@ -79,7 +96,7 @@ class MockProvider(Provider):
 
     def music(self, model, prompt):
         self._enter("music", model)
-        return Media(b"MOCKMP3:" + prompt.encode()[:64], ".mp3", "audio/mpeg"), Usage("music", 1, 0.0, model)
+        return Media(tiny_wav(f"music:{prompt}", 2.0), ".mp3", "audio/mpeg"), Usage("music", 1, 0.0, model)
 
     def review(self, model, prompt, media, *, mock=None):
         self._enter("review", model)

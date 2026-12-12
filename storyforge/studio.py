@@ -69,6 +69,9 @@ class Studio:
         if name not in self._providers:
             if name == "mock":
                 self._providers[name] = MockProvider()
+            elif name == "local":
+                from .providers.base import LocalProvider
+                self._providers[name] = LocalProvider()
             elif name == "google":
                 key = self.secrets.get(GEMINI)
                 if not key:
@@ -92,7 +95,7 @@ class Studio:
         cands = self.models.candidates(ModelSelectionRequest(required_capability=agent.capability,
                                                              preferred_provider=self.settings.default_provider,
                                                              preferred_model=pref))
-        cands = [c for c in cands if c["provider"] == self.settings.default_provider]
+        cands = [c for c in cands if c["provider"] in (self.settings.default_provider, "local")]
         if not cands:  # never fall back silently to a different provider (e.g. offline mock output)
             raise ModelError(f"no {self.settings.default_provider} model offers {agent.capability}")
         return cands[0]
@@ -108,10 +111,11 @@ class Studio:
 
     def use_mock_models(self):
         for aid, a in self.agents.items():
-            m = next(c for c in self.models.candidates(ModelSelectionRequest(required_capability=a.capability,
-                                                                             preferred_provider="mock"))
-                     if c["provider"] == "mock")
-            self.set_agent_model(aid, m["model_id"])
+            m = next((c for c in self.models.candidates(ModelSelectionRequest(required_capability=a.capability,
+                                                                              preferred_provider="mock"))
+                      if c["provider"] == "mock"), None)
+            if m:  # local tools (FFmpeg) have no mock: they stay real
+                self.set_agent_model(aid, m["model_id"])
 
     def agent_info(self, agent_id: str) -> dict:
         a = self.agents[agent_id]
@@ -151,7 +155,7 @@ class Studio:
         except Exception:  # noqa: BLE001  (inputs not committed yet: estimate at dispatch)
             est = 0.0
         project_id = self.project_for(payload)
-        paid = est > 0 or model["provider"] != "mock"
+        paid = est > 0 or model["provider"] not in ("mock", "local")
         needs_conf = self.settings.confirm_paid_jobs and paid and not confirm_cost
         if confirm_cost and paid:
             b = self.budget.check(est, payload.get("episode"), project_id)
@@ -185,6 +189,7 @@ class Studio:
         """Run one claimed job end to end: resolve inputs, call the agent, persist the proposal."""
         agent = self.agents[job["agent_id"]]
         exec_id = new_id("exe")
+        ctx_ref: list = []  # so failures can still record what was already paid for
         started = now()
         try:
             p = agent.Input.model_validate(job["payload"])
@@ -209,6 +214,7 @@ class Studio:
                          " input_fingerprint, status, started_at) VALUES (?,?,?,?,?,?,?,?,?)", exec_id, job["id"],
                          agent.id, dumps(model), prompt.version, prompt.sha256, fp, "running", started)
             ctx = Ctx(self, agent, p, model, self.provider(model["provider"]), prompt, inputs, exec_id)
+            ctx_ref.append(ctx)
             if stale_opt:
                 ctx.warnings.append(f"skipped stale optional inputs: {stale_opt}")
             result = agent.run(ctx)
@@ -229,12 +235,18 @@ class Studio:
             self.queue.block(job["id"], {"kind": "blocked", "reason": str(b), "missing": b.missing})
             return {"status": "blocked", "result": res.model_dump()}
         except ProviderError as e:
+            if ctx_ref:
+                if e.usage is not None:
+                    ctx_ref[0].usage.append(e.usage)
+                self._record_cost(ctx_ref[0], job, failed=True)
             key = self.secrets.get(GEMINI) if model_is_google(self, agent.id) else None
             err = {"kind": e.kind, "message": redact(str(e), key or "")}
             self._exec_error(exec_id, job, agent, started, err)
             self.queue.fail(job["id"], err, e.retryable)
             return {"status": "failed", "error": err}
         except Exception as e:  # noqa: BLE001
+            if ctx_ref:
+                self._record_cost(ctx_ref[0], job, failed=True)
             err = {"kind": "permanent", "message": redact(f"{type(e).__name__}: {e}"),
                    "trace": redact(traceback.format_exc(limit=4))[-1500:]}
             self._exec_error(exec_id, job, agent, started, err)
@@ -261,7 +273,7 @@ class Studio:
             return self.proposals.create(job["project_id"], result, vids, agent_id=agent.id, execution_id=exec_id,
                                          job_id=job["id"])
 
-    def _record_cost(self, ctx: Ctx, job):
+    def _record_cost(self, ctx: Ctx, job, failed: bool = False):
         for u in ctx.usage:
             self.db.exec("INSERT INTO cost_ledger(id, execution_id, project_id, provider, model_id, kind, units,"
                          " estimated_usd, actual_usd, asset, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -276,7 +288,8 @@ class Studio:
                     if new:
                         w.writerow(["time", "kind", "model", "units", "usd", "asset"])
                     w.writerow([dt.datetime.now().isoformat(timespec="seconds"), u.kind, u.model_id, u.units,
-                                f"{u.cost_usd:.4f}", ctx.outputs[0].working_key if ctx.outputs else job["agent_id"]])
+                                f"{u.cost_usd:.4f}", (ctx.outputs[0].working_key if ctx.outputs else job["agent_id"])
+                                + (" (FAILED - paid, no output)" if failed else "")])
 
     def _finish_exec(self, exec_id, status, ctx: Ctx):
         self.db.exec("UPDATE agent_executions SET status=?, usage_json=?, cost_usd=?, finished_at=? WHERE id=?",

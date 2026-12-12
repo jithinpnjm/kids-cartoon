@@ -22,6 +22,37 @@ def _part(m: Media) -> dict:
     return {"type": kind, "data": base64.b64encode(m.data).decode(), "mime_type": m.mime}
 
 
+def _for_review(m: Media, edge: int = 1024) -> Media:
+    """Reviews do not need 2K pixels: downscale stills (faster, ~4x fewer tokens, same judgement)."""
+    if m.mime.startswith("video/") and len(m.data) > 8_000_000:
+        return _small_video(m)
+    if not m.mime.startswith("image/"):
+        return m
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(m.data))
+        if max(im.size) <= edge:
+            return m
+        im.thumbnail((edge, edge))
+        buf = io.BytesIO()
+        im.convert("RGB").save(buf, "JPEG", quality=90)
+        return Media(buf.getvalue(), ".jpg", "image/jpeg")
+    except Exception:  # noqa: BLE001
+        return m
+
+
+def _small_video(m: Media) -> Media:
+    """Inline request limits: send reviewers a 480p copy (picture and sound are still judged)."""
+    import subprocess
+    with tempfile.TemporaryDirectory() as td:
+        src, out = Path(td) / f"in{m.suffix}", Path(td) / "review.mp4"
+        src.write_bytes(m.data)
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=-2:480", "-c:v",
+                            "libx264", "-crf", "30", "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", str(out)])
+        return Media(out.read_bytes(), ".mp4", "video/mp4") if r.returncode == 0 and out.exists() else m
+
+
 def classify(e: Exception) -> str:
     s = str(e).upper()
     if "429" in s or "RESOURCE_EXHAUSTED" in s or "QUOTA" in s:
@@ -49,7 +80,9 @@ class GeminiProvider(Provider):
         if self._client is None:
             from google import genai
             from google.genai import types
-            self._client = genai.Client(api_key=self._key, http_options=types.HttpOptions(api_version="v1beta"))
+            # 10 min per request: a hung call fails (and is retried) instead of holding a worker forever
+            self._client = genai.Client(api_key=self._key,
+                                        http_options=types.HttpOptions(api_version="v1beta", timeout=600_000))
         return self._client
 
     def _call(self, **kw):
@@ -110,9 +143,14 @@ class GeminiProvider(Provider):
                 if st == "ACTIVE":
                     break
                 if st == "FAILED":
-                    raise ProviderError("video generation failed at the provider", kind="transient")
+                    raise ProviderError("video generation failed at the provider", kind="transient",
+                                        usage=self._usage("video", model, secs, {"resolution": resolution}, r))
                 time.sleep(5)
-            data = self._download(v.uri)
+            try:
+                data = self._download(v.uri)
+            except ProviderError as e:  # generated (and billed) but lost: report the cost
+                e.usage = self._usage("video", model, secs, {"resolution": resolution}, r)
+                raise
         return Media(data, ".mp4", "video/mp4"), self._usage("video", model, secs, {"resolution": resolution}, r)
 
     def _download(self, uri: str) -> bytes:
@@ -155,7 +193,7 @@ class GeminiProvider(Provider):
     def _review(self, model, prompt, media):
         import json
         import re
-        r = self._call(model=model, input=[*map(_part, media), {"type": "text", "text": prompt}])
+        r = self._call(model=model, input=[*(_part(_for_review(m)) for m in media), {"type": "text", "text": prompt}])
         t = getattr(r, "output_text", None) or ""
         m = re.search(r"\{.*\}", t, re.S)
         if not m:
